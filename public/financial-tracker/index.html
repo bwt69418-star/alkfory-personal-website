@@ -4496,112 +4496,74 @@ document.addEventListener('submit', () => {
 </script>
 <!-- ALKFORY_LEVELS_1_TO_9_END -->
 
+
 <!-- ALKFORY_UPDATE_NOTICE_1_TO_9_START -->
 <style id="ALKFORY-UPDATE-NOTICE-STYLE">
-#alkfory-update-overlay{position:fixed;inset:0;z-index:999999;background:rgba(9,9,11,0.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit;}
-#alkfory-update-overlay.is-active{display:flex;}
-#alkfory-update-card{width:100%;max-width:460px;background:#18181b;color:#fff;border:1.5px solid #ff4778;border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.75);}
-#alkfory-update-badge{display:inline-block;background:rgba(255,71,120,0.16);color:#ff4778;border:1px solid rgba(255,71,120,0.45);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px;}
-#alkfory-update-title{font-size:19px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.5;}
-#alkfory-update-desc{font-size:14px;color:#d4d4d8;line-height:1.7;margin-bottom:20px;}
-#alkfory-ub-refresh{width:100%;border:none;border-radius:12px;padding:13px 16px;font-weight:800;cursor:pointer;font-size:15px;background:#ff4778;color:#fff;box-shadow:0 6px 20px rgba(255,71,120,0.35);}
-#alkfory-ub-refresh:disabled{opacity:0.65;cursor:wait;}
-body.alkfory-app-locked{overflow:hidden !important;height:100vh !important;}
+#alkfory-update-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:rgba(7,7,10,0.96);backdrop-filter:blur(8px);display:flex !important;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit;pointer-events:auto !important;}
+#alkfory-update-card{width:100%;max-width:480px;background:#16161a;color:#fff;border:1.5px solid #ff4778;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.85);}
+#alkfory-update-badge{display:inline-block;background:rgba(255,71,120,0.16);color:#ff4778;border:1px solid rgba(255,71,120,0.45);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;margin-bottom:14px;}
+#alkfory-update-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:12px;line-height:1.5;}
+#alkfory-update-desc{font-size:14px;color:#e4e4e7;line-height:1.8;margin-bottom:14px;}
+#alkfory-update-notes{text-align:right;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 16px;margin:0 0 14px 0;list-style:none;}
+#alkfory-update-notes li{font-size:13px;color:#d4d4d8;line-height:1.75;margin-bottom:8px;padding-right:14px;position:relative;}
+#alkfory-update-notes li:last-child{margin-bottom:0;}
+#alkfory-update-notes li::before{content:'•';color:#ff4778;font-weight:bold;position:absolute;right:0;}
+#alkfory-update-foot{font-size:12.5px;color:#fda4af;line-height:1.6;}
+html, body.alkfory-app-locked{overflow:hidden !important;height:100% !important;touch-action:none !important;user-select:none !important;}
+body.alkfory-app-locked > :not(#alkfory-update-overlay){pointer-events:none !important;filter:blur(2px);}
 </style>
 <div id="alkfory-update-overlay" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="alkfory-update-title">
   <div id="alkfory-update-card">
-    <div id="alkfory-update-badge">تحديث إلزامي للتطبيق</div>
-    <div id="alkfory-update-title">يلزم تحديث التطبيق للاستمرار</div>
-    <div id="alkfory-update-desc">تم إصدار تحديث جديد للتطبيق (تم تعديل المستوى من 1 إلى 9). يجب تحديث التطبيق الآن قبل متابعة الاستخدام.</div>
-    <button id="alkfory-ub-refresh" type="button">تحديث التطبيق الآن</button>
+    <div id="alkfory-update-badge">إشعار هام — جاري التطوير والتحسين</div>
+    <div id="alkfory-update-title">التطبيق يجري فيه تعديلات لتحسين الاستخدام</div>
+    <div id="alkfory-update-desc">نعمل حاليًا على تطوير تجربة الاستخدام داخل التطبيق ومراجعة المحتوى والسرعة لضمان أعلى دقة واستقرار للجميع.</div>
+    <ul id="alkfory-update-notes">
+      <li>تحسين سرعة الاستجابة وتجربة التنقل بين المستويات والدروس.</li>
+      <li>مراجعة وتحديث البيانات لضمان وضوح وسهولة الوصول للمعلومة.</li>
+      <li>رفع كفاءة واجهة التطبيق على الهواتف والمتصفحات المختلفة.</li>
+    </ul>
+    <div id="alkfory-update-foot">الاستخدام متوقف مؤقتًا لحين الانتهاء من التعديلات — شكرًا لصبركم وتفهمكم.</div>
   </div>
 </div>
 <script id="ALKFORY-UPDATE-NOTICE-SCRIPT">
 (()=>{
-const APP_VER = '1.9.1-20261129125459';
-const INSTALLED_VER_KEY = 'alkfory_installed_app_ver';
-const DONE_VER_KEY = 'alkfory_updated_done_ver';
-function hideLock(){
-  const ov = document.getElementById('alkfory-update-overlay');
-  if(ov){ ov.classList.remove('is-active'); ov.style.display = 'none'; }
-  document.body.classList.remove('alkfory-app-locked');
-}
-function showLock(){
-  const ov = document.getElementById('alkfory-update-overlay');
-  if(ov){ ov.classList.add('is-active'); ov.style.display = 'flex'; }
+const APP_VER = '1.9.2-20261129130404';
+function enforceLock(){
   document.body.classList.add('alkfory-app-locked');
+  let ov = document.getElementById('alkfory-update-overlay');
+  if(!ov){
+    location.reload();
+    return;
+  }
+  if(ov.parentNode !== document.body){
+    document.body.appendChild(ov);
+  }
+  ov.hidden = false;
+  ov.removeAttribute('hidden');
+  ov.style.setProperty('display', 'flex', 'important');
+  ov.style.setProperty('visibility', 'visible', 'important');
+  ov.style.setProperty('opacity', '1', 'important');
+  ov.style.setProperty('pointer-events', 'auto', 'important');
 }
-async function performUpdate(){
-  const btn = document.getElementById('alkfory-ub-refresh');
-  if(btn){ btn.disabled = true; btn.textContent = 'جاري تحديث التطبيق...'; }
-  try{
-    if('caches' in window){
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
+['click','mousedown','mouseup','touchstart','touchend','keydown','keyup','submit','change','input'].forEach((ev) => {
+  window.addEventListener(ev, (e) => {
+    const ov = document.getElementById('alkfory-update-overlay');
+    if(ov && (e.target === ov || ov.contains(e.target))){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
     }
-    if('serviceWorker' in navigator){
-      const regs = await navigator.serviceWorker.getRegistrations();
-      for(const reg of regs){
-        try{ await reg.update(); }catch(_){}
-        if(reg.waiting){ try{ reg.waiting.postMessage({ type: 'SKIP_WAITING' }); }catch(_){} }
-      }
-    }
-  }catch(_){}
-  try{
-    localStorage.setItem(INSTALLED_VER_KEY, APP_VER);
-    localStorage.setItem(DONE_VER_KEY, APP_VER);
-  }catch(_){}
-  hideLock();
-  const url = new URL(window.location.href);
-  url.searchParams.delete('v');
-  window.location.replace(url.toString());
-}
-document.addEventListener('click', (e) => {
-  if(e.target && e.target.id === 'alkfory-ub-refresh'){
     e.preventDefault();
     e.stopImmediatePropagation();
-    performUpdate();
-  }
-}, true);
-function evaluateAppState(){
-  let installedVer = '';
-  let doneVer = '';
-  try{
-    installedVer = localStorage.getItem(INSTALLED_VER_KEY) || '';
-    doneVer = localStorage.getItem(DONE_VER_KEY) || '';
-  }catch(_){}
-  if(doneVer === APP_VER && installedVer === APP_VER){
-    hideLock();
-    return;
-  }
-  if(!installedVer){
-    try{
-      localStorage.setItem(INSTALLED_VER_KEY, APP_VER);
-      localStorage.setItem(DONE_VER_KEY, APP_VER);
-    }catch(_){}
-    hideLock();
-    return;
-  }
-  if(installedVer !== APP_VER){
-    showLock();
-  } else {
-    hideLock();
-  }
-}
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    try{
-      localStorage.setItem(INSTALLED_VER_KEY, APP_VER);
-      localStorage.setItem(DONE_VER_KEY, APP_VER);
-    }catch(_){}
-    hideLock();
-  });
-}
+    enforceLock();
+  }, true);
+});
 if(document.readyState === 'loading'){
-  document.addEventListener('DOMContentLoaded', evaluateAppState);
+  document.addEventListener('DOMContentLoaded', enforceLock);
 } else {
-  evaluateAppState();
+  enforceLock();
 }
+setInterval(enforceLock, 800);
 })();
 </script>
 <!-- ALKFORY_UPDATE_NOTICE_1_TO_9_END -->
