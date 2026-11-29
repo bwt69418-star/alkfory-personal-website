@@ -4369,9 +4369,15 @@ function getSelection(){
   return { uVal, uTxt, lTxt, sig: uVal + '||' + uTxt + '||' + lTxt };
 }
 function detectLevelKey(uVal, uTxt, lTxt){
-  const combinedUnit = (uVal + ' ' + uTxt).trim();
+  const combined = ((uVal || '') + ' ' + (uTxt || '') + ' ' + (lTxt || '')).trim();
+  if(!combined) return null;
+  // استبعاد أي مستوى أكبر من 9 (مثل 10-22 أو عشر / عشرة / عشرون)
+  if(/(?:1[0-9]|2[0-2]|١[٠-٩]|٢[٠-٢]|عشر|عشرة|عشرون|العشرون|الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر|السادس عشر|السابع عشر|الثامن عشر|التاسع عشر)/.test(combined)) {
+    return null;
+  }
+  const unitOnly = ((uVal || '') + ' ' + (uTxt || '')).trim();
   for(const [key, rx] of Object.entries(LEVEL_PATTERNS)){
-    if(uVal === key || rx.test(combinedUnit)) return key;
+    if(String(uVal || '').trim() === key || rx.test(unitOnly)) return key;
   }
   for(const [key, cfg] of Object.entries(LEVELS_MAP)){
     if(uTxt && (cfg.levelTitle.includes(uTxt) || uTxt.includes(cfg.levelTitle))) return key;
