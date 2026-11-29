@@ -1,4 +1,4 @@
-const ALKFORY_APP_VERSION = '1.9.0-20261129124609';
+const ALKFORY_APP_VERSION = '1.9.1-20261129125459';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 const CACHE_NAME = "alkfory-offline-v2-20261128161326";

@@ -4495,45 +4495,45 @@ document.addEventListener('submit', () => {
 })();
 </script>
 <!-- ALKFORY_LEVELS_1_TO_9_END -->
+
 <!-- ALKFORY_UPDATE_NOTICE_1_TO_9_START -->
 <style id="ALKFORY-UPDATE-NOTICE-STYLE">
-#alkfory-update-banner{position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;z-index:99999;background:#18181b;color:#fff;border:1px solid #ff4778;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,0.55);font-family:inherit;display:none;}
-#alkfory-update-banner .alkfory-ub-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
-#alkfory-update-banner .alkfory-ub-title{font-weight:700;color:#ff4778;font-size:15px;margin-bottom:4px;}
-#alkfory-update-banner .alkfory-ub-desc{font-size:13px;color:#f4f4f5;line-height:1.6;}
-#alkfory-update-banner .alkfory-ub-actions{display:flex;gap:8px;align-items:center;}
-#alkfory-update-banner button{border:none;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px;}
-#alkfory-ub-refresh{background:#ff4778;color:#fff;}
-#alkfory-ub-dismiss{background:#27272a;color:#e4e4e7;}
+#alkfory-update-overlay{position:fixed;inset:0;z-index:999999;background:rgba(9,9,11,0.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit;}
+#alkfory-update-overlay.is-active{display:flex;}
+#alkfory-update-card{width:100%;max-width:460px;background:#18181b;color:#fff;border:1.5px solid #ff4778;border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.75);}
+#alkfory-update-badge{display:inline-block;background:rgba(255,71,120,0.16);color:#ff4778;border:1px solid rgba(255,71,120,0.45);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px;}
+#alkfory-update-title{font-size:19px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.5;}
+#alkfory-update-desc{font-size:14px;color:#d4d4d8;line-height:1.7;margin-bottom:20px;}
+#alkfory-ub-refresh{width:100%;border:none;border-radius:12px;padding:13px 16px;font-weight:800;cursor:pointer;font-size:15px;background:#ff4778;color:#fff;box-shadow:0 6px 20px rgba(255,71,120,0.35);}
+#alkfory-ub-refresh:disabled{opacity:0.65;cursor:wait;}
+body.alkfory-app-locked{overflow:hidden !important;height:100vh !important;}
 </style>
-<div id="alkfory-update-banner" dir="rtl" role="alert">
-  <div class="alkfory-ub-row">
-    <div>
-      <div id="alkfory-ub-title" class="alkfory-ub-title">تم تحديث التطبيق — تم تعديل المستوى من 1 إلى 9</div>
-      <div id="alkfory-ub-desc" class="alkfory-ub-desc">يلزم تحديث التطبيق للحصول على أحدث إجابات المستويات من 1 إلى 9 وتفادي النسخ القديمة.</div>
-    </div>
-    <div class="alkfory-ub-actions">
-      <button id="alkfory-ub-refresh" type="button">تحديث التطبيق الآن</button>
-      <button id="alkfory-ub-dismiss" type="button">إغلاق</button>
-    </div>
+<div id="alkfory-update-overlay" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="alkfory-update-title">
+  <div id="alkfory-update-card">
+    <div id="alkfory-update-badge">تحديث إلزامي للتطبيق</div>
+    <div id="alkfory-update-title">يلزم تحديث التطبيق للاستمرار</div>
+    <div id="alkfory-update-desc">تم إصدار تحديث جديد للتطبيق (تم تعديل المستوى من 1 إلى 9). يجب تحديث التطبيق الآن قبل متابعة الاستخدام.</div>
+    <button id="alkfory-ub-refresh" type="button">تحديث التطبيق الآن</button>
   </div>
 </div>
 <script id="ALKFORY-UPDATE-NOTICE-SCRIPT">
 (()=>{
-const APP_VER = '1.9.0-20261129124609';
-const SEEN_KEY = 'alkfory_seen_ver';
-function showBanner(forceUpdateRequired){
-  const b = document.getElementById('alkfory-update-banner');
-  const t = document.getElementById('alkfory-ub-title');
-  const d = document.getElementById('alkfory-ub-desc');
-  if(!b) return;
-  if(forceUpdateRequired && t && d){
-    t.textContent = 'يلزم تحديث التطبيق الآن';
-    d.textContent = 'تم إصدار تحديث جديد للتطبيق (تم تعديل المستوى من 1 إلى 9). يرجى تحديث التطبيق للاستمرار بأحدث نسخة.';
-  }
-  b.style.display = 'block';
+const APP_VER = '1.9.1-20261129125459';
+const INSTALLED_VER_KEY = 'alkfory_installed_app_ver';
+const DONE_VER_KEY = 'alkfory_updated_done_ver';
+function hideLock(){
+  const ov = document.getElementById('alkfory-update-overlay');
+  if(ov){ ov.classList.remove('is-active'); ov.style.display = 'none'; }
+  document.body.classList.remove('alkfory-app-locked');
 }
-async function triggerAppUpdate(){
+function showLock(){
+  const ov = document.getElementById('alkfory-update-overlay');
+  if(ov){ ov.classList.add('is-active'); ov.style.display = 'flex'; }
+  document.body.classList.add('alkfory-app-locked');
+}
+async function performUpdate(){
+  const btn = document.getElementById('alkfory-ub-refresh');
+  if(btn){ btn.disabled = true; btn.textContent = 'جاري تحديث التطبيق...'; }
   try{
     if('caches' in window){
       const keys = await caches.keys();
@@ -4541,43 +4541,67 @@ async function triggerAppUpdate(){
     }
     if('serviceWorker' in navigator){
       const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.update().catch(()=>{})));
+      for(const reg of regs){
+        try{ await reg.update(); }catch(_){}
+        if(reg.waiting){ try{ reg.waiting.postMessage({ type: 'SKIP_WAITING' }); }catch(_){} }
+      }
     }
   }catch(_){}
-  try{ localStorage.setItem(SEEN_KEY, APP_VER); }catch(_){}
+  try{
+    localStorage.setItem(INSTALLED_VER_KEY, APP_VER);
+    localStorage.setItem(DONE_VER_KEY, APP_VER);
+  }catch(_){}
+  hideLock();
   const url = new URL(window.location.href);
-  url.searchParams.set('v', APP_VER);
+  url.searchParams.delete('v');
   window.location.replace(url.toString());
 }
 document.addEventListener('click', (e) => {
-  if(e.target && e.target.id === 'alkfory-ub-refresh') triggerAppUpdate();
-  if(e.target && e.target.id === 'alkfory-ub-dismiss'){
-    const b = document.getElementById('alkfory-update-banner');
-    if(b) b.style.display = 'none';
+  if(e.target && e.target.id === 'alkfory-ub-refresh'){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    performUpdate();
   }
-});
-function initNotice(){
-  let prev = '';
-  try{ prev = localStorage.getItem(SEEN_KEY) || ''; }catch(_){}
-  const needsUpdate = Boolean(prev && prev !== APP_VER);
-  try{ localStorage.setItem(SEEN_KEY, APP_VER); }catch(_){}
-  showBanner(needsUpdate);
-  if('Notification' in window && Notification.permission === 'granted'){
+}, true);
+function evaluateAppState(){
+  let installedVer = '';
+  let doneVer = '';
+  try{
+    installedVer = localStorage.getItem(INSTALLED_VER_KEY) || '';
+    doneVer = localStorage.getItem(DONE_VER_KEY) || '';
+  }catch(_){}
+  if(doneVer === APP_VER && installedVer === APP_VER){
+    hideLock();
+    return;
+  }
+  if(!installedVer){
     try{
-      new Notification('يلزم تحديث التطبيق', {
-        body: 'تم تحديث التطبيق (تم تعديل المستوى من 1 إلى 9). افتح التطبيق لتحديث النسخة.',
-        tag: 'alkfory-app-update-' + APP_VER
-      });
+      localStorage.setItem(INSTALLED_VER_KEY, APP_VER);
+      localStorage.setItem(DONE_VER_KEY, APP_VER);
     }catch(_){}
+    hideLock();
+    return;
+  }
+  if(installedVer !== APP_VER){
+    showLock();
+  } else {
+    hideLock();
   }
 }
 if('serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    showBanner(true);
+    try{
+      localStorage.setItem(INSTALLED_VER_KEY, APP_VER);
+      localStorage.setItem(DONE_VER_KEY, APP_VER);
+    }catch(_){}
+    hideLock();
   });
 }
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNotice);
-else initNotice();
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', evaluateAppState);
+} else {
+  evaluateAppState();
+}
 })();
 </script>
 <!-- ALKFORY_UPDATE_NOTICE_1_TO_9_END -->
