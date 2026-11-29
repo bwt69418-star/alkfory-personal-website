@@ -1,0 +1,22 @@
+name: ALKFORY 24-7 Keep-Alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Health Endpoint
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "⚠️ يرجى إضافة SITE_URL في Secrets الخاص بالمستودع على GitHub"
+            exit 0
+          fi
+          TARGET="${SITE_URL%/}/healthz"
+          echo "Pinging $TARGET ..."
+          curl -fsSL --max-time 30 "$TARGET" || curl -fsSL --max-time 30 "$SITE_URL" || true

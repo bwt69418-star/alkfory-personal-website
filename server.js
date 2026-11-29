@@ -468,6 +468,15 @@ app.get('/platforms', (req, res) => {
   });
 });
 
+
+// ALKFORY_HEALTHZ_ENDPOINT
+if (typeof app !== "undefined" && app && typeof app.get === "function") {
+  app.get("/healthz", (req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.status(200).json({ status: "ok", app: "ALKFORY", ts: Date.now() });
+  });
+}
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log('⚜️ Ziad Alkfory ⚜️');
   console.log('✅ Server started on port ' + PORT);
