@@ -562,7 +562,144 @@ body > main {
     <button type="button" id="alkfory-copy-financial-link" style="display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:inherit;font-weight:inherit;padding:0;margin:0 0 0.83em;cursor:pointer"><span>الثقافة المالية</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid currentColor;border-radius:2px;box-sizing:border-box"><span style="width:6px;height:8px;border:1px solid currentColor;border-radius:1px"></span></span><span aria-hidden="true" style="font-size:15px;line-height:1">⧉</span></button>
     <p class="subtitle"><span class="alkfory-subtitle">اختر المستوى والدرس لعرض الإجابات</span></p>
 
-    <form id="loginForm" novalidate>
+    <!-- ALKFORY_PLATFORM_TABS_START -->
+<style id="alkfory-platform-tabs-style">
+  #alkfory-platform-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 14px 0;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 45, 85, 0.28);
+    position: relative;
+    z-index: 10;
+  }
+  .alk-plat-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(20, 20, 24, 0.85);
+    color: #e5e7eb;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  .alk-plat-btn.active {
+    background: linear-gradient(135deg, #b91c1c, #e11d48);
+    color: #ffffff;
+    border-color: #fb7185;
+    box-shadow: 0 0 14px rgba(225, 29, 72, 0.35);
+  }
+  #alk-table-toggle-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(251, 191, 36, 0.12);
+    color: #fde68a;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .alk-platform-badge-note {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fda4af;
+  }
+  #alkfory-qureo-isolated-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(18, 18, 22, 0.92);
+    border: 1px solid rgba(225, 29, 72, 0.35);
+    color: #f3f4f6;
+  }
+  .alk-qureo-select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #18181c;
+    color: #f9fafb;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 14px;
+  }
+  #alk-qureo-hack-btn {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid #fb7185;
+    background: linear-gradient(135deg, #9f1239, #e11d48);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(225, 29, 72, 0.28);
+  }
+  .alk-qureo-answer-item {
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-right: 3px solid #e11d48;
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: break-word;
+  }
+  #alkfory-schedule-platform-switcher {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 12px 0;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .alk-sched-plat-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #d1d5db;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .alk-sched-plat-btn.active {
+    background: rgba(225, 29, 72, 0.25);
+    border-color: #fb7185;
+    color: #fff;
+  }
+</style>
+
+<div id="alkfory-platform-bar" dir="rtl">
+  <button type="button" id="alk-btn-fin" class="alk-plat-btn active" data-platform="fin">
+    الثقافة المالية
+  </button>
+  <button type="button" id="alk-table-toggle-btn" title="الجدول">
+    الجدول
+  </button>
+  <button type="button" id="alk-btn-qureo" class="alk-plat-btn" data-platform="qureo">
+    كريو اليابانية 1 ثانوي
+  </button>
+</div>
+<!-- ALKFORY_PLATFORM_TABS_END -->
+<form id="loginForm" novalidate>
       <input id="studentId" type="text" placeholder="معرف الطالب ID" inputmode="numeric" pattern="[0-9]*" required>
       <input id="password" type="password" placeholder="كلمة المرور" required>
 
@@ -2455,86 +2592,6 @@ input[type="password"] {
   }
 })();
 </script>
-
-
-
-<script id="ALKFORY-MOVE-NOTES-BELOW-LOGIN-V1">
-(() => {
-  function findLoginBox() {
-    const candidates = Array.from(document.querySelectorAll("button, a, [role=button], input[type=submit], select, input[type=password]"));
-    const anchorEl = candidates.find(el => {
-      if (el.closest && el.closest("#alkfory-level-notes-card")) return false;
-      if (el.type === "password") return true;
-      const t = (el.textContent || el.value || "").replace(/s+/g, " ").trim();
-      return t.includes("اختراق المنصة") || t.includes("اختر المستوى") || t.includes("اختر الدرس");
-    });
-
-    if (!anchorEl) return null;
-
-    let box = anchorEl.parentElement;
-    let bestBox = box;
-
-    while (box && box !== document.body && box !== document.documentElement) {
-      const hasControls = box.querySelector("select") || box.querySelector("input[type=password]");
-      const text = (box.textContent || "").replace(/s+/g, " ").trim();
-      const mentionsPlatforms = text.includes("منصاتك التعليمية") || text.includes("المنصات التعليمية");
-
-      if (hasControls && !mentionsPlatforms) {
-        bestBox = box;
-      } else if (mentionsPlatforms) {
-        break;
-      }
-      box = box.parentElement;
-    }
-
-    return bestBox;
-  }
-
-  function placeNotesBelowLogin() {
-    const card = document.getElementById("alkfory-level-notes-card");
-    if (!card) return;
-
-    const loginBox = findLoginBox();
-    if (loginBox && loginBox.parentElement) {
-      if (loginBox.nextElementSibling !== card) {
-        loginBox.parentElement.insertBefore(card, loginBox.nextElementSibling);
-      }
-      return;
-    }
-
-    const allEls = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, p, div, span, section"));
-    const platformsEl = allEls.find(el => {
-      if (el === card || card.contains(el)) return false;
-      const t = (el.textContent || "").replace(/s+/g, " ").trim();
-      return t.length > 0 && t.length <= 60 && (t.includes("منصاتك التعليمية") || t.includes("المنصات التعليمية"));
-    });
-
-    if (platformsEl && platformsEl.parentElement) {
-      let anchor = platformsEl;
-      while (anchor.parentElement && anchor.parentElement !== document.body && anchor.parentElement.children.length === 1) {
-        anchor = anchor.parentElement;
-      }
-      if (anchor.parentElement && anchor.previousElementSibling !== card) {
-        anchor.parentElement.insertBefore(card, anchor);
-      }
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", placeNotesBelowLogin);
-  window.addEventListener("load", placeNotesBelowLogin);
-  setTimeout(placeNotesBelowLogin, 150);
-  setTimeout(placeNotesBelowLogin, 500);
-  setTimeout(placeNotesBelowLogin, 1200);
-  setTimeout(placeNotesBelowLogin, 2500);
-
-  const obs = new MutationObserver(() => placeNotesBelowLogin());
-  if (document.documentElement) {
-    obs.observe(document.documentElement, { childList: true, subtree: true });
-  }
-})();
-</script>
-
-
 
 
 
@@ -4869,5 +4926,960 @@ setInterval(() => {
 })();
 </script>
 <!-- ALKFORY_UPDATE_NOTICE_1_TO_9_END -->
+
+
+
+
+
+
+<!-- ALKFORY_HIDE_LEVEL_NOTES_START -->
+<style id="alkfory-hide-level-notes-style">
+  #alkfory-level-notes-card,
+  [id*="level-notes"],
+  [class*="level-notes"] {
+    display: none !important;
+  }
+</style>
+<script id="alkfory-hide-level-notes-script">
+(function () {
+  function removeNotesSection() {
+    const byId = document.getElementById('alkfory-level-notes-card');
+    if (byId) byId.remove();
+
+    document.querySelectorAll('div, section, article').forEach(el => {
+      if (!el || el === document.body || el === document.documentElement) return;
+      if (el.id === 'loginForm' || el.contains(document.getElementById('loginForm'))) return;
+      const txt = (el.textContent || '').trim();
+      if (/ملاحظات المستوى/.test(txt) && /مسح ملاحظة المستوى|مراجع المستوى/.test(txt) && el.children.length < 25) {
+        el.remove();
+      }
+    });
+  }
+
+  removeNotesSection();
+  setTimeout(removeNotesSection, 120);
+})();
+</script>
+<!-- ALKFORY_HIDE_LEVEL_NOTES_END -->
+
+<!-- ALKFORY_REMOVE_HEADER_TABLE_ICON_START -->
+<style id="alkfory-remove-header-table-icon-style">
+  #alkfory-hide-header-table-icon {
+    display: none !important;
+  }
+</style>
+<script id="alkfory-remove-header-table-icon-script">
+(function () {
+  function hideHeaderTableIcon() {
+    const bar = document.getElementById('alkfory-platform-bar');
+    const formEl = document.getElementById('loginForm');
+    const container = formEl ? formEl.parentElement : document.body;
+    if (!container) return;
+
+    const candidates = Array.from(container.querySelectorAll('button, a, [role="button"]'));
+    candidates.forEach(el => {
+      if (bar && bar.contains(el)) return;
+      if (formEl && formEl.contains(el)) return;
+      if (el.closest('#alkfory-qureo-isolated-box')) return;
+
+      const label = (
+        (el.getAttribute('title') || '') + ' ' +
+        (el.getAttribute('aria-label') || '') + ' ' +
+        (el.textContent || '')
+      ).trim();
+
+      const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      const isSmallIcon = !rect || (rect.width > 0 && rect.width <= 70 && rect.height > 0 && rect.height <= 70);
+
+      if (/جدول|schedule|timetable|calendar/i.test(label) && isSmallIcon) {
+        el.id = el.id || 'alkfory-hide-header-table-icon';
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  hideHeaderTableIcon();
+  setTimeout(hideHeaderTableIcon, 120);
+})();
+</script>
+<!-- ALKFORY_REMOVE_HEADER_TABLE_ICON_END -->
+<!-- ALKFORY_PLATFORM_TABS_START -->
+<script id="alkfory-platform-tabs-script">
+(function () {
+  const btnFin = document.getElementById('alk-btn-fin');
+  const btnQureo = document.getElementById('alk-btn-qureo');
+  const btnTable = document.getElementById('alk-table-toggle-btn');
+  const formEl = document.getElementById('loginForm');
+  const unitSel = document.getElementById('study-unit');
+  const lessonSel = document.getElementById('study-lesson');
+  const idInput = document.getElementById('studentId');
+  const passInput = document.getElementById('password');
+  const msgEl = document.getElementById('message');
+
+  if (!btnFin || !btnQureo || !formEl || !unitSel) return;
+
+  const PLAT_KEY = 'alkfory_tab_platform_v8';
+  const QUREO_STATE_KEY = 'alkfory_tab_qureo_state_v8';
+  const CREDS_KEY = 'alkfory_platform_creds_v8';
+
+  const finHackBtn =
+    formEl.querySelector('button[type="submit"], input[type="submit"]') ||
+    Array.from(document.querySelectorAll('button, input[type="submit"]')).find(b =>
+      /اختراق المنصة/.test(b.textContent || b.value || '')
+    );
+
+  let authNote = document.getElementById('alkfory-auth-session-note');
+  if (!authNote) {
+    authNote = document.createElement('div');
+    authNote.id = 'alkfory-auth-session-note';
+    authNote.className = 'alk-platform-badge-note';
+    authNote.dir = 'rtl';
+    formEl.insertBefore(authNote, formEl.firstChild);
+  }
+
+  // صندوق مستقل تماماً لكريو بقوائمه الخاصة بعيداً عن قوائم الثقافة المالية
+  let qureoBox = document.getElementById('alkfory-qureo-isolated-box');
+  if (!qureoBox) {
+    qureoBox = document.createElement('div');
+    qureoBox.id = 'alkfory-qureo-isolated-box';
+    qureoBox.dir = 'rtl';
+    formEl.insertAdjacentElement('afterend', qureoBox);
+  }
+
+  const qLevelSel = document.createElement('select');
+  qLevelSel.id = 'alk-qureo-level-select';
+  qLevelSel.className = unitSel.className || 'alk-qureo-select';
+  qLevelSel.innerHTML = '<option value="">اختر المستوى</option>';
+
+  const qLessonSel = document.createElement('select');
+  qLessonSel.id = 'alk-qureo-lesson-select';
+  qLessonSel.className = (lessonSel && lessonSel.className) || 'alk-qureo-select';
+  qLessonSel.innerHTML = '<option value="">اختر الدرس</option>';
+
+  const qureoHackBtn = document.createElement('button');
+  qureoHackBtn.type = 'button';
+  qureoHackBtn.id = 'alk-qureo-hack-btn';
+  qureoHackBtn.textContent = 'اختراق منصة كريو';
+
+  const qureoResultsArea = document.createElement('div');
+  qureoResultsArea.id = 'alk-qureo-results-area';
+
+  qureoBox.appendChild(qLevelSel);
+  qureoBox.appendChild(qLessonSel);
+  qureoBox.appendChild(qureoHackBtn);
+  qureoBox.appendChild(qureoResultsArea);
+
+  let qureoData = null;
+
+  function loadSession(key, fallback) {
+    try {
+      return JSON.parse(sessionStorage.getItem(key) || '') || fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveSession(key, val) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
+  function loadLocal(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || '') || fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveLocal(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
+  function getActivePlat() {
+    try {
+      return sessionStorage.getItem(PLAT_KEY) === 'qureo' ? 'qureo' : 'fin';
+    } catch (_) {
+      return 'fin';
+    }
+  }
+
+  function setActivePlat(p) {
+    try {
+      sessionStorage.setItem(PLAT_KEY, p);
+    } catch (_) {}
+  }
+
+  function saveCreds(platform) {
+    const all = loadLocal(CREDS_KEY, { fin: { id: '', pass: '' }, qureo: { id: '', pass: '' } });
+    all[platform] = { id: idInput ? idInput.value : '', pass: passInput ? passInput.value : '' };
+    saveLocal(CREDS_KEY, all);
+  }
+
+  function loadCreds(platform) {
+    const all = loadLocal(CREDS_KEY, { fin: { id: '', pass: '' }, qureo: { id: '', pass: '' } });
+    const c = all[platform] || { id: '', pass: '' };
+    if (idInput) idInput.value = c.id || '';
+    if (passInput) passInput.value = c.pass || '';
+    authNote.textContent =
+      platform === 'qureo'
+        ? 'بيانات دخول منفصلة: منصة كريو اليابانية (1 ثانوي)'
+        : 'بيانات دخول منفصلة: منصة الثقافة المالية';
+  }
+
+  if (idInput) idInput.addEventListener('input', () => saveCreds(getActivePlat()));
+  if (passInput) passInput.addEventListener('input', () => saveCreds(getActivePlat()));
+
+  async function ensureQureoData() {
+    if (Array.isArray(qureoData) && qureoData.length > 0) return qureoData;
+    const urls = ['./qureo-clean.json', '/financial-tracker/qureo-clean.json', '/qureo-clean.json'];
+    for (const u of urls) {
+      try {
+        const res = await fetch(u, { cache: 'no-store' });
+        if (res.ok) {
+          const arr = await res.json();
+          if (Array.isArray(arr) && arr.length > 0) {
+            qureoData = arr;
+            return qureoData;
+          }
+        }
+      } catch (_) {}
+    }
+    qureoData = [];
+    return qureoData;
+  }
+
+  function getQureoSections(lvl) {
+    if (!lvl || typeof lvl !== 'object') return [];
+    const list = [];
+    if (Array.isArray(lvl.lessons)) {
+      lvl.lessons.forEach((item, i) => {
+        list.push({
+          value: 'lesson-' + i,
+          title: (item && item.title) ? item.title : ('الدرس ' + (i + 1)),
+          answers: Array.isArray(item && item.answers) ? item.answers : []
+        });
+      });
+    }
+    if (Array.isArray(lvl.exams)) {
+      lvl.exams.forEach((item, i) => {
+        list.push({
+          value: 'exam-' + i,
+          title: (item && item.title) ? item.title : ('اختبار ' + (i + 1)),
+          answers: Array.isArray(item && item.answers) ? item.answers : []
+        });
+      });
+    }
+    return list;
+  }
+
+  function renderQureoAnswers() {
+    if (getActivePlat() !== 'qureo') return;
+    const lvlIdx = Number(qLevelSel.value);
+    const lVal = qLessonSel.value;
+
+    if (!Number.isInteger(lvlIdx) || lvlIdx < 0 || !qureoData || !qureoData[lvlIdx]) {
+      qureoResultsArea.innerHTML = '<div style="color:#9ca3af;font-size:13px;">اختر المستوى والدرس ثم اضغط «اختراق منصة كريو».</div>';
+      return;
+    }
+
+    const lvl = qureoData[lvlIdx];
+    const sections = getQureoSections(lvl);
+    const sec = sections.find(s => s.value === lVal);
+
+    if (!sec) {
+      qureoResultsArea.innerHTML = '<div style="color:#fbbf24;font-size:13px;">' + (lvl.title || ('المستوى ' + (lvlIdx + 1))) + ' — اختر الدرس أو الاختبار ثم اضغط «اختراق منصة كريو».</div>';
+      return;
+    }
+
+    const itemsHtml = sec.answers.length
+      ? sec.answers.map((a, i) => '<div class="alk-qureo-answer-item"><strong>' + (i + 1) + '.</strong> ' + String(a).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>').join('')
+      : '<div style="color:#9ca3af;">لا توجد إجابات مسجلة لهذا الجزء.</div>';
+
+    qureoResultsArea.innerHTML =
+      '<div style="font-weight:700;color:#fda4af;margin-bottom:4px;">' + (lvl.title || '') + '</div>' +
+      '<div style="font-weight:700;color:#fde68a;margin-bottom:8px;">' + sec.title + '</div>' +
+      itemsHtml;
+  }
+
+  function populateQureoLessons(savedLessonVal) {
+    const lvlIdx = Number(qLevelSel.value);
+    const lvl = (Number.isInteger(lvlIdx) && lvlIdx >= 0 && qureoData && qureoData[lvlIdx]) ? qureoData[lvlIdx] : null;
+    const sections = getQureoSections(lvl);
+
+    qLessonSel.innerHTML = '<option value="">اختر الدرس</option>';
+    sections.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.value;
+      opt.textContent = s.title;
+      qLessonSel.appendChild(opt);
+    });
+
+    if (savedLessonVal && Array.from(qLessonSel.options).some(o => o.value === savedLessonVal)) {
+      qLessonSel.value = savedLessonVal;
+    } else {
+      qLessonSel.value = '';
+    }
+
+    saveSession(QUREO_STATE_KEY, { unit: qLevelSel.value || '', lesson: qLessonSel.value || '' });
+    renderQureoAnswers();
+  }
+
+  async function switchToQureo() {
+    setActivePlat('qureo');
+    btnQureo.classList.add('active');
+    btnFin.classList.remove('active');
+
+    loadCreds('qureo');
+
+    // إخفاء قوائم وزر الثقافة المالية أثناء وضع كريو لمنع أي تداخل
+    unitSel.style.display = 'none';
+    if (lessonSel) lessonSel.style.display = 'none';
+    if (finHackBtn) finHackBtn.style.display = 'none';
+    if (msgEl) {
+      msgEl.innerHTML = '';
+      msgEl.style.display = 'none';
+    }
+
+    qureoBox.style.display = 'block';
+
+    const data = await ensureQureoData();
+    const st = loadSession(QUREO_STATE_KEY, { unit: '', lesson: '' });
+
+    qLevelSel.innerHTML = '<option value="">اختر المستوى</option>';
+    data.forEach((lvl, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = lvl.title || ('المستوى ' + (lvl.level || (i + 1)));
+      qLevelSel.appendChild(opt);
+    });
+
+    if (st.unit && Array.from(qLevelSel.options).some(o => o.value === st.unit)) {
+      qLevelSel.value = st.unit;
+      populateQureoLessons(st.lesson || '');
+    } else {
+      qLevelSel.value = '';
+      populateQureoLessons('');
+    }
+  }
+
+  function switchToFinancial() {
+    setActivePlat('fin');
+    btnFin.classList.add('active');
+    btnQureo.classList.remove('active');
+
+    qureoBox.style.display = 'none';
+    qureoResultsArea.innerHTML = '';
+
+    unitSel.style.display = '';
+    if (lessonSel) lessonSel.style.display = '';
+    if (finHackBtn) finHackBtn.style.display = '';
+    if (msgEl) msgEl.style.display = '';
+
+    loadCreds('fin');
+  }
+
+  qLevelSel.addEventListener('change', function () {
+    populateQureoLessons('');
+  });
+
+  qLessonSel.addEventListener('change', function () {
+    saveSession(QUREO_STATE_KEY, { unit: qLevelSel.value || '', lesson: qLessonSel.value || '' });
+    renderQureoAnswers();
+  });
+
+  qureoHackBtn.addEventListener('click', function () {
+    saveCreds('qureo');
+    renderQureoAnswers();
+  });
+
+  async function enhanceScheduleWithBothPlatforms() {
+    const data = await ensureQureoData();
+    const allSelects = Array.from(document.querySelectorAll('select'));
+    const schedLevelSel = allSelects.find(s =>
+      s !== unitSel &&
+      s !== lessonSel &&
+      s !== qLevelSel &&
+      s !== qLessonSel &&
+      Array.from(s.options).some(o => /المستوى/.test(o.textContent || '')) &&
+      !Array.from(s.options).some(o => /السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة/.test(o.textContent || ''))
+    );
+
+    if (!schedLevelSel || document.getElementById('alkfory-schedule-platform-switcher')) return;
+
+    const finOpts = Array.from(schedLevelSel.options)
+      .filter(o => !o.dataset.qureoOpt)
+      .map(o => ({ value: o.value, text: o.textContent }));
+
+    const switcher = document.createElement('div');
+    switcher.id = 'alkfory-schedule-platform-switcher';
+    switcher.dir = 'rtl';
+    switcher.innerHTML =
+      '<button type="button" class="alk-sched-plat-btn active" data-splat="fin">الثقافة المالية</button>' +
+      '<button type="button" class="alk-sched-plat-btn" data-splat="qureo">كريو اليابانية 1 ثانوي</button>';
+    schedLevelSel.insertAdjacentElement('beforebegin', switcher);
+
+    switcher.addEventListener('click', function (e) {
+      const b = e.target.closest('.alk-sched-plat-btn');
+      if (!b) return;
+      const mode = b.dataset.splat;
+      switcher.querySelectorAll('.alk-sched-plat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.splat === mode);
+      });
+      schedLevelSel.innerHTML = '';
+      if (mode === 'qureo') {
+        data.forEach((lvl, idx) => {
+          const opt = document.createElement('option');
+          opt.value = 'qureo-lvl-' + (lvl.level || (idx + 1));
+          opt.textContent = 'كريو • ' + (lvl.title || ('المستوى ' + (idx + 1)));
+          opt.dataset.qureoOpt = '1';
+          schedLevelSel.appendChild(opt);
+        });
+      } else {
+        finOpts.forEach(o => {
+          const opt = document.createElement('option');
+          opt.value = o.value;
+          opt.textContent = o.text;
+          schedLevelSel.appendChild(opt);
+        });
+      }
+      schedLevelSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
+  document.addEventListener('click', async function (e) {
+    if (e.target.closest('#alk-btn-qureo')) {
+      e.preventDefault();
+      await switchToQureo();
+      return;
+    }
+    if (e.target.closest('#alk-btn-fin')) {
+      e.preventDefault();
+      switchToFinancial();
+      return;
+    }
+    if (e.target.closest('#alk-table-toggle-btn')) {
+      e.preventDefault();
+      await enhanceScheduleWithBothPlatforms();
+
+  function getFieldRow(el) {
+    if (!el || !formEl) return el;
+    let cur = el;
+    while (cur && cur.parentElement && cur.parentElement !== formEl) {
+      if (cur.parentElement.children.length === 1) {
+        cur = cur.parentElement;
+      } else {
+        break;
+      }
+    }
+    return cur;
+  }
+
+  const origUnitRow = getFieldRow(unitSel);
+  const origLessonRow = getFieldRow(lessonSel);
+
+  function syncOrigSelectsVisibility() {
+    const isQureo = getActivePlat() === 'qureo';
+    [origUnitRow, unitSel].forEach(el => {
+      if (el) el.style.display = isQureo ? 'none' : '';
+    });
+    [origLessonRow, lessonSel].forEach(el => {
+      if (el) el.style.display = isQureo ? 'none' : '';
+    });
+  }
+
+  const _origSwitchToQureo = switchToQureo;
+  switchToQureo = async function () {
+    await _origSwitchToQureo();
+    syncOrigSelectsVisibility();
+  };
+
+  const _origSwitchToFinancial = switchToFinancial;
+  switchToFinancial = function () {
+    _origSwitchToFinancial();
+    syncOrigSelectsVisibility();
+  };
+
+  if (formEl) {
+    new MutationObserver(function () {
+      if (getActivePlat() === 'qureo') {
+        syncOrigSelectsVisibility();
+      }
+    }).observe(formEl, { attributes: true, childList: true, subtree: true });
+  }
+
+  syncOrigSelectsVisibility();
+
+      const tableCandidate =
+        document.getElementById('scheduleTable') ||
+        document.getElementById('table-section') ||
+        document.querySelector('.schedule-box, .timetable, table');
+      if (tableCandidate) {
+        const hidden = tableCandidate.style.display === 'none' || getComputedStyle(tableCandidate).display === 'none';
+        tableCandidate.style.display = hidden ? '' : 'none';
+        if (hidden) tableCandidate.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        const iconBtn = Array.from(document.querySelectorAll('button, [role="button"]')).find(b =>
+          b !== btnTable && !b.closest('#alkfory-platform-bar') && /جدول|table/i.test((b.getAttribute('title') || '') + (b.getAttribute('aria-label') || '') + (b.textContent || ''))
+        );
+        if (iconBtn) iconBtn.click();
+      }
+    }
+  });
+
+  formEl.addEventListener(
+    'submit',
+    function (e) {
+      saveCreds(getActivePlat());
+      if (getActivePlat() === 'qureo') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        renderQureoAnswers();
+      }
+    },
+    true
+  );
+
+  enhanceScheduleWithBothPlatforms();
+
+  if (getActivePlat() === 'qureo') {
+    switchToQureo();
+  } else {
+    switchToFinancial();
+  }
+})();
+</script>
+<!-- ALKFORY_PLATFORM_TABS_END -->
+<!-- ALKFORY_FORCE_HIDE_TOP_SELECTS_START -->
+<style id="alkfory-force-hide-top-selects-style">
+  body.alk-qureo-active-mode #study-unit,
+  body.alk-qureo-active-mode #study-lesson,
+  body.alk-qureo-active-mode .alk-hidden-top-select-wrap {
+    display: none !important;
+  }
+</style>
+<script id="alkfory-force-hide-top-selects-script">
+(function () {
+  function isQureoSelected() {
+    const btnQ = document.getElementById('alk-btn-qureo');
+    if (btnQ && btnQ.classList.contains('active')) return true;
+    try {
+      return sessionStorage.getItem('alkfory_tab_platform_v8') === 'qureo';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyTopSelectsState() {
+    const qureoActive = isQureoSelected();
+    document.body.classList.toggle('alk-qureo-active-mode', qureoActive);
+
+    const u = document.getElementById('study-unit');
+    const l = document.getElementById('study-lesson');
+    const qBox = document.getElementById('alkfory-qureo-isolated-box');
+    const formEl = document.getElementById('loginForm');
+
+    [u, l].forEach(sel => {
+      if (!sel) return;
+      if (qureoActive) {
+        sel.style.setProperty('display', 'none', 'important');
+        let cur = sel.parentElement;
+        while (cur && cur !== formEl && cur !== document.body) {
+          if (qBox && (cur === qBox || cur.contains(qBox))) break;
+          const hasOnlyThisSelect = cur.querySelectorAll('select').length === 1 &&
+            (cur.textContent || '').replace(sel.textContent || '', '').trim().length < 25;
+          if (hasOnlyThisSelect) {
+            cur.classList.add('alk-hidden-top-select-wrap');
+            cur.style.setProperty('display', 'none', 'important');
+          }
+          cur = cur.parentElement;
+        }
+      } else {
+        sel.style.removeProperty('display');
+        document.querySelectorAll('.alk-hidden-top-select-wrap').forEach(w => {
+          w.classList.remove('alk-hidden-top-select-wrap');
+          w.style.removeProperty('display');
+        });
+      }
+    });
+  }
+
+  document.addEventListener('click', function () {
+    setTimeout(applyTopSelectsState, 0);
+    setTimeout(applyTopSelectsState, 60);
+  });
+
+  applyTopSelectsState();
+  setTimeout(applyTopSelectsState, 120);
+})();
+</script>
+<!-- ALKFORY_FORCE_HIDE_TOP_SELECTS_END -->
+<!-- ALKFORY_QUREO_5S_OVERLAY_START -->
+<style id="alkfory-qureo-5s-overlay-style">
+  #alk-qureo-hack-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(8, 8, 12, 0.94);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 24px;
+    text-align: center;
+    color: #ffffff;
+    font-family: inherit;
+  }
+  #alk-qureo-hack-overlay.active {
+    display: flex;
+  }
+  .alk-hack-spinner {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 4px solid rgba(251, 113, 133, 0.25);
+    border-top-color: #e11d48;
+    animation: alkSpin 0.85s linear infinite;
+    margin-bottom: 18px;
+  }
+  @keyframes alkSpin {
+    to { transform: rotate(360deg); }
+  }
+  .alk-hack-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fda4af;
+    margin-bottom: 8px;
+  }
+  .alk-hack-sub {
+    font-size: 14px;
+    color: #fde68a;
+    margin-bottom: 14px;
+  }
+  .alk-hack-bar-wrap {
+    width: 100%;
+    max-width: 280px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .alk-hack-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #be123c, #fb7185);
+    transition: width 5s linear;
+  }
+</style>
+
+<script id="alkfory-qureo-5s-overlay-script">
+(function () {
+  let overlay = document.getElementById('alk-qureo-hack-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'alk-qureo-hack-overlay';
+    overlay.dir = 'rtl';
+    overlay.innerHTML =
+      '<div class="alk-hack-spinner"></div>' +
+      '<div class="alk-hack-title">جاري اختراق المنصة بواسطة الكفوري</div>' +
+      '<div class="alk-hack-sub" id="alk-hack-countdown">يرجى الانتظار (5 ثواني)...</div>' +
+      '<div class="alk-hack-bar-wrap"><div class="alk-hack-bar-fill" id="alk-hack-bar"></div></div>';
+    document.body.appendChild(overlay);
+  }
+
+  let hackTimer = null;
+  let countInterval = null;
+
+  function clearResultsOnly() {
+    const resArea = document.getElementById('alk-qureo-results-area');
+    if (resArea) {
+      resArea.innerHTML = '<div style="color:#9ca3af;font-size:13px;">اختر المستوى والدرس ثم اضغط «اختراق منصة كريو».</div>';
+    }
+  }
+
+  function revealQureoAnswersNow() {
+    const qLevelSel = document.getElementById('alk-qureo-level-select');
+    const qLessonSel = document.getElementById('alk-qureo-lesson-select');
+    const resArea = document.getElementById('alk-qureo-results-area');
+    if (!qLevelSel || !qLessonSel || !resArea) return;
+
+    const urls = ['./qureo-clean.json', '/financial-tracker/qureo-clean.json', '/qureo-clean.json'];
+    (async function () {
+      let data = null;
+      for (const u of urls) {
+        try {
+          const r = await fetch(u, { cache: 'no-store' });
+          if (r.ok) {
+            const j = await r.json();
+            if (Array.isArray(j) && j.length) {
+              data = j;
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+
+      const lvlIdx = Number(qLevelSel.value);
+      const lVal = qLessonSel.value;
+
+      if (!Number.isInteger(lvlIdx) || lvlIdx < 0 || !data || !data[lvlIdx]) {
+        resArea.innerHTML = '<div style="color:#9ca3af;font-size:13px;">اختر المستوى والدرس أولاً.</div>';
+        return;
+      }
+
+      const lvl = data[lvlIdx];
+      const sections = [];
+      (lvl.lessons || []).forEach((it, i) => sections.push({ value: 'lesson-' + i, title: it.title || ('الدرس ' + (i + 1)), answers: it.answers || [] }));
+      (lvl.exams || []).forEach((it, i) => sections.push({ value: 'exam-' + i, title: it.title || ('اختبار ' + (i + 1)), answers: it.answers || [] }));
+
+      const sec = sections.find(s => s.value === lVal);
+      if (!sec) {
+        resArea.innerHTML = '<div style="color:#fbbf24;font-size:13px;">اختر الدرس أو الاختبار ثم اضغط «اختراق منصة كريو».</div>';
+        return;
+      }
+
+      const itemsHtml = sec.answers.length
+        ? sec.answers.map((a, i) => '<div class="alk-qureo-answer-item"><strong>' + (i + 1) + '.</strong> ' + String(a).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>').join('')
+        : '<div style="color:#9ca3af;">لا توجد إجابات مسجلة لهذا الجزء.</div>';
+
+      resArea.innerHTML =
+        '<div style="font-weight:700;color:#fda4af;margin-bottom:4px;">' + (lvl.title || '') + '</div>' +
+        '<div style="font-weight:700;color:#fde68a;margin-bottom:8px;">' + sec.title + '</div>' +
+        itemsHtml;
+    })();
+  }
+
+  function start5SecHack() {
+    if (hackTimer) clearTimeout(hackTimer);
+    if (countInterval) clearInterval(countInterval);
+
+    clearResultsOnly();
+
+    const bar = document.getElementById('alk-hack-bar');
+    const countdownEl = document.getElementById('alk-hack-countdown');
+    if (bar) {
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      void bar.offsetWidth;
+      bar.style.transition = 'width 5s linear';
+      bar.style.width = '100%';
+    }
+
+    let left = 5;
+    if (countdownEl) countdownEl.textContent = 'يرجى الانتظار (' + left + ' ثواني)...';
+    overlay.classList.add('active');
+
+    countInterval = setInterval(function () {
+      left -= 1;
+      if (left > 0 && countdownEl) {
+        countdownEl.textContent = 'يرجى الانتظار (' + left + (left === 1 ? ' ثانية' : ' ثواني') + ')...';
+      }
+    }, 1000);
+
+    hackTimer = setTimeout(function () {
+      if (countInterval) clearInterval(countInterval);
+      overlay.classList.remove('active');
+      revealQureoAnswersNow();
+    }, 5000);
+  }
+
+  // مسح الإجابات المعروضة عند تغيير المستوى أو الدرس حتى يضغط المستخدم على زر الاختراق
+  document.addEventListener('change', function (e) {
+    if (e.target && (e.target.id === 'alk-qureo-level-select' || e.target.id === 'alk-qureo-lesson-select')) {
+      setTimeout(clearResultsOnly, 10);
+    }
+  });
+
+  // تشغيل شاشة الـ 5 ثواني عند الضغط على زر اختراق منصة كريو
+  document.addEventListener(
+    'click',
+    function (e) {
+      if (e.target && e.target.closest('#alk-qureo-hack-btn')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        start5SecHack();
+      }
+    },
+    true
+  );
+
+  // إخفاء الإجابات تلقائياً عند فتح وضع كريو حتى يتم الضغط على زر الاختراق
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest('#alk-btn-qureo')) {
+      setTimeout(clearResultsOnly, 60);
+    }
+  });
+
+  if (document.getElementById('alk-btn-qureo')?.classList.contains('active')) {
+    setTimeout(clearResultsOnly, 80);
+  }
+})();
+</script>
+<!-- ALKFORY_QUREO_5S_OVERLAY_END -->
+<!-- ALKFORY_QUREO_CODE_BOXES_START -->
+<style id="alkfory-qureo-code-boxes-style">
+  .alk-q-card {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 3px solid #e11d48;
+  }
+  .alk-q-desc {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f3f4f6;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .alk-q-code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #0b0b0f;
+    border: 1px solid rgba(251, 113, 133, 0.45);
+  }
+  .alk-q-code-text {
+    direction: ltr;
+    text-align: left;
+    font-family: monospace, Consolas, "Courier New";
+    font-size: 13px;
+    color: #fde68a;
+    line-height: 1.5;
+    word-break: break-word;
+    flex: 1;
+  }
+  .alk-q-copy-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    background: rgba(251, 191, 36, 0.16);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .alk-q-copy-btn.copied {
+    background: rgba(16, 185, 129, 0.24);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+</style>
+
+<script id="alkfory-qureo-code-boxes-script">
+(function () {
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function extractTargetBoxContent(raw) {
+    const str = String(raw || '').trim();
+    // البحث عن الفاصل الأخير (: أو ：) سواء كان قبل الشكل النهائي أو الكود أو الجملة
+    const idx = Math.max(str.lastIndexOf(':'), str.lastIndexOf('：'));
+    if (idx > 0 && idx < str.length - 1) {
+      const desc = str.slice(0, idx + 1).trim();
+      const target = str.slice(idx + 1).trim();
+      if (target.length > 0) {
+        return { desc, target };
+      }
+    }
+    return { desc: str, target: str };
+  }
+
+  window.alkFormatQureoBoxes = function () {
+    const area = document.getElementById('alk-qureo-results-area');
+    if (!area) return;
+
+    area.querySelectorAll('.alk-qureo-answer-item').forEach(item => {
+      const strong = item.querySelector('strong');
+      const prefix = strong ? strong.textContent.trim() : '';
+      const rawBody = item.textContent.replace(prefix, '').trim();
+      const { desc, target } = extractTargetBoxContent(rawBody);
+
+      const isCodeLike = /[{}();=<>+-*/[]]|[a-zA-Z_]{2,}/.test(target);
+
+      const card = document.createElement('div');
+      card.className = 'alk-q-card';
+
+      const descHtml =
+        '<div class="alk-q-desc">' +
+        (prefix ? '<span style="color:#fda4af;margin-left:6px;">' + escHtml(prefix) + '</span>' : '') +
+        escHtml(desc) +
+        '</div>';
+
+      const boxHtml =
+        '<div class="alk-q-code-box">' +
+        (isCodeLike
+          ? '<code class="alk-q-code-text">' + escHtml(target) + '</code>'
+          : '<span class="alk-q-code-text" style="direction:rtl;text-align:right;font-family:inherit;color:#fde68a;">' + escHtml(target) + '</span>') +
+        '<button type="button" class="alk-q-copy-btn" data-copy="' + escHtml(target) + '">نسخ</button>' +
+        '</div>';
+
+      card.innerHTML = descHtml + boxHtml;
+      item.replaceWith(card);
+    });
+  };
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('.alk-q-copy-btn') : null;
+    if (!btn) return;
+    const text = btn.getAttribute('data-copy') || '';
+    if (!text) return;
+
+    const done = () => {
+      const prev = btn.textContent;
+      btn.textContent = 'تم النسخ ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = prev || 'نسخ';
+        btn.classList.remove('copied');
+      }, 1500);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
+      });
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      done();
+    }
+  });
+
+  // مراقبة منطقة النتائج وتنفيذ التنسيق فور ظهور الإجابات
+  const obs = new MutationObserver(function () {
+    window.alkFormatQureoBoxes();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+
+  window.alkFormatQureoBoxes();
+})();
+</script>
+<!-- ALKFORY_QUREO_CODE_BOXES_END -->
 </body>
 </html>

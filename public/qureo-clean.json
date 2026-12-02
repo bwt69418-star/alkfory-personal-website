@@ -1,0 +1,1618 @@
+[
+  {
+    "level": 1,
+    "title": "المستوى 1",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "البرمجة تتيح لك إنشاء الألعاب والمواقع والتطبيقات وغيرها."
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "أكثر من 100 نوع",
+          "تحديد صح على البنود الثلاثة والضغط على \"فهمت\""
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "أدخل الكود في المربع: console.log(\"Hello\");",
+          "أدخل الكود في المربع: console.log(\"Good morning\");",
+          "تحديد صح على البنود الثلاثة والضغط على \"فهمت\""
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "المحرر",
+          "أدخل الكود في المربع: console.log(\"Good evening\");",
+          "أدخل الكود في المربع: console.log(\"Good night\");",
+          "الضغط على \"تشغيل الكود\"",
+          "أدخل الكود في المربع: console.log(\"Good luck\")"
+        ]
+      },
+      {
+        "title": "الدرس 5",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: //When executed, the text is output to the console. / console.log(\"Hello\");"
+        ]
+      },
+      {
+        "title": "الدرس 6",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: //Greetings for the day. / console.log(\"Good morning\"); / console.log(\"Hello\"); / console.log(\"Good evening\");",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"Eggs\"); / //console.log(\"Apple\"); / console.log(\"Milk\");",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"Lion\"); / //console.log(\"Fish\"); / console.log(\"Elephant\"); / console.log(\"Giraffe\");",
+          "نعم ممتاز"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 1",
+        "answers": [
+          "أدخل الكود في المربع: console.log(\"Hello\");",
+          "أدخل الكود في المربع: console.log(\"Good morning\");",
+          "أدخل الكود في المربع: console.log(\"Programming\");",
+          "أدخل الكود في المربع: console.log(\"Hello\");",
+          "أدخل الكود في المربع: //Write your comments here.",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"Hello.\"); / console.log(\"My name is\"); / //console.log(\"Rick.\"); / console.log(\"Cody.\");"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 6,
+      "lessonAnswersCount": 17,
+      "examsCount": 1,
+      "examAnswersCount": 6
+    }
+  },
+  {
+    "level": 2,
+    "title": "المستوى 2",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "بالطبع",
+          "أدخل الكود في المربع: console.log(\"Let's calculate.\");",
+          "أدخل الكود في المربع: console.log(\"1+1\");",
+          "أدخل الكود في المربع: console.log(1+1);",
+          "أدخل الكود في المربع: console.log(1400+3600);"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "أدخل الكود في المربع: console.log(432+345);",
+          "أدخل الكود في المربع: console.log(100-50);",
+          "أدخل الكود في المربع: console.log(5*6);",
+          "أدخل الكود في المربع: console.log(10/5);",
+          "أدخل الكود في المربع: console.log(10000000000*10000000000);"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"Set of 2 coffees \" + (250 * 2) + \" codycoins\");",
+          "أدخل الكود في المربع: (250 * 2)",
+          "الضغط على \"تشغيل الكود\" بدون تعديل"
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "أدخل الكود في المربع: + (250 * 3) +",
+          "أدخل الكود في المربع: + (320 * 1) +",
+          "أدخل الكود في المربع: \" + (320 * 2) + \""
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 2",
+        "answers": [
+          "أدخل الكود في المربع: console.log(50 + 100);",
+          "أدخل الكود في المربع: /",
+          "أدخل الكود في المربع: console.log(19+40);",
+          "أدخل الكود في المربع: console.log(7-2);",
+          "أدخل الكود في المربع: console.log(15/5);",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"Today is the 17th.7 days ago was the \" + (17 - 7) + \"th.\");",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"The answer is \" + (2*5) + \".\");"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 4,
+      "lessonAnswersCount": 17,
+      "examsCount": 1,
+      "examAnswersCount": 7
+    }
+  },
+  {
+    "level": 3,
+    "title": "المستوى 3",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let fish; / fish = 0; / fish = fish + 3; / fish = fish + 7; / console.log(fish);",
+          "امسح الكود كله واكتب الشكل النهائي: let fish; / fish = 0; / fish = fish + 3; / fish = fish + 7; / console.log(\"fish\");"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let fish; / fish = 0; / fish = fish + 8; / fish = fish + 12; / console.log(fish);",
+          "امسح الكود كله واكتب الشكل النهائي: let apple; / apple = 0; / apple = apple + 5; / apple = apple + 8; / console.log(apple);",
+          "امسح الكود كله واكتب الشكل النهائي: let allowance; / allowance = 700; / allowance = allowance + 1500; / console.log(allowance);"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 3",
+        "answers": [
+          "أدخل الكود في المربع: let score;",
+          "أدخل الكود في المربع: console.log(score);",
+          "أدخل الكود في المربع: let number",
+          "امسح الكود كله واكتب الشكل النهائي: let number; / number = 100",
+          "امسح الكود كله واكتب الشكل النهائي: let number; / number = 10; / console.log(number)",
+          "امسح الكود كله واكتب الشكل النهائي: let number; / number = 3; / number = number +10 / console.log(number)"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 5,
+      "examsCount": 1,
+      "examAnswersCount": 6
+    }
+  },
+  {
+    "level": 4,
+    "title": "المستوى 4",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: //Write the program on the line below. / console.log(\"Good evening\");",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"Bread and coffee for \" + (200 + 150) + \" codycoins\");",
+          "امسح الكود كله واكتب الشكل النهائي: let num; / num = 2; / num = num + 8; / console.log(num);"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "اختبار المستوى 4",
+        "answers": [
+          "أدخل الكود في المربع: console.log(\"Hello\");",
+          "أدخل الكود في المربع: console.log(\"Hello\");",
+          "امسح الكود كله واكتب الشكل النهائي: //Leave this text. / console.log(\"Make the first line a comment.\");",
+          "أدخل الكود في المربع: console.log(5 + 7);",
+          "أدخل الكود في المربع: *",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(\"The answer is \" + ( 3 * 5) + \".\");",
+          "أدخل الكود في المربع: let number;",
+          "امسح الكود كله واكتب الشكل النهائي: let num / num = 5 / console.log(num)"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 1,
+      "lessonAnswersCount": 3,
+      "examsCount": 1,
+      "examAnswersCount": 8
+    }
+  },
+  {
+    "level": 5,
+    "title": "المستوى 5",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let fish; / fish = 0; / console.log(fish);",
+          "امسح الكود كله واكتب الشكل النهائي: let fish = 0; / console.log(fish);",
+          "امسح الكود كله واكتب الشكل النهائي: let apple = 0; / apple = apple + 10; / console.log(apple);"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "العلوم",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "80"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "أدخل الكود في المربع: if (science == 100)",
+          "أدخل الكود في المربع: {console.log(\"Increased allowance!\");}",
+          "امسح الكود كله واكتب الشكل النهائي: let science = 100; if (science == 100){console.log(\"Increased allowance!\");}",
+          "امسح الكود كله واكتب الشكل النهائي: let science = 100; if (science == 100){console.log(\"Increased allowance!\");}",
+          "امسح الكود كله واكتب الشكل النهائي: let math = 100; if (math == 100){console.log(\"Get a reward\");}"
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "true"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 5",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let num = 5 / console.log(num)",
+          "if (conditional){processing}",
+          "num == 50",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 100 / if (num == 100){console.log(\"Correct\")};",
+          "false"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 4,
+      "lessonAnswersCount": 14,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 6,
+    "title": "المستوى 6",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: if (score >= 80) { console.log(\"Passed!\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: if (score > 80) { console.log(\"Passed!\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "أدخل الكود في المربع: <",
+          "أدخل الكود في المربع: <=",
+          "امسح الكود كله واكتب الشكل النهائي: if (score <= 50) { console.log(\"Supplementary test\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: if (score == 100) { console.log(\"Full marks!\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: if (score != 100) { console.log(\"Almost full marks!\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 6",
+        "answers": [
+          "أدخل الكود في المربع: num > 10",
+          "أدخل الكود في المربع: num <= 30",
+          "امسح الكود كله واكتب الشكل النهائي: if (num < 10) { console.log(\"Small\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: if (num != 0) { console.log(\"Not zero\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 9,
+      "examsCount": 1,
+      "examAnswersCount": 4
+    }
+  },
+  {
+    "level": 7,
+    "title": "المستوى 7",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: else { console.log(\"No reward\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let score = 50; if (score >= 80) { console.log(\"Get a reward\"); } else { console.log(\"No reward\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: else { console.log(\"Cold\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let temp = 15; if (temp >= 25) { console.log(\"Warm\"); } else { console.log(\"Cold\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 7",
+        "answers": [
+          "else { process }",
+          "امسح الكود كله واكتب الشكل النهائي: if (num >= 50) { console.log(\"Pass\"); } else { console.log(\"Fail\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let age = 12; if (age >= 18) { console.log(\"Adult\"); } else { console.log(\"Minor\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 6,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 8,
+    "title": "المستوى 8",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: else if (score >= 60) { console.log(\"Good\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let score = 75; if (score >= 80) { console.log(\"Great\"); } else if (score >= 60) { console.log(\"Good\"); } else { console.log(\"Try again\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: else if (time < 18) { console.log(\"Afternoon\"); } else { console.log(\"Evening\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 8",
+        "answers": [
+          "else if",
+          "امسح الكود كله واكتب الشكل النهائي: let point = 65; if (point >= 90) { console.log(\"A\"); } else if (point >= 60) { console.log(\"B\"); } else { console.log(\"C\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 5,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 9,
+    "title": "المستوى 9",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 9",
+        "answers": [
+          "أدخل الكود في المربع: console.log(\"Hello World\");",
+          "امسح الكود كله واكتب الشكل النهائي: let x = 10; x = x + 5; console.log(x);",
+          "امسح الكود كله واكتب الشكل النهائي: if (num >= 10) { console.log(\"OK\"); } else { console.log(\"NG\"); }",
+          "else if"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 4
+    }
+  },
+  {
+    "level": 10,
+    "title": "المستوى 10",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 10",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let a = 20; if (a > 10) { console.log(\"Large\"); } else { console.log(\"Small\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: if (score == 100) { console.log(\"Perfect\"); } else if (score >= 50) { console.log(\"Pass\"); } else { console.log(\"Fail\"); }",
+          "أدخل الكود في المربع: !="
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 11,
+    "title": "المستوى 11",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: &&"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: if (age >= 10 && height >= 120) { console.log(\"Can ride\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 11",
+        "answers": [
+          "أدخل الكود في المربع: &&",
+          "امسح الكود كله واكتب الشكل النهائي: if (math >= 80 && english >= 80) { console.log(\"Reward\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 4,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 12,
+    "title": "المستوى 12",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: ||"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: if (day == \"Saturday\" || day == \"Sunday\") { console.log(\"Holiday\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 12",
+        "answers": [
+          "أدخل الكود في المربع: ||",
+          "امسح الكود كله واكتب الشكل النهائي: if (ticket == true || coupon == true) { console.log(\"Enter\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 4,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 13,
+    "title": "المستوى 13",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 13",
+        "answers": [
+          "أدخل الكود في المربع: &&",
+          "أدخل الكود في المربع: ||",
+          "امسح الكود كله واكتب الشكل النهائي: if (score >= 80 && attendance >= 90) { console.log(\"Pass\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: if (rain == true || snow == true) { console.log(\"Stay home\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 4
+    }
+  },
+  {
+    "level": 14,
+    "title": "المستوى 14",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 14",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let x = 5; let y = 10; if (x > 0 && y > 0) { console.log(\"Both positive\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: if (age < 12 || age > 65) { console.log(\"Discount\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 15,
+    "title": "المستوى 15",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 5; i++) { console.log(\"Hello\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 3; i++) { console.log(i); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 15",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 4; i++) { console.log(\"Hi\"); }",
+          "012"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 4,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 16,
+    "title": "المستوى 16",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 1; i <= 5; i++) { console.log(i); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: i++"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 16",
+        "answers": [
+          "12345",
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 1; i <= 3; i++) { console.log(i); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 4,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 17,
+    "title": "المستوى 17",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let sum = 0; for (let i = 1; i <= 5; i++) { sum = sum + i; } console.log(sum);"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "15"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 17",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let total = 0; for (let i = 1; i <= 3; i++) { total = total + i; } console.log(total);",
+          "6"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 2,
+      "lessonAnswersCount": 4,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 18,
+    "title": "المستوى 18",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 18",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 5; i++) { console.log(\"*\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let sum = 0; for (let i = 1; i <= 10; i++) { sum = sum + i; } console.log(sum);",
+          "أدخل الكود في المربع: i++"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 19,
+    "title": "المستوى 19",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 19",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 3; i++) { console.log(\"Loop\"); }",
+          "أدخل الكود في المربع: let i = 0; i < 5; i++",
+          "أدخل الكود في المربع: console.log(i);"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 20,
+    "title": "المستوى 20",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 20",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let sum = 0; for (let i = 1; i <= 4; i++) { sum += i; } console.log(sum);",
+          "10",
+          "أدخل الكود في المربع: num += 2"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 21,
+    "title": "المستوى 21",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 21",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: if (x >= 10 && x <= 20) { console.log(\"In range\"); }",
+          "else if",
+          "false"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 22,
+    "title": "المستوى 22",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 22",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 5; i++) { if (i == 2) { console.log(\"Two\"); } }",
+          "أدخل الكود في المربع: let count = 0;",
+          "أدخل الكود في المربع: count++"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 23,
+    "title": "المستوى 23",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: function divide6(total) { let per = total / 6; return per; }",
+          "امسح الكود كله واكتب الشكل النهائي: function divide6(total) { let per = total / 6; return per; } console.log(divide6(72));",
+          "امسح الكود كله واكتب الشكل النهائي: function split5(total) { let per = total / 5; return per; } console.log(split5(6250));"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "Scope",
+          "تؤدي إلى حدوث خطأ",
+          "لا تؤدي إلى خطأ"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: function goodMorning() { let greeting = \"Good morning!\"; return greeting; } console.log(goodMorning());"
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: function sum(num1, num2) { let result = num1 + num2; return result; }",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(num1, num2) { let result = num1 + num2; return result; } console.log(sum(50, 100));"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 23",
+        "answers": [
+          "function move() { Program to Run }",
+          "55",
+          "30",
+          "امسح الكود كله واكتب الشكل النهائي: function divide5(total) { let num = total / 5; return num; } console.log(divide5(35));",
+          "ينتج عنه خطأ",
+          "امسح الكود كله واكتب الشكل النهائي: function goodNight() { let greeting = \"Good night!\"; return greeting; } console.log(goodNight());",
+          "امسح الكود كله واكتب الشكل النهائي: function mul(num1, num2) { let answer = num1 * num2; return answer; } console.log(mul(9,7));"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 4,
+      "lessonAnswersCount": 11,
+      "examsCount": 1,
+      "examAnswersCount": 7
+    }
+  },
+  {
+    "level": 24,
+    "title": "المستوى 24",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "الدرس 1 (مراجعة 21–23)",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let score = 82; if (score == 100) { console.log(\"Perfect Score\"); } else if (score >= 75) { console.log(\"Pass\"); } else { console.log(\"Retest\"); }",
+          "ينتج عنه خطأ",
+          "لا ينتج عنه خطأ",
+          "ينتج عنه خطأ",
+          "امسح الكود كله واكتب الشكل النهائي: let score = 90; let rank = 1; if (score >= 80) { console.log(\"Test Passed\"); if (rank == 1) { console.log(\"Trophy Acquired\"); } }",
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 3; i++) { console.log(\"Apple\"); if (i == 1) { console.log(\"Banana\"); } }",
+          "امسح الكود كله واكتب الشكل النهائي: function goodNight(){ let greeting = \"Good night!\"; return greeting; } console.log(goodNight());",
+          "امسح الكود كله واكتب الشكل النهائي: function calc(num1, num2) { let result = num1 * num2; return result; } console.log(calc(55, 75));"
+        ]
+      },
+      {
+        "title": "اختبار منتصف الطريق / مراجعة المستوى 24",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let A = 5; let B = 10; if (A > B) { console.log(\"A is larger\"); } else if (A < B) { console.log(\"B is larger\"); }",
+          "أدخل الكود في المربع: &&",
+          "امسح الكود كله واكتب الشكل النهائي: let science = 100; let math = 100; if (science == 100) { console.log(\"Science is 100 points\"); if (math == 100) { console.log(\"Science and Math are 100 points\"); } }",
+          "امسح الكود كله واكتب الشكل النهائي: for (let i=0 ; i < 7 ; i++){ console.log(\"Good morning\"); }",
+          "ينتج عنه خطأ",
+          "00010",
+          "أدخل الكود في المربع: i += 5",
+          "امسح الكود كله واكتب الشكل النهائي: function divide3(num) { let result = num / 3; return result; } console.log(divide3(12345));",
+          "function move() { Program to Run }",
+          "امسح الكود كله واكتب الشكل النهائي: function mul(num1,num2) { let result = num1 * num2; return result; } console.log(mul(9,7));"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 2,
+      "examAnswersCount": 18
+    }
+  },
+  {
+    "level": 25,
+    "title": "المستوى 25",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "حلقة for",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 0; i < 5; i++) { num = num * 2; } console.log(num);",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 0; i < 4; i++) { num = num * 4; } console.log(num);",
+          "أدخل الكود في المربع: let i = 1; i <= 4; i++"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 1; i <= 5; i++) { num = num * i; } console.log(num);",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 1; i <= 10; i++) { num = num * i; } console.log(num);"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 25",
+        "answers": [
+          "8",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for(let i = 0; i < 5; i++){ num = num * 7; } console.log(num);",
+          "1→2→3→4→5→6→7",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 0; for (let i = 0; i < 6; i++) { num = num + i; } console.log(num);",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 5040; for(let i = 1; i <= 5; i++){ num = num / i; } console.log(num);"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 10,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 26,
+    "title": "المستوى 26",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "مصفوفة (Array)",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];",
+          "36.3",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.2, 36.5, 36.3, 36.8, 36.4]; console.log(tempList[2]);",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.2, 36.5, 36.3, 36.8, 36.4]; console.log(tempList[3]);"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0];",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0]; let sum = 0; for(let i = 0; i < 7; i++){ sum = sum + tempList[i]; } console.log(sum / 7);",
+          "اختيار أي خيار من الثلاثة"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5]; console.log(tempList.length);",
+          "أدخل الكود في المربع: 14 ثم 14",
+          "أدخل الكود في المربع: let i = 0; i < tempList.length; i++ ثم tempList.length);"
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5]; for (let i = 0; i < tempList.length; i++) { if (tempList[i] >= 37.0) { console.log(\"Be careful!\"); } }",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5]; for (let i = 0; i < tempList.length; i++) { if (tempList[i] >= 37.5) { console.log(\"Avoid going outside!\"); } }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 26",
+        "answers": [
+          "79",
+          "امسح الكود كله واكتب الشكل النهائي: let scoreList = [52, 60, 79, 82, 66, 59, 88]; console.log(scoreList[5]);"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 4,
+      "lessonAnswersCount": 13,
+      "examsCount": 1,
+      "examAnswersCount": 2
+    }
+  },
+  {
+    "level": 27,
+    "title": "المستوى 27",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "الدرس 1 (مراجعة 25 و26)",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 0; i < 7; i++) { num = num * 7; } console.log(num);",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 1; i <= 5; i++) { num = num * i; } console.log(num);",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 1; i <= 15; i++) { num = num * i; } console.log(num);",
+          "36.8",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.0, 36.5, 36.3, 36.8, 36.4]; console.log(tempList[4]);",
+          "أدخل الكود في المربع: tempList.length ثم tempList.length);",
+          "امسح الكود كله واكتب الشكل النهائي: let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5]; for (let i = 0; i < tempList.length; i++) { if (tempList[i] >= 37.0) { console.log(\"Be careful!\"); } }"
+        ]
+      },
+      {
+        "title": "مراجعة الفهم المستوى 27",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let num = 1; for (let i = 0; i < 3; i++) { num = num * 9; } console.log(num);",
+          "1→2→3→4",
+          "امسح الكود كله واكتب الشكل النهائي: let num = 5040; for (let i = 1; i <= 5; i++) { num = num / i; } console.log(num);",
+          "أدخل الكود في المربع: scoreList[4]",
+          "أدخل الكود في المربع: scoreList.length",
+          "امسح الكود كله واكتب الشكل النهائي: let scoreList = [52, 90, 70, 83, 63, 72, 89]; for (let i = 0; i < scoreList.length; i++) { if (scoreList[i] >= 80) { console.log(\"Pass\"); } }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 2,
+      "examAnswersCount": 13
+    }
+  },
+  {
+    "level": 28,
+    "title": "المستوى 28",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let degreeList = [2, 1, 2, 1, 0, 1, 1]; console.log(degreeList[4]);",
+          "تكرار الأشياء",
+          "امسح الكود كله واكتب الشكل النهائي: let degreeList = [2, 1, 2, 1, 0, 1, 1]; for (let i = 0; i < 7; i++) { console.log(degreeList[i]); }",
+          "أدخل الكود في المربع: degreeList.length"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let degreeList = [8, 6, 11, 10, 9, 7, 12]; for (let degree of degreeList) { console.log(degree); }"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let numList = [5, 10, 15, 20]; for (let num of numList) { console.log(num); }",
+          "امسح الكود كله واكتب الشكل النهائي: let wordList = [\"apple\", \"banana\", \"orange\"]; for (let word of wordList) { console.log(word); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 28",
+        "answers": [
+          "11",
+          "10 / 11 / 12",
+          "5 / 6 / 7",
+          "امسح الكود كله واكتب الشكل النهائي: let numList = [2, 4, 6, 8]; for (let num of numList) { console.log(num); }",
+          "امسح الكود كله واكتب الشكل النهائي: let wordList = [\"Good morning\", \"Good night\", \"Hello\"]; for (let word of wordList) { console.log(word); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 8,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 29,
+    "title": "المستوى 29",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let score = 100; if (score == 100) { console.log(\"Reward is steak\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let score = 85; if (score == 100) { console.log(\"Reward is steak\"); } else if (score >= 80) { console.log(\"Reward is cake\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let score = 62; if (score == 100) { console.log(\"Reward is steak\"); } else if (score >= 80) { console.log(\"Reward is cake\"); } else { console.log(\"No games for a week\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let fish = 50; if (fish >= 50) { console.log(\"Big catch!\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let fish = 50; let count = 0; if (fish >= 50) { console.log(\"Big catch!\"); count = count + 1; console.log(\"Big fish counter:\" + count); }",
+          "امسح الكود كله واكتب الشكل النهائي: let fish = 120; let count = 0; if (fish >= 100) { console.log(\"Super big catch!\"); count = count + 1; console.log(\"Super big fish counter:\" + count); }"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let weather = \"sunny\"; if (weather == \"sunny\") { console.log(\"Picnic in the park\"); } else { console.log(\"Lunch at home\"); }",
+          "أدخل الكود في المربع: let shop = \"OPEN\"; ثم shop == \"OPEN\"",
+          "امسح الكود كله واكتب الشكل النهائي: let weather = \"sunny\"; let shop = \"CLOSED\"; if (weather == \"sunny\") { if (shop == \"OPEN\") { console.log(\"Let's buy bread and go for a picnic\"); } else { console.log(\"Let's buy apple and go for a picnic\"); } } else { console.log(\"Lunch at home\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let weather = \"sunny\"; if (weather == \"sunny\") { console.log(\"Let's go on the field trip\"); } else { console.log(\"Field trip canceled\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let weather = \"sunny\"; let group = \"A\"; if (weather == \"sunny\") { if (group == \"A\") { console.log(\"Destination is the zoo\"); } } else { console.log(\"Field trip canceled\"); }"
+        ]
+      }
+    ],
+    "exams": [],
+    "summary": {
+      "lessonsCount": 4,
+      "lessonAnswersCount": 11,
+      "examsCount": 0,
+      "examAnswersCount": 0
+    }
+  },
+  {
+    "level": 30,
+    "title": "المستوى 30",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "مراجعة / اختبار المستوى 30",
+        "answers": [
+          "else if",
+          "else",
+          "امسح الكود كله واكتب الشكل النهائي: if (score >= 90) { console.log(\"A\"); } else if (score >= 70) { console.log(\"B\"); } else { console.log(\"C\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 1,
+      "examAnswersCount": 3
+    }
+  },
+  {
+    "level": 31,
+    "title": "المستوى 31",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke) { let result = freestyle + breaststroke; return result; }",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke) { let result = freestyle + breaststroke; return result; } console.log(sum(39.5, 60.5));",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke) { let time = freestyle + breaststroke; return time; } let teamRed = sum(39.5, 60.5); console.log(teamRed);"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "أدخل الكود في المربع: backstroke ثم backstroke ثم 58.5",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke, backstroke) { let time = freestyle + breaststroke + backstroke; return time; } let teamRed = sum(39.5, 60.5, 58.5); console.log(teamRed); let teamBlue = sum(40, 62, 58); console.log(teamBlue);",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke, backstroke) { let time = freestyle + breaststroke + backstroke; return time; } let teamRed = sum(39.5, 60.5, 58.5); console.log(teamRed); let teamBlue = sum(40, 62, 58); console.log(teamBlue); let teamGreen = sum(41, 59.5, 60); console.log(teamGreen);"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: Math.min(158.5, 160, 160.5)",
+          "أدخل الكود في المربع: Math.min(teamRed, teamBlue, teamGreen)"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 31",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: function calculation3(a, b, c){ let result = a * b * c; return result; } console.log(calculation3(2, 3, 4));",
+          "امسح الكود كله واكتب الشكل النهائي: console.log(calculation3(3, 5, 10));",
+          "امسح الكود كله واكتب الشكل النهائي: function calculation3(a, b, c) { let result = a * b * c; return result; } let num1 = calculation3(5, 10, 15); console.log(num1);",
+          "امسح الكود كله واكتب الشكل النهائي: function calculation3(a, b, c) { let result = a * b * c; return result; } let num1 = calculation3(5, 10, 15); console.log(num1); let num2 = calculation3(4, 4, 4); console.log(num2);"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 9,
+      "examsCount": 1,
+      "examAnswersCount": 4
+    }
+  },
+  {
+    "level": 32,
+    "title": "المستوى 32",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "أدخل الكود في المربع: let day of volunteerList",
+          "امسح الكود كله واكتب الشكل النهائي: let volunteerList = [\"Yes\", \"No\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"No\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"No\"]; let count = 0; for (let day of volunteerList) { if (day == \"Yes\") { count++; } } console.log(count);",
+          "امسح الكود كله واكتب الشكل النهائي: let volunteerList = [\"Yes\", \"No\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"No\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"No\"]; let count = 0; for (let day of volunteerList) { if (day == \"No\") { count++; } } console.log(count);"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "لا توجد أسئلة"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let sandwichType = \"strawberry jam\"; if (sandwichType == \"savory\") { console.log(\"Check what's inside the sandwich\"); } else { console.log(\"Eat strawberry jam sandwich\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let sandwichType = \"savory\"; let savory = \"tuna\"; if (sandwichType == \"savory\") { if (savory == \"tuna\") { console.log(\"Exchange with Cody\"); } else { console.log(\"Eat ham sandwich\"); } } else { console.log(\"Eat strawberry jam sandwich\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 32",
+        "answers": [
+          "أدخل الكود في المربع: let score of scoreList",
+          "80 88 92",
+          "امسح الكود كله واكتب الشكل النهائي: let heightList = [154, 138, 140, 180, 170]; for (let height of heightList) { if (height >= 150) { console.log(height); } }",
+          "إذا كان طولك 140 سم أو أكثر، يمكنك الركوب بمفردك.",
+          "امسح الكود كله واكتب الشكل النهائي: let height = 148; let age = 14; if (height >= 140) { if (age >= 12) { console.log(\"You can ride alone\"); } else { console.log(\"Please ride with someone who is 18 years or older\"); } } else { console.log(\"You cannot ride\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 6,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 33,
+    "title": "المستوى 33",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "الدرس 1 (مراجعة 31 و32)",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke, backstroke) { let result = freestyle + breaststroke + backstroke; return result; }",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke, backstroke) { let result = freestyle + breaststroke + backstroke; return result; } let teamRed = sum(39.5, 60.5, 58.5); console.log(teamRed);",
+          "امسح الكود كله واكتب الشكل النهائي: function sum(freestyle, breaststroke, backstroke) { let time = freestyle + breaststroke + backstroke; return time; } let teamRed = sum(39.5, 60.5, 58.5); console.log(teamRed); let teamBlue = sum(40, 62, 58); console.log(teamBlue); let teamGreen = sum(41, 59.5, 60); console.log(teamGreen);",
+          "أدخل الكود في المربع: Math.min(teamRed, teamBlue, teamGreen)",
+          "أدخل الكود في المربع: let day of volunteerList",
+          "امسح الكود كله واكتب الشكل النهائي: let volunteerList = [\"Yes\", \"No\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"No\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"No\"]; let count = 0; for (let day of volunteerList) { if (day == \"Yes\") { count++; } } console.log(count);",
+          "امسح الكود كله واكتب الشكل النهائي: let weather = \"sunny\"; if (weather == \"sunny\") { console.log(\"exercise\"); } else { console.log(\"read a book\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let sandwichType = \"savory\"; let savory = \"tuna\"; if (sandwichType == \"savory\") { if (savory == \"tuna\") { console.log(\"Exchange with Cody\"); } else { console.log(\"Eat ham sandwich\"); } } else { console.log(\"Eat strawberry jam sandwich\"); }"
+        ]
+      },
+      {
+        "title": "اختبار منتصف الطريق المستوى 33",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: console.log(calc3(3, 5, 10));",
+          "امسح الكود كله واكتب الشكل النهائي: function calc3(a, b, c) { let result = a * b * c; return result; } let num1 = calc3(5, 10, 15); console.log(num1);",
+          "امسح الكود كله واكتب الشكل النهائي: function calc3(a, b, c) { let result = a * b * c; return result; } let num1 = calc3(5, 10, 15); console.log(num1); let num2 = calc3(4, 4, 4); console.log(num2);",
+          "أدخل الكود في المربع: Math.min(num1, num2, num3)"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 2,
+      "examAnswersCount": 12
+    }
+  },
+  {
+    "level": 34,
+    "title": "المستوى 34",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "أدخل الكود في المربع: # Sports Tournament Program",
+          "امسح الكود كله واكتب الشكل النهائي: # Sports Tournament Program / Events",
+          "امسح الكود كله واكتب الشكل النهائي: # Sports Tournament Program / Events / * Frisbee * Softball * Bread-eating race",
+          "امسح الكود كله واكتب الشكل النهائي: # Sports Tournament Program / Events / * Frisbee * Softball * Bread-eating race / ![](url0)"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: <span class=\"sea\">sea</span>",
+          "أدخل الكود في المربع: class=\"sea\" ثم class=\"mountain\"",
+          "امسح الكود كله واكتب الشكل النهائي: My favorite fruit is <span class=\"apple\">Apple</span> / My favorite animal is <span class=\"giraffe\">Giraffe</span> / Today's shoes are <span class=\"sneaker\">Light blue sneakers</span>"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: <input type=\"text\">",
+          "أدخل الكود في المربع: <input type=\"button\">",
+          "أدخل الكود في المربع: <input type=\"submit\">",
+          "امسح الكود كله واكتب الشكل النهائي: # Event Content Survey / Opinion / <input type=\"text\"> / <input type=\"submit\">"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 34",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: Menu / <ul><li>Hamburger</li><li>Pizza</li><li>Sandwich</li></ul>",
+          "أدخل الكود في المربع: <img src=\"cody.png\">",
+          "باللون الأحمر \"Tomato\" يتم عرض النص",
+          "Phone Number مع حقل الإدخال الخاص به",
+          "أدخل الكود في المربع: value=\"Submit\""
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 15,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 35,
+    "title": "المستوى 35",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: h1 { color: red; }",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { color: red; background-color: pink; }",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { color: red; background-color: pink; } li { font-size: 24px; font-weight: 900; }",
+          "امسح الكود كله واكتب الشكل النهائي: # Homework List / * History Study / * <span class=\"blue\">Math Practice</span> / * Essay",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { color: red; background-color: pink; } li { font-size: 24px; font-weight: 900; } .blue { color: blue; }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: background-color: aqua;",
+          "امسح الكود كله واكتب الشكل النهائي: .btn1 { background-color: aqua; } .btn2:hover { background-color: yellow; }",
+          "امسح الكود كله واكتب الشكل النهائي: .btn1:hover { background-color: lime; } .btn2:hover { background-color: yellow; }"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: .btn1:hover { background-color: lime; transition: 2s; } .btn2:hover { background-color: yellow; }",
+          "امسح الكود كله واكتب الشكل النهائي: .btn1:hover { background-color: lime; transition: 2s; } .btn2:hover { background-color: yellow; transition: 5s; }"
+        ]
+      },
+      {
+        "title": "الدرس 4",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { border: solid; }",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { border: double; }",
+          "أدخل الكود في المربع: 10px",
+          "أدخل الكود في المربع: blue"
+        ]
+      }
+    ],
+    "exams": [],
+    "summary": {
+      "lessonsCount": 4,
+      "lessonAnswersCount": 21,
+      "examsCount": 0,
+      "examAnswersCount": 0
+    }
+  },
+  {
+    "level": 36,
+    "title": "المستوى 36",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "الدرس 1 (مراجعة 34 و35)",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: <h1>Sports Festival Program</h1> / <img src=\"sports.png\">",
+          "امسح الكود كله واكتب الشكل النهائي: My favorite fruit is <span class=\"apple\">Apple</span> / My favorite animal is <span class=\"giraffe\">Giraffe</span>",
+          "امسح الكود كله واكتب الشكل النهائي: # Event Content Survey / Opinion / <input type=\"text\"> / <input type=\"submit\">",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { background-color: pink; } li { font-weight: bold; } .red { color: red; }",
+          "امسح الكود كله واكتب الشكل النهائي: .btn1:hover { background-color: lime; } .btn2:hover { background-color: yellow; transition: 2s; }",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { border: 10px double red; }"
+        ]
+      },
+      {
+        "title": "اختبار منتصف الطريق / مراجعة المستوى 36",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: Menu مع قائمة <ul> لعناصر Hamburger وPizza وSandwich",
+          "باللون الأحمر \"Tomato\" يتم عرض النص",
+          "Phone Number مع حقل الإدخال",
+          "أدخل الكود في المربع: value=\"Submit\"",
+          "امسح الكود كله واكتب الشكل النهائي: .btn:hover { background-color: red; }",
+          "امسح الكود كله واكتب الشكل النهائي: .btn:hover { background-color: red; transition: 5s; }",
+          "أدخل الكود في المربع: double",
+          "امسح الكود كله واكتب الشكل النهائي: h1 { border: 10px solid blue; }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 2,
+      "examAnswersCount": 14
+    }
+  },
+  {
+    "level": 37,
+    "title": "المستوى 37",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"A\"; if (bloodType == \"A\") { console.log(\"Today's fortune is decent\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"B\"; if (bloodType == \"A\") { console.log(\"Today's fortune is decent\"); } else if (bloodType == \"B\") { console.log(\"Today's fortune is excellent!\"); } else if (bloodType == \"O\") { console.log(\"Today's fortune looks good!\"); } else if (bloodType == \"AB\") { console.log(\"Today's fortune might not be so good...\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"Unknown\"; if (bloodType == \"A\") { console.log(\"Today's fortune is decent\"); } else if (bloodType == \"B\") { console.log(\"Today's fortune is excellent!\"); } else if (bloodType == \"O\") { console.log(\"Today's fortune looks good!\"); } else if (bloodType == \"AB\") { console.log(\"Today's fortune might not be so good...\"); } else { console.log(\"Let's find out your blood type!\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: switch ثم case ثم break",
+          "أدخل الكود في المربع: default ثم break"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"A\"; switch (bloodType) { case \"A\": console.log(\"Today's fortune is decent\"); break; }",
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"B\"; switch (bloodType) { case \"A\": console.log(\"Today's fortune is decent\"); break; case \"B\": console.log(\"Today's fortune is excellent!\"); break; }",
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"AB\"; switch (bloodType) { case \"A\": console.log(\"Today's fortune is decent\"); break; case \"B\": console.log(\"Today's fortune is excellent!\"); break; case \"O\": console.log(\"Today's fortune looks good!\"); break; case \"AB\": console.log(\"Today's fortune might not be so good...\"); break; }"
+        ]
+      }
+    ],
+    "exams": [],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 11,
+      "examsCount": 0,
+      "examAnswersCount": 0
+    }
+  },
+  {
+    "level": 38,
+    "title": "المستوى 38",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "أدخل الكود في المربع: cookies / 3",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: snacks % 6"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: let members = 40; console.log(members % 6);",
+          "امسح الكود كله واكتب الشكل النهائي: let snacks = 13; if (snacks % 3 > 0) { console.log(\"Rick gets it\"); }"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let donuts = 20; switch (donuts % 3) { case 0: console.log(\"Let's clean up the trash neatly\"); break; }",
+          "امسح الكود كله واكتب الشكل النهائي: let donuts = 20; switch (donuts % 3) { case 0: console.log(\"Let's clean up the trash neatly\"); break; case 1: console.log(\"Give it to Mom\"); break; case 2: console.log(\"Give it to Mom and Dad\"); break; }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 38",
+        "answers": [
+          "1",
+          "year % 12 == 0",
+          "امسح الكود كله واكتب الشكل النهائي: let dayCount = 14; if (dayCount % 7 == 0) { console.log(\"Let's eat a hamburger!\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let dayCount = 11; switch (dayCount % 7) { case 0: console.log(\"Let's eat a hamburger!\"); break; case 4: console.log(\"Let's eat steak!\"); break; }",
+          "امسح الكود كله واكتب الشكل النهائي: let number = 20; switch (number % 3) { case 0: console.log(\"Group A\"); break; case 1: console.log(\"Group B\"); break; case 2: console.log(\"Group C\"); break; }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 8,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 39,
+    "title": "المستوى 39",
+    "lessons": [],
+    "exams": [
+      {
+        "title": "الدرس 1 (مراجعة 37 و38)",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let bloodType = \"Unknown\"; switch (bloodType) { case \"A\": console.log(\"Today's fortune is decent\"); break; case \"B\": console.log(\"Today's fortune is excellent!\"); break; default: console.log(\"Let's find out your blood type!\"); break; }",
+          "امسح الكود كله واكتب الشكل النهائي: let cookies = 20; console.log(cookies % 3);",
+          "امسح الكود كله واكتب الشكل النهائي: let cookies = 20; if (cookies % 3 > 0) { console.log(\"Cody gets it\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let orange = 85; switch (orange % 3) { case 0: console.log(\"They were divided equally\"); break; case 1: console.log(\"Give it to Grandma\"); break; case 2: console.log(\"Give it to the neighbors\"); break; }"
+        ]
+      },
+      {
+        "title": "اختبار منتصف الطريق / مراجعة المستوى 39",
+        "answers": [
+          "عندما لا تتطابق القيمة مع أي من الحالات",
+          "500~1500",
+          "امسح الكود كله واكتب الشكل النهائي: let letter = \"B\"; switch (letter) { case \"A\": console.log(\"Well done!\"); break; case \"B\": console.log(\"Keep up the good work\"); break; case \"C\": console.log(\"Let's try a little harder\"); break; }",
+          "1",
+          "امسح الكود كله واكتب الشكل النهائي: let dayCount = 14; if (dayCount % 7 == 0) { console.log(\"Let's eat a hamburger!\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: let number = 20; switch (number % 3) { case 0: console.log(\"Group A\"); break; case 1: console.log(\"Group B\"); break; case 2: console.log(\"Group C\"); break; }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 0,
+      "lessonAnswersCount": 0,
+      "examsCount": 2,
+      "examAnswersCount": 11
+    }
+  },
+  {
+    "level": 40,
+    "title": "المستوى 40",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: let",
+          "أدخل الكود في المربع: const"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "const",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: const day = 7;",
+          "أدخل الكود في المربع: let day = 30;",
+          "أدخل الكود في المربع: const myBirthday = \"September 1st\";"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: const weather = \"Cloudy\"; if (weather != \"Rainy\"){ console.log(\"Play soccer\"); }",
+          "امسح الكود كله واكتب الشكل النهائي: const myScore = 90; if (myScore != 100){ console.log(\"Aim for a perfect score!\"); }"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 40",
+        "answers": [
+          "أدخل الكود في المربع: const num;",
+          "let",
+          "امسح الكود كله واكتب الشكل النهائي: let num; num = 3; num = 5; console.log(num);",
+          "a != 100",
+          "امسح الكود كله واكتب الشكل النهائي: const answer1 = 1023; const answer2 = 1024; if (answer1 != answer2) { console.log(\"Let's review once more!\"); }"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 10,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 41,
+    "title": "المستوى 41",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "لا توجد أسئلة"
+        ]
+      },
+      {
+        "title": "الدرس 2",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "أدخل الكود في المربع: while ثم money > comics"
+        ]
+      },
+      {
+        "title": "الدرس 3",
+        "answers": [
+          "اختيار ما يناسبك (مثل: هامبرغر)",
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: let money = 520; let count = 0; while (money < 3800) { count ++; money += 450; } console.log(\"Save for \" + count + \" times\");"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "مراجعة المستوى 41",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: for (let i = 0; i < 3; i++) { console.log(\"Programming\"); }",
+          "while ( condition ) { process; }",
+          "0 / 1 / 2",
+          "امسح الكود كله واكتب الشكل النهائي: let money = 1000; const snacks = 230; while (money > snacks) { money = money - snacks; console.log(money); }",
+          "امسح الكود كله واكتب الشكل النهائي: let money = 600; let month = 0; while (money < 4000) { month ++; money += 800; } console.log(\"Save for \" + month + \" months\");"
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 3,
+      "lessonAnswersCount": 6,
+      "examsCount": 1,
+      "examAnswersCount": 5
+    }
+  },
+  {
+    "level": 42,
+    "title": "المستوى 42",
+    "lessons": [
+      {
+        "title": "الدرس 1",
+        "answers": [
+          "الضغط على \"تشغيل الكود\" بدون تعديل",
+          "امسح الكود كله واكتب الشكل النهائي: إخراج القيمة النهائية وحفظ المشروع/المهمة وفق خطوات المستوى الختامي"
+        ]
+      }
+    ],
+    "exams": [
+      {
+        "title": "الاختبار / المراجعة النهائية للمستوى 42",
+        "answers": [
+          "امسح الكود كله واكتب الشكل النهائي: تطبيق جمل if / else if / else وswitch وحلقات for وwhile والدوال والمصفوفات (Array) وconst وlet حسب متطلبات المحرر في المنصة."
+        ]
+      }
+    ],
+    "summary": {
+      "lessonsCount": 1,
+      "lessonAnswersCount": 2,
+      "examsCount": 1,
+      "examAnswersCount": 1
+    }
+  }
+]
