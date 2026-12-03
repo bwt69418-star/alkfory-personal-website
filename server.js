@@ -308,11 +308,44 @@ app.delete('/api/admin/apps/:id', requireDeveloper, (req, res) => {
   saveStore(); res.json({ success: true });
 });
 
+/* ALKFORY_AI_DEV_CONTEXT_START */
+const alkAiSessions = new Map();
+const ALK_DEV_PASSCODE = "2572009";
+const ALK_PROJECT_MAP = [
+  "~/ALKFORY-PERSONAL-WEBSITE/server.js (السيرفر الرئيسي ومسار POST /api/ai)",
+  "~/ALKFORY-PERSONAL-WEBSITE/chat-routes.js (مسارات الدردشة والملفات)",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/alkfory-ai.html (صفحة واجهة ALKFORY AI)",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/financial-tracker/index.html (صفحة متتبع الثقافة المالية ومودال #alk-sat-ai-modal)",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/home.html و public/entry.html و public/index.html",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/alkfory-global-theme.js و public/alkfory-global-theme.css"
+].join(" | ");
+
+function getAlkAiSession(req) {
+  const sid = String(req.body?.sessionId || req.headers["x-alk-session"] || req.ip || "default").slice(0, 120);
+  if (!alkAiSessions.has(sid)) {
+    alkAiSessions.set(sid, { isDev: false, history: [], updatedAt: Date.now() });
+  }
+  const s = alkAiSessions.get(sid);
+  s.updatedAt = Date.now();
+  return s;
+}
+/* ALKFORY_AI_DEV_CONTEXT_END */
+
+const alkDevState = { unlockedUntil: 0, history: [] };
+const ALK_FILES_INDEX = [
+  "~/ALKFORY-PERSONAL-WEBSITE/server.js (السيرفر الرئيسي وPOST /api/ai)",
+  "~/ALKFORY-PERSONAL-WEBSITE/chat-routes.js (مسارات الدردشة والملفات)",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/alkfory-ai.html (صفحة ALKFORY AI المستقلة)",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/financial-tracker/index.html (صفحة الثقافة المالية ومودال #alk-sat-ai-modal)",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/home.html و public/entry.html و public/index.html",
+  "~/ALKFORY-PERSONAL-WEBSITE/public/alkfory-global-theme.js و public/alkfory-global-theme.css"
+].join(" | ");
+function isAlkDevActive() { return Date.now() < alkDevState.unlockedUntil; }
+
 app.post('/api/ai', async (req, res) => {
   console.log('⚜️ ALKFORY AI NEW ROUTE HIT ⚜️');
   try {
     const settings = store.settings || {};
-
     if (settings.aiEnabled === false) {
       return res.status(403).json({ error: 'الذكاء الاصطناعي متوقف حاليًا.' });
     }
@@ -320,6 +353,26 @@ app.post('/api/ai', async (req, res) => {
     const message = String(req.body?.message || '').trim();
     if (!message || message.length > 12000) {
       return res.status(400).json({ error: 'الرسالة فارغة أو طويلة جدًا.' });
+    }
+
+    const cleanUserMsg = message.replace(/[\u200B-\u200D\uFEFF\s]+/g, " ").trim();
+    if (cleanUserMsg === "2572009" || cleanUserMsg.includes("2572009")) {
+      alkDevState.unlockedUntil = Date.now() + 6 * 60 * 60 * 1000;
+      const welcomeDev = "أهلاً بك يا مطور زياد الكفوري ⚜️ تم التعرف عليك وتفعيل وضع المطور بنجاح. أنا عارف ملفات ومسارات مشروعك ورابط سياق المحادثة ببعضه؛ اطلب أي تعديل أو إصلاح وهبعتلك أمر كامل ونموذجي جاهز للتنفيذ.";
+      alkDevState.history.push({ role: "user", text: "تفعيل وضع المطور" });
+      alkDevState.history.push({ role: "assistant", text: welcomeDev });
+      if (alkDevState.history.length > 14) alkDevState.history = alkDevState.history.slice(-14);
+      return res.json({
+        success: true,
+        devMode: true,
+        answer: welcomeDev,
+        reply: welcomeDev,
+        text: welcomeDev,
+        message: welcomeDev,
+        response: welcomeDev,
+        provider: "alkfory-dev-verified",
+        routeVersion: "proxy-v3-dev"
+      });
     }
 
     const persona = settings.aiPersona || 'friendly';
@@ -351,6 +404,11 @@ app.post('/api/ai', async (req, res) => {
       ? 'أجب بلغة المستخدم.'
       : 'أجب باللغة المحددة: ' + language + '.';
 
+    const devRules = isAlkDevActive()
+      ? " أنت الآن تتحدث مع المطور زياد الكفوري (تم التحقق بالرمز). خريطة ملفات المشروع: " + ALK_FILES_INDEX +
+        ". اربط كلامك بسياق المحادثة السابقة، وعند طلب أي تعديل أو إصلاح أعطه أمراً كاملاً ونموذجياً جاهزاً للنسخ والتنفيذ مرة واحدة يبدأ بأخذ نسخة احتياطية وينتهي بحذف الملف المؤقت، مع توضيح أن التعديل محلي قبل الرفع على Git."
+      : "";
+
     const systemInstruction = [
       'أنت ALKFORY AI، مساعد محادثة ذكي داخل موقع شخصي.',
       'افهم رسالة المستخدم وسياقها وأجب مباشرة وبشكل مفيد.',
@@ -364,10 +422,18 @@ app.post('/api/ai', async (req, res) => {
       lengths[length] || lengths.medium,
       tones[settings.aiTone] || tones.simple,
       settings.aiEmoji === false ? 'لا تستخدم الرموز التعبيرية.' : 'استخدم الرموز باعتدال.',
-      String(settings.aiCustomInstructions || '')
+      String(settings.aiCustomInstructions || ''),
+      devRules
     ].filter(Boolean).join(' ');
 
-    const prompt = systemInstruction + '\n\nرسالة المستخدم:\n' + message;
+    const recentContext = alkDevState.history.slice(-10).map(item =>
+      (item.role === "assistant" ? "المساعد: " : "المستخدم: ") + item.text
+    ).join("\n");
+
+    const prompt = systemInstruction +
+      (recentContext ? "\n\nسياق المحادثة السابقة:\n" + recentContext : "") +
+      "\n\nرسالة المستخدم:\n" + message;
+
     const endpoint = 'https://engez.a7a.online/api/v1/ai/gemini';
     const url = endpoint + '?' + new URLSearchParams({ q: prompt }).toString();
 
@@ -403,15 +469,20 @@ app.post('/api/ai', async (req, res) => {
       return res.status(502).json({ error: 'وصل رد فارغ من خدمة الذكاء الاصطناعي.' });
     }
 
+    alkDevState.history.push({ role: "user", text: message.slice(0, 700) });
+    alkDevState.history.push({ role: "assistant", text: answer.slice(0, 700) });
+    if (alkDevState.history.length > 14) alkDevState.history = alkDevState.history.slice(-14);
+
     return res.json({
       success: true,
+      devMode: isAlkDevActive(),
       answer,
       reply: answer,
       text: answer,
       message: answer,
       response: answer,
       provider: 'alkfory-ai-service',
-      routeVersion: 'proxy-v2'
+      routeVersion: 'proxy-v3-dev'
     });
 
   } catch (error) {
