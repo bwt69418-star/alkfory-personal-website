@@ -6451,5 +6451,290 @@ setInterval(() => {
 })();
 </script>
 <!-- ALKFORY_LEFT_SAT_AI_END -->
+<style id="alk-ai-hide-brand-header">
+  html.alk-ai-session-open body > header,
+  html.alk-ai-session-open #alkfory-brand,
+  html.alk-ai-session-open #alkfory-brand * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
+<script id="alk-ai-hide-brand-header-js">
+(function () {
+  try {
+    function checkAiModal() {
+      const modal = document.getElementById("alk-sat-ai-modal");
+      let open = false;
+      if (modal) {
+        const cs = window.getComputedStyle(modal);
+        const r = modal.getBoundingClientRect();
+        open = cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0 && r.width > 50 && r.height > 50;
+      }
+      document.documentElement.classList.toggle("alk-ai-session-open", open);
+      if (document.body) document.body.classList.toggle("alk-ai-session-open", open);
+
+      const targets = [];
+      document.querySelectorAll("body > header, #alkfory-brand").forEach(el => targets.push(el));
+      for (const el of targets) {
+        if (!el || el.closest("#alk-sat-ai-modal")) continue;
+        if (open) {
+          if (!("alkPrevDisp" in el.dataset)) {
+            el.dataset.alkPrevDisp = el.style.display || "";
+            el.dataset.alkPrevVis = el.style.visibility || "";
+            el.dataset.alkPrevOp = el.style.opacity || "";
+          }
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("visibility", "hidden", "important");
+          el.style.setProperty("opacity", "0", "important");
+        } else if ("alkPrevDisp" in el.dataset) {
+          el.style.display = el.dataset.alkPrevDisp;
+          el.style.visibility = el.dataset.alkPrevVis;
+          el.style.opacity = el.dataset.alkPrevOp;
+          delete el.dataset.alkPrevDisp;
+          delete el.dataset.alkPrevVis;
+          delete el.dataset.alkPrevOp;
+        }
+      }
+    }
+
+    setInterval(checkAiModal, 80);
+    window.addEventListener("load", checkAiModal);
+    document.addEventListener("click", () => {
+      setTimeout(checkAiModal, 10);
+      setTimeout(checkAiModal, 100);
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<style id="ALK-AI-CONTROLS-LAYOUT-STYLE">
+  #alk-ai-right-mid-close {
+    position: fixed;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    z-index: 2147483647;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(180, 15, 55, 0.92);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    display: none;
+  }
+  #alk-ai-bottom-right-dock {
+    position: fixed;
+    right: 10px;
+    bottom: 74px;
+    z-index: 2147483646;
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 240px;
+  }
+  #alk-ai-bottom-right-dock .alk-docked-ai-btn {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    z-index: auto !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  }
+</style>
+<script id="ALK-AI-CONTROLS-LAYOUT-SCRIPT">
+(function () {
+  try {
+    const dockedItems = [];
+
+    function getModal() {
+      return document.getElementById("alk-sat-ai-modal");
+    }
+
+    function isOpen(m) {
+      if (!m) return false;
+      const cs = window.getComputedStyle(m);
+      const r = m.getBoundingClientRect();
+      return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0 && r.width > 40 && r.height > 40;
+    }
+
+    function ensureDocks() {
+      let dock = document.getElementById("alk-ai-bottom-right-dock");
+      if (!dock) {
+        dock = document.createElement("div");
+        dock.id = "alk-ai-bottom-right-dock";
+        document.body.appendChild(dock);
+      }
+
+      let closeBtn = document.getElementById("alk-ai-right-mid-close");
+      if (!closeBtn) {
+        closeBtn = document.createElement("button");
+        closeBtn.id = "alk-ai-right-mid-close";
+        closeBtn.type = "button";
+        closeBtn.textContent = "إغلاق";
+        closeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const m = getModal();
+          if (!m) return;
+          const candidates = Array.from(m.querySelectorAll("button, [role='button'], a, span"));
+          const closeTarget = candidates.find(el => {
+            if (el.id === "alk-ai-right-mid-close") return false;
+            const t = (el.textContent || "").trim();
+            const aria = (el.getAttribute("aria-label") || "").trim();
+            return t === "إغلاق" || t === "×" || t === "✕" || /close|إغلاق/i.test(aria);
+          });
+          if (closeTarget) {
+            closeTarget.click();
+          } else {
+            m.style.display = "none";
+          }
+        });
+        document.body.appendChild(closeBtn);
+      }
+      return { dock, closeBtn };
+    }
+
+    function findActionButtons(m) {
+      const all = Array.from(m.querySelectorAll("button, [role='button']"));
+      let settingsBtn = null;
+      let newChatBtn = null;
+      let historyBtn = null;
+
+      for (const el of all) {
+        if (el.id === "alk-ai-right-mid-close") continue;
+        if (el.closest("#alk-ai-bottom-right-dock")) continue;
+        const txt = (el.textContent || "").trim();
+        const title = (el.getAttribute("title") || "") + " " + (el.getAttribute("aria-label") || "");
+        if (!newChatBtn && /دردشة جديدة|محادثة جديدة|new chat/i.test(txt + " " + title)) {
+          newChatBtn = el;
+        } else if (!historyBtn && /سجل الدردشات|السجلات|سجل|history/i.test(txt + " " + title)) {
+          historyBtn = el;
+        } else if (!settingsBtn && /إعدادات|الإعدادات|settings|⚙/i.test(txt + " " + title)) {
+          settingsBtn = el;
+        }
+      }
+      return [settingsBtn, newChatBtn, historyBtn].filter(Boolean);
+    }
+
+    function applyLayout() {
+      const m = getModal();
+      const { dock, closeBtn } = ensureDocks();
+      const open = isOpen(m);
+
+      closeBtn.style.display = open ? "inline-flex" : "none";
+      dock.style.display = open ? "flex" : "none";
+
+      if (!open) {
+        while (dockedItems.length) {
+          const item = dockedItems.pop();
+          if (item && item.el && item.parent && item.el.isConnected) {
+            item.el.classList.remove("alk-docked-ai-btn");
+            if (item.next && item.next.parentNode === item.parent) {
+              item.parent.insertBefore(item.el, item.next);
+            } else {
+              item.parent.appendChild(item.el);
+            }
+          }
+        }
+        return;
+      }
+
+      const btns = findActionButtons(m);
+      for (const btn of btns) {
+        if (btn.parentElement !== dock) {
+          dockedItems.push({
+            el: btn,
+            parent: btn.parentElement,
+            next: btn.nextSibling
+          });
+          btn.classList.add("alk-docked-ai-btn");
+          dock.appendChild(btn);
+        }
+      }
+    }
+
+    setInterval(applyLayout, 120);
+    document.addEventListener("click", () => {
+      setTimeout(applyLayout, 20);
+      setTimeout(applyLayout, 140);
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<script id="ALK-KEEP-KB-DIRECT">
+(function () {
+  function findInput() {
+    const modal = document.getElementById("alk-sat-ai-modal");
+    const list = modal ? Array.from(modal.querySelectorAll("textarea, input")) : [];
+    const target = list.find(el => {
+      const t = (el.type || "").toLowerCase();
+      return t !== "hidden" && t !== "file" && !el.disabled;
+    });
+    if (target) return target;
+    return Array.from(document.querySelectorAll("textarea, input[type='text']")).find(el => {
+      const ph = (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "");
+      return /اسأل|اكتب|رسالة|ask|type|chat|ai/i.test(ph);
+    }) || null;
+  }
+
+  function refocusNow() {
+    const inp = findInput();
+    if (!inp) return;
+    try { inp.focus({ preventScroll: true }); } catch (_) { try { inp.focus(); } catch (__) {} }
+    if (typeof inp.setSelectionRange === "function") {
+      try {
+        const len = (inp.value || "").length;
+        inp.setSelectionRange(len, len);
+      } catch (_) {}
+    }
+  }
+
+  function burstRefocus() {
+    refocusNow();
+    requestAnimationFrame(refocusNow);
+    [15, 50, 120, 250, 500].forEach(ms => setTimeout(refocusNow, ms));
+  }
+
+  function isSendControl(el) {
+    if (!el) return false;
+    const btn = el.closest ? el.closest("button, [role='button'], input[type='submit']") : null;
+    if (!btn) return false;
+    const id = (btn.id || "").toLowerCase();
+    const txt = (btn.textContent || "").trim();
+    const aria = (btn.getAttribute("aria-label") || "").trim();
+    const title = (btn.getAttribute("title") || "").trim();
+    return id.includes("send") || txt === "إرسال" || /إرسال|send/i.test(aria + " " + title);
+  }
+
+  ["pointerdown", "mousedown", "click"].forEach(evName => {
+    document.addEventListener(evName, (e) => {
+      if (isSendControl(e.target)) {
+        burstRefocus();
+      }
+    }, true);
+  });
+
+  document.addEventListener("submit", () => {
+    burstRefocus();
+  }, true);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      const active = document.activeElement;
+      if (active && (active.tagName === "TEXTAREA" || active.tagName === "INPUT")) {
+        burstRefocus();
+      }
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
