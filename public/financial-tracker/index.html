@@ -6362,7 +6362,7 @@ setInterval(() => {
           const hist = loadHistory() || [];
           const geminiContents = hist
             .filter(m => m && m.text)
-            .slice(-12)
+            .slice(-60)
             .map(m => ({
               role: m.role === "user" ? "user" : "model",
               parts: [{ text: m.text }]
@@ -6736,5 +6736,445 @@ setInterval(() => {
   }, true);
 })();
 </script>
+
+<script id="alk-paste-large-ok">
+document.addEventListener("paste", function(e) {
+  const el = document.getElementById("alk-sat-ai-input") || (e.target && e.target.closest && e.target.closest("textarea, input"));
+  if (!el) return;
+  el.removeAttribute("maxlength");
+  const clip = (e.clipboardData || window.clipboardData);
+  const pasted = clip ? clip.getData("text") : "";
+  if (pasted && pasted.length > 2000) {
+    e.preventDefault();
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, start) + pasted + el.value.slice(end);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}, true);
+</script>
+
+<style id="alk-green-scroll-and-hide-red-close">
+  #alk-sat-ai-close,
+  [id*="alk-sat-ai"] button[aria-label*="إغلاق"],
+  [id*="alk-sat-ai"] button[title*="إغلاق"],
+  .alk-floating-close,
+  .alk-red-close-btn {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #alk-ai-scroll-bottom-btn {
+    position: fixed;
+    left: 18px;
+    bottom: 84px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  #alk-ai-scroll-bottom-btn:active {
+    transform: scale(0.92);
+  }
+</style>
+<button id="alk-ai-scroll-bottom-btn" type="button" aria-label="النزول إلى آخر الشات" title="آخر الشات">↓</button>
+<script id="alk-green-scroll-js">
+(function() {
+  function hideSideRedCloseButtons() {
+    document.querySelectorAll("button, a, div, span").forEach(function(el) {
+      if (!el || el.id === "alk-ai-scroll-bottom-btn") return;
+      const txt = (el.textContent || "").trim();
+      const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      const bg = cs ? cs.backgroundColor : "";
+      const pos = cs ? cs.position : "";
+      const isCloseWord = txt === "إغلاق" || txt === "إغلاق ✕" || txt === "✕";
+      const isRedish = /rgb(s*(1[2-9]d|2dd)s*,s*([0-6]?d)s*,s*([0-6]?d)s*)/i.test(bg) || /#([89a-f][0-9a-f]|ef|ff)[0-3][0-9a-f][0-3][0-9a-f]/i.test(bg);
+      const insideModal = !!(el.closest && (el.closest("#alk-sat-ai-modal") || el.closest("#alk-sat-ai-card")));
+      if ((isCloseWord && (insideModal || pos === "fixed" || pos === "absolute")) || (insideModal && isCloseWord && isRedish)) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  function updateGreenArrowVisibility() {
+    const btn = document.getElementById("alk-ai-scroll-bottom-btn");
+    const msgs = document.getElementById("alk-sat-ai-msgs");
+    const modal = document.getElementById("alk-sat-ai-modal");
+    if (!btn) return;
+    const modalOpen = !!(modal && window.getComputedStyle(modal).display !== "none");
+    if (!modalOpen || !msgs) {
+      btn.style.display = "none";
+      return;
+    }
+    const distanceFromBottom = msgs.scrollHeight - (msgs.scrollTop + msgs.clientHeight);
+    btn.style.display = distanceFromBottom > 90 ? "flex" : "none";
+  }
+
+  function scrollChatToBottom() {
+    const msgs = document.getElementById("alk-sat-ai-msgs");
+    if (msgs) {
+      msgs.scrollTo({ top: msgs.scrollHeight, behavior: "smooth" });
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+    setTimeout(updateGreenArrowVisibility, 180);
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("alk-ai-scroll-bottom-btn");
+    if (btn) btn.addEventListener("click", scrollChatToBottom);
+  });
+
+  const btnEl = document.getElementById("alk-ai-scroll-bottom-btn");
+  if (btnEl) btnEl.addEventListener("click", scrollChatToBottom);
+
+  document.addEventListener("scroll", function(e) {
+    if (e && e.target && e.target.id === "alk-sat-ai-msgs") {
+      updateGreenArrowVisibility();
+    }
+  }, true);
+
+  const obs = new MutationObserver(function() {
+    hideSideRedCloseButtons();
+    updateGreenArrowVisibility();
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+  setInterval(function() {
+    hideSideRedCloseButtons();
+    updateGreenArrowVisibility();
+  }, 500);
+})();
+</script>
+
+
+<script id="alk-open-ai-at-bottom-js">
+(function() {
+  function jumpToLatestMsg() {
+    const msgs = document.getElementById("alk-sat-ai-msgs");
+    if (!msgs) return;
+    const go = function() {
+      msgs.scrollTop = msgs.scrollHeight;
+      if (msgs.lastElementChild && msgs.lastElementChild.scrollIntoView) {
+        try { msgs.lastElementChild.scrollIntoView({ block: "end" }); } catch (e) {}
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+    go();
+    requestAnimationFrame(go);
+    setTimeout(go, 60);
+    setTimeout(go, 200);
+    setTimeout(go, 450);
+  }
+
+  if (typeof window.openAiModal === "function" && !window.__alkOpenAiWrapped) {
+    const origOpen = window.openAiModal;
+    window.openAiModal = function() {
+      const res = origOpen.apply(this, arguments);
+      jumpToLatestMsg();
+      return res;
+    };
+    window.__alkOpenAiWrapped = true;
+  }
+
+  document.addEventListener("click", function(e) {
+    const trigger = e.target && e.target.closest ? e.target.closest("#alk-left-ai-btn, [id*="ai" i][role="button"], button") : null;
+    if (!trigger) return;
+    const txt = (trigger.textContent || "").trim().toUpperCase();
+    if (trigger.id === "alk-left-ai-btn" || txt.includes("ALKFORY AI") || txt.includes("AI")) {
+      setTimeout(jumpToLatestMsg, 30);
+    }
+  }, true);
+
+  const modal = document.getElementById("alk-sat-ai-modal");
+  if (modal) {
+    const obs = new MutationObserver(function() {
+      const disp = window.getComputedStyle ? window.getComputedStyle(modal).display : modal.style.display;
+      if (disp && disp !== "none") {
+        jumpToLatestMsg();
+      }
+    });
+    obs.observe(modal, { attributes: true, attributeFilter: ["style", "class"] });
+  }
+})();
+</script>
+
+
+<script id="alk-force-open-at-last-msg-v2">
+(function() {
+  let lockUntil = 0;
+
+  function forceBottomNow() {
+    const msgs = document.getElementById("alk-sat-ai-msgs");
+    if (!msgs) return;
+    msgs.scrollTop = msgs.scrollHeight;
+    const last = msgs.lastElementChild;
+    if (last && typeof last.scrollIntoView === "function") {
+      try { last.scrollIntoView({ block: "end", inline: "nearest" }); } catch (e) {}
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function engageBottomLock() {
+    lockUntil = Date.now() + 1800;
+    [0, 40, 120, 260, 500, 900, 1400, 1750].forEach(function(ms) {
+      setTimeout(function() {
+        if (Date.now() <= lockUntil) forceBottomNow();
+      }, ms);
+    });
+  }
+
+  document.addEventListener("click", function(e) {
+    const t = e.target && e.target.closest ? e.target.closest("button, a, div, span") : null;
+    if (!t) return;
+    const label = ((t.id || "") + " " + (t.className || "") + " " + (t.textContent || "")).toLowerCase();
+    if (label.includes("alk-left-ai") || label.includes("alkfory ai") || label.includes("ai")) {
+      engageBottomLock();
+    }
+  }, true);
+
+  const rootObs = new MutationObserver(function() {
+    const modal = document.getElementById("alk-sat-ai-modal");
+    if (!modal) return;
+    const st = window.getComputedStyle ? window.getComputedStyle(modal) : null;
+    const isVisible = st ? (st.display !== "none" && st.visibility !== "hidden") : (modal.style.display !== "none");
+    if (isVisible && !modal.dataset.alkSeenOpen) {
+      modal.dataset.alkSeenOpen = "1";
+      engageBottomLock();
+    } else if (!isVisible) {
+      delete modal.dataset.alkSeenOpen;
+    }
+    if (Date.now() <= lockUntil) {
+      forceBottomNow();
+    }
+  });
+  rootObs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+
+  const msgsObs = new MutationObserver(function() {
+    if (Date.now() <= lockUntil) {
+      forceBottomNow();
+    }
+  });
+  function attachMsgsObserver() {
+    const msgs = document.getElementById("alk-sat-ai-msgs");
+    if (msgs && !msgs.dataset.alkMsgsObs) {
+      msgs.dataset.alkMsgsObs = "1";
+      msgsObs.observe(msgs, { childList: true, subtree: true });
+    }
+  }
+  attachMsgsObserver();
+  setInterval(attachMsgsObserver, 600);
+})();
+</script>
+
+
+<style id="alk-sticky-input-foot-fix">
+  #alk-sat-ai-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    display: none;
+    align-items: stretch !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: 2147483640 !important;
+  }
+  #alk-sat-ai-card {
+    width: 100% !important;
+    max-width: 760px !important;
+    height: var(--alk-vv-height, 100dvh) !important;
+    max-height: var(--alk-vv-height, 100dvh) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+  }
+  #alk-sat-ai-head {
+    flex: 0 0 auto !important;
+  }
+  #alk-sat-ai-msgs {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 14px !important;
+  }
+  #alk-sat-ai-foot {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    bottom: 0 !important;
+    z-index: 20 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: inherit !important;
+  }
+  #alk-sat-ai-input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-height: 120px !important;
+    overflow-y: auto !important;
+  }
+  #alk-sat-ai-send {
+    flex: 0 0 auto !important;
+  }
+  #alk-ai-scroll-bottom-btn {
+    bottom: 76px !important;
+  }
+</style>
+<script id="alk-sticky-input-foot-js">
+(function() {
+  function syncViewportHeight() {
+    const vv = window.visualViewport;
+    const h = vv ? Math.round(vv.height) : window.innerHeight;
+    if (h && h > 160) {
+      document.documentElement.style.setProperty("--alk-vv-height", h + "px");
+    }
+    const msgs = document.getElementById("alk-sat-ai-msgs");
+    if (msgs) {
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncViewportHeight);
+    window.visualViewport.addEventListener("scroll", syncViewportHeight);
+  }
+  window.addEventListener("resize", syncViewportHeight);
+
+  document.addEventListener("focusin", function(e) {
+    if (e && e.target && e.target.id === "alk-sat-ai-input") {
+      setTimeout(syncViewportHeight, 60);
+      setTimeout(syncViewportHeight, 260);
+    }
+  }, true);
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest("#alk-sat-ai-send") : null;
+    if (btn) {
+      setTimeout(syncViewportHeight, 80);
+      setTimeout(syncViewportHeight, 250);
+    }
+  }, true);
+
+  syncViewportHeight();
+})();
+</script>
+
+
+<script id="alk-instant-clean-reply-js">
+(function() {
+  function cleanText(t) {
+    return String(t || "").replace(/**/g, "");
+  }
+  const origFetch = window.fetch;
+  if (typeof origFetch === "function" && !window.__alkInstantFetchWrapped) {
+    window.fetch = async function(input, init) {
+      const url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+      const res = await origFetch.apply(this, arguments);
+      if (url.includes("/api/ai")) {
+        const clone = res.clone();
+        clone.json().then(function(data) {
+          setTimeout(function() {
+            const msgs = document.getElementById("alk-sat-ai-msgs");
+            if (!msgs) return;
+            const lastBot = msgs.querySelector(".alk-ai-bot:last-child");
+            const raw = (data && (data.answer || data.reply || data.text || data.message || (typeof data.response === "string" ? data.response : (data.response && data.response.reply)))) || "";
+            if (lastBot && raw) {
+              lastBot.textContent = cleanText(raw).trim();
+            }
+            msgs.querySelectorAll(".alk-ai-bot").forEach(function(b) {
+              b.textContent = cleanText(b.textContent);
+            });
+            msgs.scrollTop = msgs.scrollHeight;
+          }, 20);
+        }).catch(function() {});
+      }
+      return res;
+    };
+    window.__alkInstantFetchWrapped = true;
+  }
+})();
+</script>
+
+
+
+
+
+
+<style id="alk-stable-menu-and-hide-top">
+  [id*="alk-sat-ai"] button[title*="الأعلى"],
+  [id*="alk-sat-ai"] button[aria-label*="الأعلى"],
+  .alk-hide-top-btn {
+    display: none !important;
+  }
+  #alk-sat-ai-menu .alk-moved-new-chat-btn {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    margin: 0 0 8px 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+<script id="alk-stable-menu-and-hide-top-js">
+(function() {
+  function hideTopOnce() {
+    document.querySelectorAll("button, a").forEach(function(el) {
+      if (!el || el.dataset.alkTopHidden) return;
+      const t = (el.textContent || "").trim();
+      if (t.includes("العودة للأعلى")) {
+        el.dataset.alkTopHidden = "1";
+        el.classList.add("alk-hide-top-btn");
+      }
+    });
+  }
+
+  function placeNewChatOnce() {
+    const menu = document.getElementById("alk-sat-ai-menu");
+    if (!menu) return;
+    let btn = menu.querySelector(".alk-moved-new-chat-btn");
+    if (!btn) {
+      document.querySelectorAll("button").forEach(function(b) {
+        if (btn) return;
+        if ((b.textContent || "").trim().includes("دردشة جديدة")) {
+          btn = b;
+        }
+      });
+      if (btn && btn.parentElement !== menu) {
+        btn.classList.add("alk-moved-new-chat-btn");
+        menu.insertBefore(btn, menu.firstChild);
+      }
+    } else if (menu.firstElementChild !== btn) {
+      menu.insertBefore(btn, menu.firstChild);
+    }
+  }
+
+  hideTopOnce();
+  placeNewChatOnce();
+
+  const mo = new MutationObserver(function() {
+    hideTopOnce();
+    placeNewChatOnce();
+  });
+  mo.observe(document.body || document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
