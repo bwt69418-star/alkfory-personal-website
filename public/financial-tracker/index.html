@@ -5881,5 +5881,575 @@ setInterval(() => {
 })();
 </script>
 <!-- ALKFORY_QUREO_CODE_BOXES_END -->
+<!-- ALKFORY_LEFT_SAT_AI_START -->
+<style id="alk-sat-ai-css">
+  #alk-left-ai-btn {
+    position: fixed;
+    left: 16px;
+    bottom: 74px;
+    z-index: 2147483640;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #4a0719, #7a0c24);
+    color: #fff;
+    border: 1px solid rgba(255, 77, 109, 0.45);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(122, 12, 36, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    letter-spacing: 0.4px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  #alk-left-ai-btn:hover {
+    filter: brightness(1.08);
+  }
+  #alk-left-ai-btn:active {
+    transform: scale(0.96);
+  }
+  #alk-sat-ai-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 2147483647;
+    background: #120f17;
+    display: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  #alk-sat-ai-card {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    background: #120f17;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #fff;
+    direction: rtl;
+    box-sizing: border-box;
+    position: relative;
+  }
+  #alk-sat-ai-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #1a1423;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .alk-ai-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #alk-sat-ai-more-btn {
+    background: #261d33;
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  #alk-sat-ai-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fde68a;
+  }
+  #alk-sat-ai-close {
+    background: #2a2136;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #alk-sat-ai-menu {
+    position: absolute;
+    top: 54px;
+    right: 12px;
+    z-index: 25;
+    width: 265px;
+    max-width: calc(100vw - 24px);
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #191324;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 14px;
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
+    box-sizing: border-box;
+  }
+  #alk-menu-new-chat {
+    width: 100%;
+    background: #241933;
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.6);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  #alk-menu-new-chat:hover {
+    background: #302145;
+  }
+  .alk-ai-history-frame {
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 10px;
+    background: #120e1a;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+  .alk-ai-history-title {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background: #1f172c;
+    color: #fde68a;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .alk-ai-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .alk-ai-archive-item {
+    background: #1d1629;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: right;
+    color: #f3f4f6;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .alk-ai-archive-item:hover {
+    border-color: rgba(251, 191, 36, 0.5);
+  }
+  #alk-sat-ai-msgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .alk-ai-msg {
+    max-width: 88%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .alk-ai-user {
+    align-self: flex-start;
+    background: #881337;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .alk-ai-bot {
+    align-self: flex-end;
+    background: #1b1624;
+    color: #f3f4f6;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-bottom-left-radius: 4px;
+  }
+  #alk-sat-ai-foot {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #181320;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+  }
+  #alk-sat-ai-input {
+    flex: 1;
+    min-height: 42px;
+    max-height: 120px;
+    resize: none;
+    background: #0c0a10;
+    color: #fff;
+    border: 1px solid #382f46;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  #alk-sat-ai-send {
+    background: linear-gradient(120deg, #9f1239, #e11d48);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+<script id="alk-sat-ai-js">
+(function () {
+  try {
+    const STORAGE_KEY = "alkfory_sat_gemini_key_v1";
+    const CHAT_HISTORY_KEY = "alkfory_ai_chat_history_v1";
+    const CHAT_SESSIONS_KEY = "alkfory_ai_chat_sessions_v1";
+    const B64_KEY = "QVEuQWI4Uk42SmVWM0RSMUFybTRGd1F2RHBXTU1zVWZIR09tbGVTWEFnMXVPOTA3QjdYRHc=";
+    const WELCOME_MSG = "أهلاً بك في ALKFORY AI ✨ قولي محتاج إيه النهاردة؟ 😊";
+    const SYSTEM_PROMPT = "أنت ALKFORY AI، مساعد ذكي ودود وعملي يرد بشكل طبيعي ومباشر على أي سؤال أو موضوع في أي مجال بأسلوب واضح ومفيد. من صممك وبناك هو زياد الكفوري، وإذا سألك أحد من صنعك أو من هو زياد الكفوري فاذكر بوضوح أن زياد الكفوري هو صانعك ومطورك. استخدم إيموجي مناسباً ومعبراً عن الكلام في رسائلك بشكل طبيعي وغير مبالغ فيه.";
+
+    function resolveKey() {
+      try {
+        if (B64_KEY) {
+          const decoded = atob(B64_KEY);
+          if (decoded) {
+            localStorage.setItem(STORAGE_KEY, decoded);
+            return decoded;
+          }
+        }
+      } catch (e) {}
+      try {
+        return localStorage.getItem(STORAGE_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(CHAT_HISTORY_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveHistory(list) {
+      try {
+        localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function loadSessions() {
+      try {
+        const raw = localStorage.getItem(CHAT_SESSIONS_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSessions(sessions) {
+      try {
+        localStorage.setItem(CHAT_SESSIONS_KEY, JSON.stringify(sessions.slice(0, 40)));
+      } catch (e) {}
+    }
+
+    function archiveCurrentSession() {
+      const hist = loadHistory() || [];
+      const userMsgs = hist.filter(m => m && m.role === "user" && m.text && m.text.trim());
+      if (!userMsgs.length) return;
+      const firstQ = userMsgs[0].text.trim();
+      const title = firstQ.length > 34 ? firstQ.slice(0, 34) + "..." : firstQ;
+      const sessions = loadSessions();
+      sessions.unshift({
+        id: String(Date.now()),
+        title,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        messages: hist
+      });
+      saveSessions(sessions);
+    }
+
+    function alignAboveBackToTop(btn) {
+      if (!btn) return;
+      const all = Array.from(document.querySelectorAll("button,a,div"));
+      const topBtn = all.find(el => {
+        if (!el || el.id === "alk-left-ai-btn") return false;
+        const txt = (el.textContent || "").trim();
+        if (!txt.includes("العودة للأعلى")) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 30 && r.height > 20;
+      });
+      if (topBtn) {
+        const r = topBtn.getBoundingClientRect();
+        const cs = window.getComputedStyle(topBtn);
+        if (cs.position === "fixed") {
+          const fromBottom = Math.max(66, window.innerHeight - r.top + 8);
+          btn.style.bottom = fromBottom + "px";
+          btn.style.left = Math.max(12, Math.round(r.left)) + "px";
+        }
+      }
+    }
+
+    function renderHistory(msgsBox) {
+      msgsBox.innerHTML = "";
+      let hist = loadHistory();
+      if (!hist || !hist.length) {
+        hist = [{ role: "bot", text: WELCOME_MSG }];
+        saveHistory(hist);
+      }
+      for (const item of hist) {
+        const div = document.createElement("div");
+        div.className = "alk-ai-msg " + (item.role === "user" ? "alk-ai-user" : "alk-ai-bot");
+        div.textContent = item.text || "";
+        msgsBox.appendChild(div);
+      }
+      msgsBox.scrollTop = msgsBox.scrollHeight;
+    }
+
+    function renderMenuSessions(listEl, msgsBox, menuEl) {
+      const sessions = loadSessions();
+      listEl.innerHTML = "";
+      if (!sessions.length) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "font-size:12px;color:#cbd5e1;padding:6px;text-align:center;";
+        empty.textContent = "لا توجد سجلات محفوظة بعد.";
+        listEl.appendChild(empty);
+        return;
+      }
+      for (const s of sessions) {
+        const row = document.createElement("div");
+        row.className = "alk-ai-archive-item";
+        const tSpan = document.createElement("span");
+        tSpan.textContent = s.title || "دردشة محفوظة";
+        const dSpan = document.createElement("span");
+        dSpan.style.cssText = "font-size:10.5px;color:#fde68a;flex-shrink:0;";
+        dSpan.textContent = s.time || "";
+        row.appendChild(tSpan);
+        row.appendChild(dSpan);
+        row.addEventListener("click", () => {
+          archiveCurrentSession();
+          saveHistory(Array.isArray(s.messages) && s.messages.length ? s.messages : [{ role: "bot", text: WELCOME_MSG }]);
+          renderHistory(msgsBox);
+          menuEl.style.display = "none";
+        });
+        listEl.appendChild(row);
+      }
+    }
+
+    function ensureAiUI() {
+      let leftBtn = document.getElementById("alk-left-ai-btn");
+      if (!leftBtn) {
+        leftBtn = document.createElement("button");
+        leftBtn.type = "button";
+        leftBtn.id = "alk-left-ai-btn";
+        leftBtn.addEventListener("click", openAiModal);
+        document.body.appendChild(leftBtn);
+      }
+      leftBtn.textContent = "ALKFORY AI";
+      leftBtn.title = "ALKFORY AI";
+      alignAboveBackToTop(leftBtn);
+
+      let modal = document.getElementById("alk-sat-ai-modal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "alk-sat-ai-modal";
+        modal.innerHTML =
+          "<div id=\"alk-sat-ai-card\" role=\"dialog\" aria-modal=\"true\">" +
+            "<div id=\"alk-sat-ai-head\">" +
+              "<div class=\"alk-ai-head-right\">" +
+                "<button type=\"button\" id=\"alk-sat-ai-more-btn\" aria-label=\"خيارات\">⋮</button>" +
+                "<div id=\"alk-sat-ai-title\">ALKFORY AI</div>" +
+              "</div>" +
+              "<button type=\"button\" id=\"alk-sat-ai-close\">إغلاق ✕</button>" +
+            "</div>" +
+            "<div id=\"alk-sat-ai-menu\">" +
+              "<button type=\"button\" id=\"alk-menu-new-chat\">دردشة جديدة ✨</button>" +
+              "<div class=\"alk-ai-history-frame\">" +
+                "<div class=\"alk-ai-history-title\">سجل الدردشات 📜</div>" +
+                "<div class=\"alk-ai-history-list\" id=\"alk-menu-history-list\"></div>" +
+              "</div>" +
+            "</div>" +
+            "<div id=\"alk-sat-ai-msgs\"></div>" +
+            "<div id=\"alk-sat-ai-foot\">" +
+              "<textarea id=\"alk-sat-ai-input\" rows=\"1\" placeholder=\"اكتب أي حاجة عايز تسأل فيها...\"></textarea>" +
+              "<button type=\"button\" id=\"alk-sat-ai-send\">إرسال</button>" +
+            "</div>" +
+          "</div>";
+
+        document.body.appendChild(modal);
+
+        const msgsBox = modal.querySelector("#alk-sat-ai-msgs");
+        const menuEl = modal.querySelector("#alk-sat-ai-menu");
+        const moreBtn = modal.querySelector("#alk-sat-ai-more-btn");
+        const histListEl = modal.querySelector("#alk-menu-history-list");
+
+        renderHistory(msgsBox);
+
+        moreBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (menuEl.style.display === "flex") {
+            menuEl.style.display = "none";
+          } else {
+            renderMenuSessions(histListEl, msgsBox, menuEl);
+            menuEl.style.display = "flex";
+          }
+        });
+
+        modal.addEventListener("click", (e) => {
+          if (!menuEl.contains(e.target) && e.target !== moreBtn) {
+            menuEl.style.display = "none";
+          }
+        });
+
+        modal.querySelector("#alk-sat-ai-close").addEventListener("click", () => {
+          menuEl.style.display = "none";
+          modal.style.display = "none";
+        });
+
+        modal.querySelector("#alk-menu-new-chat").addEventListener("click", () => {
+          menuEl.style.display = "none";
+          archiveCurrentSession();
+          const fresh = [{ role: "bot", text: WELCOME_MSG }];
+          saveHistory(fresh);
+          renderHistory(msgsBox);
+        });
+
+        const sendBtn = modal.querySelector("#alk-sat-ai-send");
+        const inputEl = modal.querySelector("#alk-sat-ai-input");
+
+        async function handleSend() {
+          const text = (inputEl.value || "").trim();
+          if (!text) return;
+          const apiKey = (resolveKey() || "").trim();
+          if (!apiKey) {
+            appendMsg("bot", "لم يتم العثور على مفتاح API في إعدادات Termux المحلية ⚠️", true);
+            return;
+          }
+          inputEl.value = "";
+          appendMsg("user", text, true);
+          const replyEl = appendMsg("bot", "", false);
+
+          const hist = loadHistory() || [];
+          const geminiContents = hist
+            .filter(m => m && m.text)
+            .slice(-12)
+            .map(m => ({
+              role: m.role === "user" ? "user" : "model",
+              parts: [{ text: m.text }]
+            }));
+
+          try {
+            const res = await fetch(
+              "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey),
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                  contents: geminiContents
+                })
+              }
+            );
+            const data = await res.json();
+            if (!res.ok) {
+              const errMsg = (data && data.error && data.error.message) ? data.error.message : "تعذر الاتصال بـ API";
+              replyEl.textContent = "خطأ في API: " + errMsg + " ⚠️";
+              return;
+            }
+            const reply =
+              data &&
+              data.candidates &&
+              data.candidates[0] &&
+              data.candidates[0].content &&
+              data.candidates[0].content.parts &&
+              data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
+            const finalText = reply || "";
+            replyEl.textContent = finalText;
+            if (finalText) {
+              const updated = loadHistory() || [];
+              updated.push({ role: "bot", text: finalText });
+              saveHistory(updated);
+            }
+          } catch (err) {
+            replyEl.textContent = "حدث خطأ في الشبكة أثناء الاتصال بالـ API 🌐";
+          }
+        }
+
+        sendBtn.addEventListener("click", handleSend);
+        inputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            handleSend();
+          }
+        });
+      } else {
+        const t = modal.querySelector("#alk-sat-ai-title");
+        if (t) t.textContent = "ALKFORY AI";
+      }
+
+      return modal;
+    }
+
+    function appendMsg(role, text, persist) {
+      const msgsBox = document.getElementById("alk-sat-ai-msgs");
+      const div = document.createElement("div");
+      div.className = "alk-ai-msg " + (role === "user" ? "alk-ai-user" : "alk-ai-bot");
+      div.textContent = text;
+      msgsBox.appendChild(div);
+      msgsBox.scrollTop = msgsBox.scrollHeight;
+      if (persist && text) {
+        const hist = loadHistory() || [];
+        hist.push({ role, text });
+        saveHistory(hist);
+      }
+      return div;
+    }
+
+    function openAiModal() {
+      resolveKey();
+      const m = ensureAiUI();
+      m.style.display = "flex";
+    }
+
+    resolveKey();
+    document.addEventListener("DOMContentLoaded", ensureAiUI);
+    window.addEventListener("scroll", () => alignAboveBackToTop(document.getElementById("alk-left-ai-btn")), { passive: true });
+    window.addEventListener("resize", () => alignAboveBackToTop(document.getElementById("alk-left-ai-btn")));
+    setTimeout(ensureAiUI, 200);
+    setInterval(ensureAiUI, 1000);
+  } catch (e) {}
+})();
+</script>
+<!-- ALKFORY_LEFT_SAT_AI_END -->
 </body>
 </html>

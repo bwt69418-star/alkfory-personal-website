@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<script id="ALKFORY-FORCE-UPDATE-GATE-V1">
+(() => {
+  const REQUIRED_BUILD = "2026.11.28.1";
+  const BUILD_KEY = "alkfory_app_build_version";
+  const IS_STANDALONE =
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith("android-app://");
+
+  function getInstalledBuild() {
+    try {
+      return localStorage.getItem(BUILD_KEY) || "legacy";
+    } catch (_) {
+      return "legacy";
+    }
+  }
+
+  function markCurrentBuildInstalled() {
+    try {
+      localStorage.setItem(BUILD_KEY, REQUIRED_BUILD);
+    } catch (_) {}
+  }
+
+  function showForceUpdateScreen(currentBuild) {
+    if (document.getElementById("alkfory-force-update-overlay")) return;
+
+    const overlay = document.createElement("div");
+    overlay.id = "alkfory-force-update-overlay";
+    overlay.dir = "rtl";
+    overlay.style.cssText = [
+      "position:fixed",
+      "inset:0",
+      "z-index:2147483647",
+      "background:#070707",
+      "color:#fff",
+      "display:flex",
+      "align-items:center",
+      "justify-content:center",
+      "padding:20px",
+      "font-family:inherit",
+      "text-align:center"
+    ].join(";");
+
+    const box = document.createElement("div");
+    box.style.cssText = [
+      "width:100%",
+      "max-width:410px",
+      "background:#141414",
+      "border:1px solid #c2003d",
+      "border-radius:18px",
+      "padding:24px 18px",
+      "box-shadow:0 16px 45px rgba(0,0,0,0.85)"
+    ].join(";");
+
+    box.innerHTML = `
+      <div style="font-size:38px;margin-bottom:10px">⚠️</div>
+      <h2 style="margin:0 0 8px;color:#ff4778;font-size:20px">تحديث إجباري مطلوب</h2>
+      <p style="margin:0 0 16px;color:#ccc;font-size:13px;line-height:1.7">
+        تم نشر تعديلات جديدة على <strong style="color:#fff">ALKFORY</strong> ولا يمكن فتح التطبيق بالنسخة القديمة حتى يتم التحديث إلى الإصدار الجديد.
+      </p>
+      <div style="background:#1c1c1c;border:1px solid #2e2e2e;border-radius:10px;padding:10px;font-size:12px;color:#aaa;margin-bottom:16px">
+        <div>النسخة الحالية: <strong style="color:#ff8aa8">${currentBuild}</strong></div>
+        <div style="margin-top:4px">النسخة المطلوبة: <strong style="color:#4ade80">${REQUIRED_BUILD}</strong></div>
+      </div>
+      <button type="button" id="alk-do-update-now" style="width:100%;padding:12px;background:linear-gradient(120deg,#7a0026,#c2003d);color:#fff;border:1px solid #ff4778;border-radius:11px;font-size:14px;font-weight:bold;cursor:pointer;margin-bottom:8px">
+        تحديث وتحميل أحدث نسخة الآن
+      </button>
+      <button type="button" id="alk-check-update-again" style="width:100%;padding:10px;background:#202020;color:#ddd;border:1px solid #3c3c3c;border-radius:11px;font-size:12px;font-weight:bold;cursor:pointer">
+        إعادة التحقق بعد التحديث
+      </button>
+    `;
+
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+
+    box.querySelector("#alk-do-update-now")?.addEventListener("click", async () => {
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (const r of regs) await r.update();
+        }
+        if (window.caches && caches.keys) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (_) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", REQUIRED_BUILD);
+      url.searchParams.set("t", String(Date.now()));
+      window.location.replace(url.toString());
+    });
+
+    box.querySelector("#alk-check-update-again")?.addEventListener("click", () => {
+      window.location.reload();
+    });
+  }
+
+  function enforceUpdateGate() {
+    const params = new URLSearchParams(window.location.search);
+    const urlBuild = params.get("v");
+    const installedBuild = getInstalledBuild();
+
+    // لو المستخدم فتح النسخة الجديدة فعلاً من الرابط المحدث أو تم تثبيتها
+    if (urlBuild === REQUIRED_BUILD || installedBuild === REQUIRED_BUILD) {
+      markCurrentBuildInstalled();
+      if (urlBuild === REQUIRED_BUILD) {
+        params.delete("v");
+        params.delete("t");
+        const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+        window.history.replaceState({}, "", cleanUrl);
+      }
+      return;
+    }
+
+    // لو التطبيق مثبت (Standalone / WebAPK) أو له نسخة سابقة غير مطابقة للإصدار المطلوب
+    if (IS_STANDALONE || installedBuild !== "legacy") {
+      showForceUpdateScreen(installedBuild);
+    } else {
+      // أول زيارة للمتصفح العادي تحصل على النسخة الجديدة مباشرة
+      markCurrentBuildInstalled();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", enforceUpdateGate, { once: true });
+  } else {
+    enforceUpdateGate();
+  }
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكفوري</title>
+<link rel="stylesheet" href="css/style.css?v=20">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{padding:15px 12px;text-align:center}
+#alkfory-brand{display:flex;align-items:center;justify-content:center;gap:12px}
+#alkfory-brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #b00035}
+#alkfory-brand h1{font-size:25px;margin:0;color:#ff2020 !important;letter-spacing:2px}
+main{width:100%;padding:10px 12px}
+#login{display:block!important}
+#login .card{width:100%;max-width:390px;margin:12px auto;padding:20px 17px;background:#151515;border:1px solid #8f002b;border-radius:16px;box-shadow:0 5px 25px #000}
+#login h2{text-align:center;margin:0 0 8px;color:#fff;font-size:22px}
+#login .subtitle{text-align:center;color:#aaa;margin:0 0 20px;font-size:14px}
+#loginForm{display:flex;flex-direction:column;gap:12px}
+#loginForm input,#loginForm select{width:100%;padding:13px 12px;background:#090909;color:#fff;border:1px solid #444;border-radius:9px;font-size:15px;outline:none}
+#loginForm input:focus,#loginForm select:focus{border-color:#e00046}
+#loginForm select{
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:left 13px center;
+  padding-left:38px;
+}
+#loginForm button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+  filter:grayscale(1);
+}
+#loginForm button{padding:14px;border:0;border-radius:10px;background:#b00035;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+#alkfory-loading-status{display:none}
+#alkfory-answer-results{display:none;width:100%;max-width:700px;margin:18px auto;padding:18px;background:#151515;color:#fff;border:1px solid #b00035;border-radius:14px}
+#alkfory-answer-results h2,#alkfory-answer-results h3{color:#ff4778}
+
+.alkfory-creator-ticker{
+  width:180px; max-width:42vw; height:28px;
+  overflow:hidden; position:relative; flex-shrink:1;
+  display:flex; align-items:center; direction:ltr;
+}
+.alkfory-creator-ticker span{
+  position:absolute; white-space:nowrap;
+  color:#ff2020; font-size:14px; font-weight:bold;
+  animation:alkforyTicker 6s linear infinite;
+}
+@keyframes alkforyTicker{
+  0%{transform:translateX(110%)}
+  20%{transform:translateX(0)}
+  53%{transform:translateX(0)}
+  100%{transform:translateX(-120%)}
+}
+
+
+.alkfory-creator-ticker span{font-size:9px !important}
+.alkfory-creator-ticker .ticker-dev{
+  color:#00e676 !important;
+  font-weight:900;
+}
+
+
+.alkfory-creator-ticker span{
+  font-size:9px !important;
+}
+.alkfory-creator-ticker .ticker-dev{
+  font-size:9px !important;
+}
+
+
+.alkfory-subtitle{
+  color:#00e676 !important;
+  font-weight:800;
+}
+#alkfory-hint{
+  position:fixed; inset:0; z-index:99999;
+  display:none; align-items:center; justify-content:center;
+  background:#000b; padding:20px;
+}
+#alkfory-hint .hint-box{
+  width:100%; max-width:310px; padding:22px;
+  border:1px solid #00e676; border-radius:14px;
+  background:#111; color:white; text-align:center;
+  box-shadow:0 0 20px #00e67333;
+  font-size:15px; line-height:1.8;
+}
+#alkfory-hint button{
+  margin-top:14px; padding:8px 25px;
+  border:0; border-radius:8px;
+  background:#00e676; color:#000; font-weight:bold;
+}
+
+
+#alkfory-menu-button{
+  order:3; border:1px solid #b00035; background:#151515;
+  color:#ff3030; border-radius:9px; width:34px;height:34px;
+  font-size:25px;cursor:pointer;line-height:20px;
+}
+#alkfory-menu-panel{
+  display:none;position:absolute;z-index:10000;top:48px;left:8px;
+  width:190px;background:#151515;border:1px solid var(--accent,#b00035);
+  border-radius:12px;padding:9px;box-shadow:0 8px 25px #000b;
+}
+#alkfory-menu-panel button{
+  display:block;width:100%;margin:5px 0;padding:11px;
+  background:#222;color:white;border:1px solid #333;
+  border-radius:8px;text-align:right;font-size:14px;
+}
+#alkfory-settings{
+  display:none;position:fixed;inset:0;z-index:10001;
+  background:#000c;align-items:center;justify-content:center;padding:18px;
+}
+#alkfory-settings .settings-box{
+  width:100%;max-width:340px;max-height:85vh;overflow:auto;
+  background:#151515;color:white;border:1px solid var(--accent,#b00035);
+  border-radius:15px;padding:18px;text-align:center;
+}
+#alkfory-settings h3{color:var(--accent,#ff3030)}
+#alkfory-settings button{
+  width:100%;padding:11px;margin:5px 0;border-radius:8px;
+  background:#242424;color:white;border:1px solid #444;
+}
+#alkfory-settings .close-settings{background:var(--accent,#b00035)}
+body[data-theme="green"]{--accent:#00c878;--text-accent:#39a9ff}
+body[data-theme="blue"]{--accent:#168cff;--text-accent:#53c7ff}
+body[data-theme="purple"]{--accent:#a855f7;--text-accent:#d8a5ff}
+body[data-theme="default"]{--accent:#b00035;--text-accent:#ff4778}
+body[data-theme] #alkfory-brand h1{color:var(--accent)!important}
+body[data-theme] .alkfory-subtitle{color:var(--text-accent)!important}
+body[data-theme] button:not(#alkfory-menu-button){border-color:var(--accent)}
+
+</style>
+<style>
+/* ALKFORY GLOBAL THEMES */
+body[data-theme="default"]{
+ --accent:#b00035;--accent2:#ff3030;--text-accent:#ff4778;
+ --soft-accent:#35101c;--border-accent:#b00035;
+}
+body[data-theme="green"]{
+ --accent:#00b86b;--accent2:#00e676;--text-accent:#42bfff;
+ --soft-accent:#092b20;--border-accent:#00b86b;
+}
+body[data-theme="blue"]{
+ --accent:#087cf0;--accent2:#168cff;--text-accent:#53c7ff;
+ --soft-accent:#0b2038;--border-accent:#087cf0;
+}
+body[data-theme="purple"]{
+ --accent:#923be0;--accent2:#c084fc;--text-accent:#e0b5ff;
+ --soft-accent:#281438;--border-accent:#923be0;
+}
+
+/* ألوان الموقع بالكامل */
+body[data-theme]{
+ --main-color:var(--accent);
+}
+body[data-theme] #alkfory-brand h1,
+body[data-theme] h1,
+body[data-theme] h2,
+body[data-theme] h3{
+ color:var(--accent2)!important;
+}
+body[data-theme] .alkfory-subtitle,
+body[data-theme] a,
+body[data-theme] .ticker-dev{
+ color:var(--text-accent)!important;
+}
+body[data-theme] button,
+body[data-theme] input:focus,
+body[data-theme] select:focus{
+ border-color:var(--accent)!important;
+}
+body[data-theme] button[type="submit"],
+body[data-theme] #loginForm button,
+body[data-theme] .close-settings{
+ background:var(--accent)!important;
+}
+body[data-theme] input,
+body[data-theme] select,
+body[data-theme] textarea{
+ accent-color:var(--accent);
+}
+body[data-theme] #alkfory-brand img{
+ border-color:var(--accent)!important;
+}
+body[data-theme] main,
+body[data-theme] section,
+body[data-theme] .card,
+body[data-theme] #alkfory-answer-results,
+body[data-theme] .settings-box{
+ border-color:var(--border-accent)!important;
+}
+body[data-theme] #alkfory-answer-results h2,
+body[data-theme] #alkfory-answer-results h3{
+ color:var(--accent2)!important;
+}
+ border-color:var(--accent)!important;
+}
+body[data-theme] .alkfory-creator-ticker span{
+ color:var(--accent2)!important;
+}
+body[data-theme] .alkfory-creator-ticker .ticker-dev{
+ color:var(--text-accent)!important;
+}
+body[data-theme] #alkfory-menu-button{
+ color:var(--accent2)!important;
+ border-color:var(--accent)!important;
+}
+body[data-theme] #alkfory-menu-panel button,
+body[data-theme] #alkfory-settings button{
+ border-color:var(--accent)!important;
+}
+body[data-theme] .hint-box,
+body[data-theme] #alkfory-hint .hint-box{
+ border-color:var(--accent)!important;
+}
+</style><style>
+/* إصلاح قائمة الإعدادات وصفحة الألوان */
+#alkfory-menu-button{
+  font-size:27px!important;
+  line-height:20px!important;
+  width:34px!important;
+  height:34px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#alkfory-theme-page{
+  display:none!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:100002!important;
+  background:#080808!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:18px!important;
+  overflow-y:auto!important;
+}
+#alkfory-theme-page.alkfory-theme-open{
+  display:flex!important;
+}
+#alkfory-theme-page .settings-box{
+  width:100%!important;
+  max-width:360px!important;
+  max-height:85vh!important;
+  overflow-y:auto!important;
+}
+.alkfory-color-grid{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:10px!important;
+  margin:18px 0!important;
+}
+.alkfory-color-choice{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  padding:13px!important;
+}
+.alkfory-color-dot{
+  width:20px!important;
+  height:20px!important;
+  border-radius:50%!important;
+  flex-shrink:0!important;
+}
+</style>
+<style id='ALKFORY-HEADER-COLORS-FIX'>
+#alkfory-menu-button{
+  font-size:25px!important;
+  transform:none!important;
+  font-family:Arial,sans-serif!important;
+  font-weight:bold!important;
+  letter-spacing:0!important;
+}
+body[data-theme="default"] #alkfory-brand h1{
+  color:#ff2020!important;
+}
+body[data-theme="default"] .alkfory-subtitle{
+  color:#00e676!important;
+}
+body[data-theme="default"] .alkfory-creator-ticker .ticker-dev{
+  color:#00e676!important;
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="ALKFORY-HEADER-FINAL">
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body > header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: 62px !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  z-index: 999999 !important;
+  background: #080808 !important;
+  border-bottom: 1px solid #8f002b !important;
+}
+#alkfory-brand {
+  direction: ltr !important;
+  display: grid !important;
+  grid-template-columns: auto auto 1fr auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 54px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#alkfory-menu-button {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+#alkfory-brand h1 {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  margin: 0 !important;
+}
+.alkfory-creator-ticker {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+}
+#alkfory-brand img {
+  grid-column: 4 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+}
+body > main {
+  margin-top: 0 !important;
+  padding-top: 62px !important;
+  box-sizing: border-box !important;
+}
+#login {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+#login .card {
+  margin-top: 0 !important;
+}
+</style>
+
+
+<link rel="stylesheet" href="/alkfory-global-theme.css">
+
+<style id="ALKFORY-EXACT-TOPBAR-STYLE">
+  header {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px 14px !important;
+    background: #080808 !important;
+    position: relative !important;
+    z-index: 50 !important;
+  }
+  #alkfory-brand {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+  #alkfory-brand img {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 2px solid #b00035 !important;
+    display: block !important;
+  }
+  #alkfory-brand h1 {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    color: #ff2020 !important;
+    letter-spacing: 1.5px !important;
+  }
+  #alkfory-menu-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    border: 1px solid #b00035 !important;
+    background: #151515 !important;
+    color: #ff2a2a !important;
+    border-radius: 10px !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+
+<!-- ALKFORY_FRESH_WALLET_REBUILD_START -->
+<style id="alkfory-fresh-wallet-css">
+  #alk-fresh-wallet-box {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #0b090e;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .alk-fw-lbl {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fde68a;
+  }
+  .alk-fw-in {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #151118;
+    color: #fff;
+    font-size: 13px;
+  }
+  .alk-fw-pick {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px dashed rgba(251, 191, 36, 0.75);
+    background: rgba(251, 191, 36, 0.08);
+    color: #fef3c7;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .alk-fw-img {
+    max-width: 100%;
+    max-height: 150px;
+    border-radius: 8px;
+    display: none;
+    margin: 4px auto 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .alk-fw-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #be123c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .alk-fw-status {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #fde68a;
+    min-height: 18px;
+  }
+</style>
+
+<script id="alkfory-fresh-wallet-js">
+(function () {
+  const DB_KEY = 'alkfory_fresh_ops_lock';
+  let imgData = '';
+  let imgInfo = null;
+
+  function readLocks() {
+    try { return JSON.parse(localStorage.getItem(DB_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveLocks(d) {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(d)); }
+    catch (e) {}
+  }
+
+  function getUserId() {
+    const inputs = Array.from(document.querySelectorAll('input'));
+    for (const inp of inputs) {
+      if (['alk-fw-from', 'alk-fw-last5'].includes(inp.id)) continue;
+      if (inp.type === 'password' || inp.type === 'file') continue;
+      const val = (inp.value || '').trim();
+      if (/^d{4,}$/.test(val)) return val;
+    }
+    return '';
+  }
+
+  function checkImage(file, imgEl) {
+    return new Promise((resolve) => {
+      if (!file || !/^image/(png|jpe?g|webp)$/i.test(file.type)) {
+        resolve({ ok: false, err: 'اختر صورة (PNG / JPG / WEBP) من تطبيق أنا فودافون أو الرسايل.' });
+        return;
+      }
+      if (file.size < 10000) {
+        resolve({ ok: false, err: 'حجم الصورة صغير جداً؛ ارفع لقطة شاشة واضحة من أنا فودافون أو الرسايل.' });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const res = ev.target && ev.target.result;
+        if (typeof res !== 'string') {
+          resolve({ ok: false, err: 'تعذر قراءة الصورة.' });
+          return;
+        }
+        const im = new Image();
+        im.onload = function () {
+          if (im.naturalWidth < 200 || im.naturalHeight < 200) {
+            resolve({ ok: false, err: 'أبعاد الصورة صغيرة؛ اختر صورة واضحة من أنا فودافون أو الرسايل.' });
+            return;
+          }
+          if (imgEl) {
+            imgEl.src = res;
+            imgEl.style.display = 'block';
+          }
+          resolve({ ok: true, url: res, meta: { name: file.name || 'proof', w: im.naturalWidth, h: im.naturalHeight } });
+        };
+        im.onerror = () => resolve({ ok: false, err: 'الملف المحدد ليس صورة صالحة.' });
+        im.src = res;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function rebuildFreshButton() {
+    if (document.getElementById('alk-fresh-wallet-box')) return;
+
+    const oldBtn = Array.from(document.querySelectorAll('button')).find(b =>
+      (b.textContent || '').includes('إرسال طلب تأكيد التحويل')
+    );
+    const oldInp = Array.from(document.querySelectorAll('input')).find(i =>
+      (i.placeholder || '').includes('آخر 4 أرقام') || (i.placeholder || '').includes('رقم المحفظة')
+    );
+
+    const anchor = oldBtn || oldInp;
+    if (!anchor || !anchor.parentElement) return;
+
+    if (oldInp) oldInp.remove();
+    if (oldBtn) oldBtn.remove();
+
+    const box = document.createElement('div');
+    box.id = 'alk-fresh-wallet-box';
+
+    const l1 = document.createElement('div');
+    l1.className = 'alk-fw-lbl';
+    l1.textContent = 'الرقم المحوّل منه (11 رقم)';
+
+    const i1 = document.createElement('input');
+    i1.id = 'alk-fw-from';
+    i1.className = 'alk-fw-in';
+    i1.type = 'tel';
+    i1.maxLength = 11;
+    i1.placeholder = '010xxxxxxxx';
+
+    const l2 = document.createElement('div');
+    l2.className = 'alk-fw-lbl';
+    l2.textContent = 'آخر 5 أرقام من رقم العملية';
+
+    const i2 = document.createElement('input');
+    i2.id = 'alk-fw-last5';
+    i2.className = 'alk-fw-in';
+    i2.type = 'text';
+    i2.inputMode = 'numeric';
+    i2.maxLength = 5;
+    i2.placeholder = '12345';
+
+    const l3 = document.createElement('div');
+    l3.className = 'alk-fw-lbl';
+    l3.textContent = 'إضافة صورة من تطبيق أنا فودافون أو الرسايل';
+
+    const fileInp = document.createElement('input');
+    fileInp.type = 'file';
+    fileInp.accept = 'image/*';
+    fileInp.style.display = 'none';
+
+    const pickBtn = document.createElement('button');
+    pickBtn.type = 'button';
+    pickBtn.className = 'alk-fw-pick';
+    pickBtn.textContent = 'اختيار صورة الإثبات (أنا فودافون / الرسايل)';
+
+    const prev = document.createElement('img');
+    prev.className = 'alk-fw-img';
+
+    const status = document.createElement('div');
+    status.className = 'alk-fw-status';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'alk-fw-btn';
+    btn.textContent = 'فحص وحفظ التحويل وربطه بالمعرّف';
+
+    pickBtn.addEventListener('click', () => fileInp.click());
+
+    fileInp.addEventListener('change', async function () {
+      const f = this.files && this.files[0];
+      if (!f) return;
+      status.style.color = '#fde68a';
+      status.textContent = 'جارٍ فحص الصورة...';
+      const v = await checkImage(f, prev);
+      if (!v.ok) {
+        imgData = '';
+        imgInfo = null;
+        prev.style.display = 'none';
+        status.style.color = '#fda4af';
+        status.textContent = v.err;
+        return;
+      }
+      imgData = v.url;
+      imgInfo = v.meta;
+      pickBtn.textContent = 'تم اختيار: ' + v.meta.name + ' (تغيير)';
+      status.style.color = '#6ee7b7';
+      status.textContent = 'تم فحص الصورة (' + v.meta.w + '×' + v.meta.h + ').';
+    });
+
+    btn.addEventListener('click', function () {
+      const uid = getUserId();
+      if (!uid) {
+        status.style.color = '#fda4af';
+        status.textContent = 'اكتب المعرّف أولاً عشان تتقفل البيانات على حسابك.';
+        return;
+      }
+
+      const fromNum = (i1.value || '').replace(/D/g, '').trim();
+      const last5 = (i2.value || '').replace(/D/g, '').trim();
+
+      if (!/^01[0125]d{8}$/.test(fromNum)) {
+        status.style.color = '#fda4af';
+        status.textContent = 'الرقم المحوّل منه لازم يكون 11 رقم يبدأ بـ 010/011/012/015.';
+        return;
+      }
+
+      if (!/^d{5}$/.test(last5)) {
+        status.style.color = '#fda4af';
+        status.textContent = 'آخر 5 أرقام من رقم العملية لازم تكون 5 أرقام.';
+        return;
+      }
+
+      if (!imgData || !imgInfo) {
+        status.style.color = '#fda4af';
+        status.textContent = 'لازم تضيف صورة من أنا فودافون أو الرسايل الأول.';
+        return;
+      }
+
+      const locks = readLocks();
+      const opKey = 'op_' + last5;
+      if (locks[opKey] && locks[opKey].owner !== uid) {
+        status.style.color = '#fda4af';
+        status.textContent = 'رقم العملية ده مستخدم بالفعل على حساب تاني ومينفعش يدخل على حسابك.';
+        return;
+      }
+
+      locks[opKey] = { owner: uid, fromNum, last5, file: imgInfo.name, at: Date.now() };
+      saveLocks(locks);
+      try {
+        localStorage.setItem('alkfory_fresh_lock_' + uid, JSON.stringify({
+          fromNum, last5, file: imgInfo.name, img: imgData
+        }));
+      } catch (e) {}
+
+      status.style.color = '#6ee7b7';
+      status.textContent = '✅ تم فحص وحفظ التحويل للمعرّف (' + uid + ') ومحدش يقدر يدخلها على حسابه.';
+    });
+
+    box.appendChild(l1);
+    box.appendChild(i1);
+    box.appendChild(l2);
+    box.appendChild(i2);
+    box.appendChild(l3);
+    box.appendChild(fileInp);
+    box.appendChild(pickBtn);
+    box.appendChild(prev);
+    box.appendChild(btn);
+    box.appendChild(status);
+
+    anchor.parentElement.appendChild(box);
+  }
+
+  document.addEventListener('DOMContentLoaded', rebuildFreshButton);
+  setInterval(rebuildFreshButton, 400);
+})();
+</script>
+<!-- ALKFORY_FRESH_WALLET_REBUILD_END -->
+</body>
+</html>
