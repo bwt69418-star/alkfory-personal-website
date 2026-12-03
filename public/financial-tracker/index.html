@@ -7176,5 +7176,130 @@ document.addEventListener("paste", function(e) {
 })();
 </script>
 
+
+
+
+
+
+<style id="alk-lock-input-bottom-forever">
+  #alk-sat-ai-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: var(--alk-vv-height, 100dvh) !important;
+    max-height: var(--alk-vv-height, 100dvh) !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+  #alk-sat-ai-card {
+    height: 100% !important;
+    max-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  #alk-sat-ai-msgs {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  #alk-sat-ai-foot {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    margin-top: auto !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: 0 !important;
+    transform: none !important;
+    z-index: 30 !important;
+  }
+</style>
+<script id="alk-lock-input-bottom-js">
+(function() {
+  function applyLockedViewport() {
+    const vv = window.visualViewport;
+    const h = vv ? Math.round(vv.height) : window.innerHeight;
+    const topOffset = vv ? Math.round(vv.offsetTop) : 0;
+    if (h && h > 160) {
+      document.documentElement.style.setProperty("--alk-vv-height", h + "px");
+    }
+    const modal = document.getElementById("alk-sat-ai-modal");
+    if (modal) {
+      modal.style.setProperty("height", h + "px", "important");
+      modal.style.setProperty("max-height", h + "px", "important");
+      modal.style.setProperty("top", topOffset + "px", "important");
+    }
+    const foot = document.getElementById("alk-sat-ai-foot");
+    if (foot) {
+      foot.style.setProperty("transform", "none", "important");
+      foot.style.setProperty("top", "auto", "important");
+    }
+  }
+  applyLockedViewport();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", applyLockedViewport);
+    window.visualViewport.addEventListener("scroll", applyLockedViewport);
+  }
+  window.addEventListener("resize", applyLockedViewport);
+  setInterval(applyLockedViewport, 500);
+})();
+</script>
+
+
+
+
+
+<style id="alk-split-cmd-bubble-style">
+.alk-cmd-solo-bubble{margin-top:8px!important;padding:10px 12px!important;border-radius:12px!important;background:#090d16!important;border:1px solid #22c55e!important;color:#e2e8f0!important;font-family:monospace!important;font-size:12px!important;line-height:1.55!important;white-space:pre-wrap!important;word-break:break-word!important;direction:ltr!important;text-align:left!important;user-select:all!important;}
+.alk-copy-cmd-mini-btn{margin-top:6px;padding:5px 12px;border-radius:8px;border:1px solid #16a34a;background:#14532d;color:#fff;font-size:12px;cursor:pointer;direction:rtl;}
+</style>
+<script id="alk-split-cmd-bubble-js">
+(function(){
+function isCodeOrCmdLine(t){
+if(!t)return false;
+if(/^(node|Node|python3?|bash|sh|cd|pkill|setsid|git|curl|cp|mv|rm|mkdir|chmod|npm|pm2|systemctl)\b/.test(t))return true;
+if(/^(with\s+open|import\s+|from\s+|def\s+|class\s+|const\s+|let\s+|var\s+|function\s+|if\s*\(|else\b|for\s*\(|while\s*\(|try\b|except\b|catch\b|return\b)/.test(t))return true;
+if(/(\$HOME|\.read\(|\.write\(|writeFileSync|readFileSync|console\.log|print\(|&&|\|\||=>|==)/.test(t))return true;
+if(/^[\{\}\[\]()]+$/.test(t))return true;
+if(/[;{}]$/.test(t)&&!/^[\u0600-\u06FF]/.test(t))return true;
+return false;
+}
+function parseMsg(raw){
+var text=String(raw||"").replace(/```[a-zA-Z]*\n?|```/g,"");
+var m=text.match(/===\s*COMMAND_ONLY\s*===([\s\S]*?)===\s*END_COMMAND\s*===/i);
+if(m){return{explain:text.replace(m[0],"").trim(),cmd:m[1].trim()};}
+var lines=text.split("\n");
+var cmdLines=[];var expLines=[];
+var codeZone=false;
+for(var i=0;i<lines.length;i++){
+var ln=lines[i];var t=ln.trim();
+if(!t){if(codeZone&&cmdLines.length)cmdLines.push(ln);else expLines.push(ln);continue;}
+var isAr=/^[\u0600-\u06FF]/.test(t)&&!isCodeOrCmdLine(t);
+if(isCodeOrCmdLine(t)){codeZone=true;cmdLines.push(ln);}
+else if(codeZone&&!isAr&&cmdLines.length>0){cmdLines.push(ln);}
+else{codeZone=false;expLines.push(ln);}
+}
+if(cmdLines.length>=1&&cmdLines.join("\n").trim().length>=8){return{explain:expLines.join("\n").trim(),cmd:cmdLines.join("\n").trim()};}
+return{explain:text.trim(),cmd:""};
+}
+function renderBubble(el){
+if(!el||el.dataset.alkSplitV3==="1")return;
+var raw=(el.textContent||"").trim();if(!raw)return;
+var res=parseMsg(raw);if(!res.cmd)return;
+el.dataset.alkSplitV3="1";el.innerHTML="";
+if(res.explain){var eDiv=document.createElement("div");eDiv.textContent=res.explain;eDiv.style.whiteSpace="pre-wrap";el.appendChild(eDiv);}
+var cDiv=document.createElement("div");cDiv.className="alk-cmd-solo-bubble";cDiv.textContent=res.cmd;el.appendChild(cDiv);
+var b=document.createElement("button");b.type="button";b.className="alk-copy-cmd-mini-btn";b.textContent="نسخ الأمر لوحده";
+b.addEventListener("click",function(){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(res.cmd).catch(function(){});}
+var ta=document.createElement("textarea");ta.value=res.cmd;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
+b.textContent="تم نسخ الأمر ✓";setTimeout(function(){b.textContent="نسخ الأمر لوحده";},1500);});
+el.appendChild(b);}
+function run(){var msgs=document.getElementById("alk-sat-ai-msgs");if(!msgs)return;msgs.querySelectorAll(".alk-ai-bot").forEach(renderBubble);}
+run();setInterval(run,350);
+})();
+</script>
 </body>
 </html>

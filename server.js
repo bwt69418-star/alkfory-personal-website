@@ -1,3 +1,7 @@
+const STRICT_CODE_GUARD_V4 = "قواعد إلزامية لتقليل أخطاء الأكواد في وضع المطور (V4): 1) اكتب الشرح المختصر أولاً، ثم ضع الأمر الكامل وحده داخل === COMMAND_ONLY === و === END_COMMAND === بدون أي كلام إضافي داخله. 2) ابدأ دائماً بأوامر بحروف صغيرة صحيحة (cd, node -e, python3) وتأكد من وجود المسار والملف. 3) خذ نسخة احتياطية دائماً في ~/.alkfory_backups/ قبل أي تعديل على ملفات المشروع. 4) استخدم فقط الـ IDs والـ classes والمسارات الحقيقية الظاهرة في سياق المشروع، ولا تخمن محدّدات عامة ولا تفرض ألواناً على * بدون داعي. 5) أغلق كل الاقتباسات والأقواس والـ backticks بالكامل، ولا تفك \\n لأسطر حقيقية داخل سلاسل نصية عادية، وتجنب رموز الاستبدال الخاصة في replace.";
+const CMD_QUALITY_RULES_V3 = "قواعد صارمة لكتابة الأوامر والأكواد في وضع المطور (V3): 1) اكتب الشرح المختصر أولاً، ثم ضع الأمر التنفيذي الكامل وحده فقط داخل === COMMAND_ONLY === و === END_COMMAND === بدون أي نص عربي أو شرح داخل الأمر. 2) في أوامر Termux استخدم node -e بحروف صغيرة (node وليس Node) وأغلق كل الأقواس والاقتباسات (single/double quotes و backticks) بشكل كامل، ولا تفك \\n لأسطر حقيقية داخل سلاسل نصية عادية. 3) ابدأ دائماً بأخذ نسخة احتياطية في ~/.alkfory_backups/ قبل أي تعديل على ملفات المشروع. 4) استخدم الـ IDs والـ classes والمسارات الحقيقية الموجودة في سياق المشروع فقط، وتجنب المحددات الواسعة أو فرض ألوان على * بدون داعي. 5) اجعل الكود نظيفاً ومباشراً وقابلاً للتنفيذ في Termux بدون أخطاء نحوية.";
+const CODING_STRICT_RULES_V1 = "قواعد كتابة الأكواد والأوامر في وضع المطور (JS / Node.js / HTML / CSS / Bash): 1) اكتب الشرح المختصر أولاً، ثم اكتب الأمر التنفيذي الكامل وحده داخل === COMMAND_ONLY === و === END_COMMAND === بدون أي كلام داخله. 2) استخدم node -e بحروف صغيرة مع إغلاق كامل لكل الأقواس والاقتباسات (single/double quotes و backticks) وتجنب فك \\n داخل سلاسل نصية عادية. 3) خذ نسخة احتياطية دائماً في ~/.alkfory_backups/ قبل تعديل أي ملف. 4) استخدم الـ IDs والـ classes والمسارات الحقيقية الموجودة في سياق المشروع فقط، وتجنب المحددات الواسعة أو فرض ألوان على * بدون داعي. 5) اجعل الكود نظيفاً وقابلاً للتنفيذ مباشرة في Termux بدون أخطاء نحوية.";
+const ORDER_RULE_V2 = "تنبيه إلزامي في وضع المطور: اكتب الشرح أو التوضيح أولاً بشكل مختصر وواضح، ثم ضع أمر التعديل أو التعطيل لوحده فقط داخل === COMMAND_ONLY === و === END_COMMAND === ليكون جاهزاً للنسخ مباشرة.";
 
 require('./alkfory-screen');
 
@@ -331,6 +335,9 @@ function getAlkAiSession(req) {
 }
 /* ALKFORY_AI_DEV_CONTEXT_END */
 
+
+const COMMAND_ONLY_FORMAT_RULE = "قواعد تنسيق أوامر التعديل والتعطيل في وضع المطور: عند إرسال أمر تعديل كبير أو أمر تعطيل/إيقاف، اكتب الشرح أو التوضيح فوق الأمر أو تحته بشكل منفصل، وضع الأمر نفسه داخل علامتي === COMMAND_ONLY === و === END_COMMAND === لكي يظهر في رسالة مستقلة جاهزة للنسخ وحدها بدون خلط مع الشرح.";
+
 const ALK_PROJECT_TREE = ".env (515B) | .github/workflows/keep-alive.yml (623B) | .gitignore (302B) | .merge-test.log (175B) | 10 (0B) | ALKFORY-BEFORE-AI-20261113-103029.tar.gz (1491214B) | ALKFORY-CHAT-WORK.zip (1659575B) | admin.BACKUP-20261030-164909.html (11384B) | admin.BACKUP-BEFORE-REDESIGN.html (6856B) | admin.BACKUP-BUTTONS-20261030-170634.html (19948B) | admin.BACKUP-MESSAGES-FIX.html (36975B) | admin.BACKUP-ORIGINAL-BEFORE-INBOX.html (21391B) | admin.BACKUP-SETTINGS-20261030-164757.html (11384B) | admin.BEFORE-VISITOR-INBOX-DEPLOY.html (21391B) | admin.html (39797B) | admin.html.backup-before-messages-only-20261113-103348 (39540B) | alkfory-chat-files.zip (56425B) | alkfory-screen.js (3999B) | alkfory_patch.js (4319B) | backup-auto-welcome-20261031-132405/public/home.html (52666B) | backup-before-chat-final-design-20261030-205637/admin.html (34312B) | backup-before-chat-final-design-20261030-205637/home.html (34192B) | backup-before-chat-final-design-20261030-205712/admin.html (34312B) | backup-before-chat-final-design-20261030-205712/home.html (34192B) | backup-before-chat-layout-fix-20261030-205301/admin.html (33610B) | backup-before-chat-layout-fix-20261030-205301/home.html (33490B) | backup-before-chat-order-20261030-204810/admin.html (33291B) | backup-before-chat-order-20261030-204810/chat-routes.js (7248B) | backup-before-chat-order-20261030-204810/home.html (33171B) | backup-before-inline-time-20261030-205952/admin.html (35885B) | backup-before-inline-time-20261030-205952/home.html (35803B) | backup-before-merge-20261031-220648/admin.html (21391B) | backup-before-merge-20261031-220648/public/entry.html (10533B) | backup-before-merge-20261031-220648/public/home.html (20240B) | backup-before-merge-20261031-220648/public/icons/alkfory.svg (492B) | backup-before-merge-20261031-220648/public/manifest.json (442B) | backup-before-merge-20261031-220648/public/sw.js (1342B) | backup-before-merge-20261031-220648/server.js (14474B) | backup-before-messages-fix/admin.html (36975B) | backup-before-messages-fix/home.html (52666B) | backup-before-messages-fix/server.js (14691B) | backup-before-visitor-fix/admin.html (36975B) | backup-before-visitor-fix/home.html (52666B) | backup-before-visitor-fix/server.js (14691B) | backup-chat-20261030-172213/admin.html (21391B) | backup-chat-20261030-172213/home.html (20240B) | backup-chat-20261030-172213/server.js (14474B) | backup-profile-recorder-20261031-131854/public/audio/profile-recording.mp3 (512044B) | backup-profile-recorder-20261031-131854/public/home.html (52666B) | backup-search-rating-20261031-200358/alkfory-data.json (2409B) | backup-search-rating-20261031-200358/home.html (53053B) | backup-search-rating-20261031-200358/server.js (14691B) | backups/AI-BEFORE-MEDIA-VOICE-20261113-145410.html (24061B) | backups/AI-BEFORE-VOICE-UI-20261113-150345.html (27497B) | backups/AI-BEFORE-WELCOME-VOICE-20261113-145036.html (23772B) | backups/AI-LOADING-TIMEOUT-20261113-153000/alkfory-ai.html (47516B) | backups/AI-LOADING-TIMEOUT-20261113-153000/server.js (15643B) | backups/AI-UI-BEFORE-20261113-220824.html (48051B) | backups/AI-VOICE-REDESIGN-20261113-150634.html (33607B) | backups/AI-VOICE-REPAIR-20261113-152137/alkfory-ai.html (46735B) | backups/AI-VOICE-REPAIR-20261113-152137/server.js (15643B) | backups/ALKFORY-BEFORE-REDESIGN-20261113-110515.tar.gz (1512064B) | backups/ALKFORY-CHAT-WORK-FULL-20261113-213337.tar.gz (1790313B) | backups/BEFORE-AI-ACTIONS-ALIGN-20261113-143524/alkfory-ai.html (19167B) | backups/BEFORE-AI-ACTIONS-ALIGN-20261113-143620/alkfory-ai.html (20050B) | backups/BEFORE-AI-CHAT-STATUS-20261113.html (48051B) | backups/BEFORE-AI-ERROR-FIX.js (15689B) | backups/BEFORE-AI-MESSAGE-ACTIONS-20261113-142406/alkfory-ai.html (11489B) | backups/BEFORE-AI-VOICE-REACTIONS-20261113-144346.html (20942B) | backups/BEFORE-ALKFORY-CHAT-REDESIGN-20261113-111045.tar.gz (35994B) | backups/BEFORE-CHAT-INPUT-CHANGE-20261113-113218/alkfory-ai.html (8797B) | backups/BEFORE-CHAT-LAYOUT-20261113-142139/alkfory-ai.html (9926B) | backups/BEFORE-CHATGPT-INPUT-SIZE-20261113-143022/alkfory-ai.html (16099B) | backups/BEFORE-COMPACT-CHAT-BAR-20261113-143227/alkfory-ai.html (17701B) | backups/BEFORE-DELETE-GAMES-20261113-105536/home.html (57259B) | backups/BEFORE-DELETE-GAMES-20261113-105536/server.js (14722B) | backups/BEFORE-FIXED-HEADER-20261113-113316/alkfory-ai.html (9430B) | backups/BEFORE-GEMINI-37.js (14402B) | backups/BEFORE-IMAGE-CHAT-20261113-112001/alkfory-ai.html (3287B) | backups/BEFORE-IMAGE-CHAT-20261113-112001/server.js (14732B) | backups/BEFORE-INTERACTIONS-AI-FIX.js (15659B) | backups/BEFORE-MESSAGES-ONLY-20261113-112157/admin.html (39254B) | backups/BEFORE-PLATFORM-BUTTON-20261113-112302/alkfory-ai.html (8797B) | backups/BEFORE-PLATFORM-ROUTE-20261113-112302/server.js (15260B) | backups/BEFORE-PLATFORMS-ROUTE-20261113-113122/alkfory-ai.html (8797B) | backups/BEFORE-PLATFORMS-ROUTE-20261113-113122/server.js (15572B) | backups/BEFORE-PROFILE-CIRCLE-20261113-112043/alkfory-ai.html (4148B) | backups/BEFORE-PWA-CHAT-20261113-112230/alkfory-ai.html (7340B) | backups/BEFORE-PWA-CHAT-20261113-112230/manifest.json (442B) | backups/BEFORE-RESTORE-20261113-220409.html (48497B) | backups/BEFORE-SIDEBAR-20261113-112126/alkfory-ai.html (4358B) | backups/BEFORE-VOICE-CONTROLS-20261113-142733/alkfory-ai.html (13700B) | backups/FIX-AI-ACTIONS-20261113-143747/alkfory-ai.html (20050B) | backups/GEMINI-MODEL-FIX-20261113-152529.js (15617B) | backups/MIC-PERMISSION-FIX-20261113-151751.html (45737B) | backups/SEO-2026-11-16/alkfory-ai.html (51261B) | backups/SEO-2026-11-16/entry.html (15447B) | backups/SEO-ACTIVE-20261116-204037/alkfory-ai.html (52463B) | backups/SEO-ROOT-FIX-20261116-211056/entry.html (13993B) | backups/SERVER-BEFORE-MEDIA-VOICE-20261113-145410.js (15572B) | backups/VOICE-BEFORE-20261113-221834.html (48542B) | backups/VOICE-COMPLETE-BEFORE-20261113-151355.html (37347B) | backups/VOICE-FIX-20261113-151100.html (37347B) | backups/admin-20261028-233549.html (2837B) | backups/admin-before-chat-20261028-233615.html (2837B) | backups/admin-before-chat-20261028-235105.html (2837B) | backups/ai-BEFORE-STABILITY-20261113-150108.html (27052B) | backups/alkfory-ai-20261113-155134.html (48051B) | backups/alkfory-ai-BEFORE-REBUILD.html (48051B) | backups/alkfory-ai-before-check-20261114-092001.html (51261B) | backups/alkfory-ai-before-clean-1795522337.html (48051B) | backups/alkfory-ai-before-empty-20261124-140356.html (52715B) | backups/alkfory-ai-before-final-clean-1795522376.html (48515B) | backups/alkfory-ai-before-fresh-rebuild-20261113-155301.html (48051B) | backups/alkfory-ai-before-header-edit-20261124-141133.html (48051B) | backups/alkfory-ai-empty-version-20261124-140654.html (0B) | backups/alkfory-ai-fix-display-1795523684.html (53976B) | backups/alkfory-ai-header-1795522541.html (49458B) | backups/alkfory-ai-minimal-1795522645.html (50278B) | backups/before-activation-20261030-112714.tar.gz (206945B) | backups/before-dashboard-update/admin-before-new-dashboard.html (2837B) | backups/before-dashboard-update/admin.html (2837B) | backups/before-dashboard-update/entry.html (7619B) | backups/before-dashboard-update/home.html (13675B) | backups/before-dashboard-update/index.html (12790B) | backups/before-dashboard-update/package.json (432B) | backups/before-dashboard-update/server-before-json.js (7962B) | backups/before-dashboard-update/server-before-storage-fix.js (7529B) | backups/before-dashboard-update/server.js (5147B) | backups/before-dashboard-update/sw.js (1170B) | backups/before-full-activation-20261030-112354.tar.gz (103093B) | backups/before-full-chat-20261029-000221/admin.html (2837B) | backups/before-full-chat-20261029-000221/package-lock.json (34666B) | backups/before-full-chat-20261029-000221/package.json (432B) | backups/before-full-chat-20261029-000221/public/contact.html (3872B) | backups/before-full-chat-20261029-000221/public/entry.html (5213B) | backups/before-full-chat-20261029-000221/public/home.html (13730B) | backups/before-full-chat-20261029-000221/public/index.backup-entry.html (11720B) | backups/before-full-chat-20261029-000221/public/index.backup.html (7308B) | backups/before-full-chat-20261029-000221/public/index.html (12790B) | backups/before-full-chat-20261029-000221/server.js (5120B)";
 function buildDevFileContext(userMsg, projRoot) {
   try {
@@ -363,6 +370,89 @@ const ALK_FILES_INDEX = [
   "~/ALKFORY-PERSONAL-WEBSITE/public/alkfory-global-theme.js و public/alkfory-global-theme.css"
 ].join(" | ");
 function isAlkDevActive() { return Date.now() < alkDevState.unlockedUntil; }
+function buildAlkRealProjectContext() {
+  try {
+    const baseDir = __dirname || process.cwd();
+    const htmlFile = path.join(baseDir, "public", "financial-tracker", "index.html");
+    const srvFile = path.join(baseDir, "server.js");
+    const htmlRaw = fs.existsSync(htmlFile) ? fs.readFileSync(htmlFile, "utf8") : "";
+    const srvRaw = fs.existsSync(srvFile) ? fs.readFileSync(srvFile, "utf8") : "";
+    function listFiles(dir, prefix, depth, acc) {
+      if (depth > 3 || acc.length >= 120) return;
+      let entries = [];
+      try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+      for (const ent of entries) {
+        if (acc.length >= 120) break;
+        if (!ent || !ent.name) continue;
+        if (ent.name === "node_modules" || ent.name === ".git" || ent.name.startsWith(".")) continue;
+        const rel = prefix ? (prefix + "/" + ent.name) : ent.name;
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) { acc.push(rel + "/"); listFiles(full, rel, depth + 1, acc); } else { acc.push(rel); }
+      }
+    }
+    const filesList = [];
+    listFiles(baseDir, "", 0, filesList);
+    const ids = Array.from(new Set((htmlRaw.match(/id=[\x27"]([^\x27"]+)[\x27"]/g) || []).map(s => s.replace(/id=[\x27"]|[\x27"]/g, ""))));
+    const aiIds = ids.filter(id => /ai|chat|modal|msg|foot|input|menu|send|scroll|btn|alk/i.test(id)).slice(0, 100);
+    const clsMatches = htmlRaw.match(/class=[\x27"]([^\x27"]+)[\x27"]/g) || [];
+    const clsSet = new Set();
+    for (const m of clsMatches) {
+      const inner = m.replace(/class=[\x27"]|[\x27"]/g, "");
+      for (const c of inner.split(/\s+/)) {
+        if (c && /ai|chat|modal|msg|foot|input|menu|send|scroll|btn|alk/i.test(c)) { clsSet.add("." + c); if (clsSet.size >= 100) break; }
+      }
+      if (clsSet.size >= 100) break;
+    }
+    function aroundKw(text, kw, radius) {
+      const idx = text.indexOf(kw);
+      if (idx === -1) return "";
+      const start = Math.max(0, idx - radius);
+      const end = Math.min(text.length, idx + radius);
+      return "--- Excerpt around [" + kw + "] ---\n" + text.slice(start, end);
+    }
+    const srvExcerpts = [srvRaw.slice(0, 2800), aroundKw(srvRaw, "/api/ai", 2600), aroundKw(srvRaw, "2572009", 2200), aroundKw(srvRaw, "isAlkDevActive", 2200), srvRaw.slice(-1800)].filter(Boolean).join("\n\n");
+    const htmlExcerpts = [aroundKw(htmlRaw, "alk-sat-ai-modal", 2400), aroundKw(htmlRaw, "alk-sat-ai-msgs", 2200), aroundKw(htmlRaw, "alk-sat-ai-foot", 2200), aroundKw(htmlRaw, "alk-sat-ai-menu", 2200), "--- index.html tail ---\n" + htmlRaw.slice(-3600)].filter(Boolean).join("\n\n");
+    return ["=== EXPANDED REAL PROJECT CONTEXT (READ-ONLY) ===", "Project path: " + baseDir, "Project & public files (" + filesList.length + "): " + filesList.join(", "), "AI/UI IDs in index.html (" + aiIds.length + "): " + (aiIds.join(", ") || "none"), "AI/UI Classes in index.html (" + clsSet.size + "): " + (Array.from(clsSet).join(", ") || "none"), "=== SERVER.JS EXCERPTS ===", srvExcerpts.slice(0, 9500), "=== INDEX.HTML EXCERPTS ===", htmlExcerpts.slice(0, 9500), "=== STRICT COMMAND RULES FOR DEV MODE ===", "1. Only use real IDs, classes, routes, functions, and file paths found in the context above.", "2. Always back up target files to ~/.alkfory_backups/ before modifying them.", "3. Put explanation separate from the command, and wrap the executable command inside === COMMAND_ONLY === and === END_COMMAND ===.", "4. Keep Node/Bash syntax clean and avoid fragile regex replacements with special replacement tokens.", "=== END EXPANDED REAL PROJECT CONTEXT ==="].join("\n");
+  } catch (err) { return "REAL_CONTEXT_ERROR: " + String(err && err.message || err); }
+}
+
+
+function buildAlkRealProjectContext() {
+  try {
+    const baseDir = __dirname || process.cwd();
+    const htmlFile = path.join(baseDir, "public", "financial-tracker", "index.html");
+    const srvFile = path.join(baseDir, "server.js");
+    const htmlRaw = fs.existsSync(htmlFile) ? fs.readFileSync(htmlFile, "utf8") : "";
+    const srvRaw = fs.existsSync(srvFile) ? fs.readFileSync(srvFile, "utf8") : "";
+
+    const ids = Array.from(new Set((htmlRaw.match(/id=["']([^"']+)["']/g) || []).map(s => s.replace(/id=["']|["']/g, ""))));
+    const aiIds = ids.filter(id => /ai|chat|modal|msg|foot|input|menu|send|scroll|btn/i.test(id)).slice(0, 60);
+
+    const htmlTail = htmlRaw.slice(-4500);
+    const srvSnippet = srvRaw.slice(0, 4500);
+
+    return [
+      "=== REAL PROJECT GROUNDING (READ-ONLY) ===",
+      "Project path: " + baseDir,
+      "Target UI file: public/financial-tracker/index.html",
+      "Target Server file: server.js",
+      "Detected AI/UI IDs in index.html: " + (aiIds.join(", ") || "none"),
+      "--- index.html tail (recent patches/structure) ---",
+      htmlTail,
+      "--- server.js top excerpt ---",
+      srvSnippet,
+      "=== STRICT COMMAND RULES FOR DEV MODE ===",
+      "1. Only reference IDs, classes, routes, and functions that actually exist in the context above or are verified in code.",
+      "2. Always include a backup step to ~/.alkfory_backups/ before modifying files.",
+      "3. Keep explanation separate from the command, and put the executable command inside === COMMAND_ONLY === and === END_COMMAND ===.",
+      "4. Never claim 100% guarantee without testing; write clean, syntax-safe Node/Bash code.",
+      "=== END REAL PROJECT GROUNDING ==="
+    ].join("\n");
+  } catch (err) {
+    return "REAL_CONTEXT_ERROR: " + String(err && err.message || err);
+  }
+}
+
 
 app.post('/api/ai', async (req, res) => {
   console.log('⚜️ ALKFORY AI NEW ROUTE HIT ⚜️');
@@ -427,7 +517,7 @@ app.post('/api/ai', async (req, res) => {
       : 'أجب باللغة المحددة: ' + language + '.';
 
     const devRules = isAlkDevActive()
-      ? " أنت الآن تتحدث مع المطور زياد الكفوري (تم التحقق بالرمز). خريطة ملفات المشروع: " + ALK_FILES_INDEX +
+      ? (buildAlkRealProjectContext() + "\n\n") + " أنت الآن تتحدث مع المطور زياد الكفوري (تم التحقق بالرمز). خريطة ملفات المشروع: " + ALK_FILES_INDEX +
         ". اربط كلامك بسياق المحادثة السابقة، وعند طلب أي تعديل أو إصلاح أعطه أمراً كاملاً ونموذجياً جاهزاً للنسخ والتنفيذ مرة واحدة يبدأ بأخذ نسخة احتياطية وينتهي بحذف الملف المؤقت، مع توضيح أن التعديل محلي قبل الرفع على Git."
       : "";
 
