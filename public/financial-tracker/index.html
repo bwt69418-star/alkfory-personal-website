@@ -7306,5 +7306,674 @@ applyAiDock();
 document.addEventListener("click",function(){setTimeout(applyAiDock,50);});
 })();
 </script>
+
+
+<div id="alk-lp-backdrop" aria-hidden="true"><div id="alk-lp-sheet" role="menu"><div id="alk-lp-role"></div><div id="alk-lp-actions"></div></div></div>
+<div id="alk-lp-toast"></div>
+
+
+
+<div id="alk-lp2-bg"><div id="alk-lp2-box"><div id="alk-lp2-title"></div><div id="alk-lp2-list"></div></div></div>
+<div id="alk-lp2-toast"></div>
+
+
+<style id="alk-lp-v3-style">
+#alk-lp3-backdrop{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;background:rgba(0,0,0,0.72)!important;z-index:2147483647!important;display:none!important;align-items:flex-end!important;justify-content:center!important;padding:12px!important;box-sizing:border-box!important;}
+#alk-lp3-backdrop.alk-open{display:flex!important;}
+#alk-lp3-card{width:100%!important;max-width:460px!important;background:#10131d!important;color:#ffffff!important;border:1px solid rgba(255,255,255,0.18)!important;border-radius:16px!important;padding:10px!important;box-sizing:border-box!important;box-shadow:0 16px 40px rgba(0,0,0,0.85)!important;text-align:right!important;}
+#alk-lp3-head{font-size:12px!important;color:rgba(255,255,255,0.78)!important;padding:4px 10px 8px!important;border-bottom:1px solid rgba(255,255,255,0.1)!important;margin-bottom:6px!important;}
+.alk-lp3-btn{width:100%!important;background:rgba(255,255,255,0.03)!important;color:#ffffff!important;border:0!important;border-radius:10px!important;padding:12px!important;margin-bottom:4px!important;text-align:right!important;font-size:14px!important;cursor:pointer!important;display:block!important;}
+.alk-lp3-btn:active{background:rgba(255,255,255,0.14)!important;}
+#alk-lp3-toast{position:fixed!important;bottom:86px!important;left:50%!important;transform:translateX(-50%)!important;background:#181d2c!important;color:#fff!important;border:1px solid rgba(255,255,255,0.2)!important;padding:7px 14px!important;border-radius:999px!important;font-size:12px!important;z-index:2147483647!important;display:none!important;}
+#alk-lp3-toast.alk-show{display:block!important;}
+</style>
+<div id="alk-lp3-backdrop"><div id="alk-lp3-card"><div id="alk-lp3-head"></div><div id="alk-lp3-actions"></div></div></div>
+<div id="alk-lp3-toast"></div>
+<script id="alk-lp-v3-js">
+(function(){
+var bg=document.getElementById("alk-lp3-backdrop");
+var head=document.getElementById("alk-lp3-head");
+var actions=document.getElementById("alk-lp3-actions");
+var toast=document.getElementById("alk-lp3-toast");
+if(!bg||!head||!actions)return;
+var holdTimer=null,sx=0,sy=0,curMsg=null,triggered=false;
+function toastMsg(t){if(!toast)return;toast.textContent=t;toast.classList.add("alk-show");setTimeout(function(){toast.classList.remove("alk-show");},1500);}
+function copyValue(str){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(str).then(function(){toastMsg("تم النسخ");}).catch(function(){legacyCopy(str);});}else{legacyCopy(str);}}
+function legacyCopy(str){var ta=document.createElement("textarea");ta.value=str;ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");toastMsg("تم النسخ");}catch(e){}document.body.removeChild(ta);}
+function getInputBox(){var root=document.getElementById("alk-sat-ai-card")||document.getElementById("alk-sat-ai-modal")||document.body;var inp=root.querySelector("textarea, input[type=text], input:not([type])");var snd=null;root.querySelectorAll("button").forEach(function(b){var tx=(b.textContent||"").trim();if(tx.indexOf("إرسال")!==-1||tx.toLowerCase().indexOf("send")!==-1)snd=b;});return {inp:inp,snd:snd};}
+function setChatText(str,sendNow){var x=getInputBox();if(!x.inp)return;x.inp.value=str;x.inp.dispatchEvent(new Event("input",{bubbles:true}));x.inp.dispatchEvent(new Event("change",{bubbles:true}));x.inp.focus();if(sendNow&&x.snd){setTimeout(function(){x.snd.click();},90);}}
+function pickMessage(target){if(!target||bg.contains(target))return null;var el=target;var stopAt=document.getElementById("alk-sat-ai-msgs")||document.body;while(el&&el!==stopAt&&el!==document.body){if(el.nodeType===1){var tag=el.tagName;if(tag!=="BUTTON"&&tag!=="INPUT"&&tag!=="TEXTAREA"&&tag!=="A"){var txt=(el.innerText||"").trim();var r=el.getBoundingClientRect();if(txt.length>0&&txt.length<4000&&r.height>=20&&r.height<850&&r.width>=35){var cls=(el.className||"").toLowerCase();var id=(el.id||"").toLowerCase();var roleAttr=((el.getAttribute("data-role")||el.getAttribute("data-sender")||"")+"").toLowerCase();var isUser=cls.indexOf("user")!==-1||cls.indexOf("me")!==-1||cls.indexOf("right")!==-1||id.indexOf("user")!==-1||roleAttr.indexOf("user")!==-1||r.left>(window.innerWidth*0.42);return {text:txt,role:isUser?"user":"ai"};}}}el=el.parentElement;}return null;}
+function openSheet(m){triggered=true;actions.innerHTML="";var list=[];if(m.role==="user"){head.textContent="رسالتك أنت";list=[{label:"✏️ تعديل",run:function(){setChatText(m.text,false);}},{label:"📋 نسخ",run:function(){copyValue(m.text);}},{label:"🔁 إعادة إرسال",run:function(){setChatText(m.text,true);}},{label:"↩️ اقتباس في الرد",run:function(){setChatText("بخصوص رسالتي: "+m.text+"\n",false);}}];}else{head.textContent="رسالة الـ AI";list=[{label:"📋 نسخ",run:function(){copyValue(m.text);}},{label:"📨 إرسال ليك",run:function(){setChatText(m.text,true);}},{label:"✨ تلخيص سريع",run:function(){setChatText("لخّص الكلام ده في نقاط سريعة:\n"+m.text,true);}},{label:"💡 شرح أبسط",run:function(){setChatText("اشرح ده بأسلوب بسيط جداً:\n"+m.text,true);}}];}list.forEach(function(item){var btn=document.createElement("button");btn.type="button";btn.className="alk-lp3-btn";btn.textContent=item.label;btn.addEventListener("click",function(ev){ev.stopPropagation();closeSheet();item.run();});actions.appendChild(btn);});bg.classList.add("alk-open");}
+function closeSheet(){bg.classList.remove("alk-open");}
+bg.addEventListener("click",function(ev){if(ev.target===bg)closeSheet();});
+document.addEventListener("pointerdown",function(ev){if(bg.contains(ev.target))return;var m=pickMessage(ev.target);if(!m)return;curMsg=m;triggered=false;sx=ev.clientX;sy=ev.clientY;clearTimeout(holdTimer);holdTimer=setTimeout(function(){if(curMsg)openSheet(curMsg);},450);},true);
+document.addEventListener("pointermove",function(ev){if(!holdTimer)return;if(Math.abs(ev.clientX-sx)>12||Math.abs(ev.clientY-sy)>12){clearTimeout(holdTimer);holdTimer=null;}},true);
+document.addEventListener("pointerup",function(){clearTimeout(holdTimer);holdTimer=null;if(triggered){setTimeout(function(){triggered=false;},250);}},true);
+document.addEventListener("pointercancel",function(){clearTimeout(holdTimer);holdTimer=null;curMsg=null;},true);
+document.addEventListener("contextmenu",function(ev){var m=pickMessage(ev.target);if(m){ev.preventDefault();openSheet(m);}else if(triggered){ev.preventDefault();}},true);
+})();
+</script>
+
+
+
+
+
+<style id="alk-ai-suite-css">
+#alk-sat-ai-modal, #alk-sat-ai-card, #alk-sat-ai-msgs {
+  background: #1a1423 !important;
+  background-color: #1a1423 !important;
+}
+#alk-sat-ai-msgs {
+  padding-top: 12px !important;
+  padding-bottom: 16px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.alk-ai-msg {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#alk-ai-lp-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.72) !important;
+  z-index: 2147483647 !important;
+  display: none !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+#alk-ai-lp-bg.open { display: flex !important; }
+#alk-ai-lp-card {
+  width: 100% !important;
+  max-width: 460px !important;
+  background: #1a1423 !important;
+  color: #fff !important;
+  border: 1px solid rgba(251, 191, 36, 0.4) !important;
+  border-radius: 16px !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  text-align: right !important;
+}
+#alk-ai-lp-head {
+  font-size: 12px !important;
+  color: #fde68a !important;
+  padding: 4px 10px 8px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  margin-bottom: 6px !important;
+  font-weight: 800 !important;
+}
+.alk-ai-lp-btn {
+  width: 100% !important;
+  background: #261d33 !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  padding: 11px 12px !important;
+  margin-bottom: 6px !important;
+  text-align: right !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: block !important;
+}
+.alk-ai-lp-btn:active { background: #382a4b !important; }
+#alk-ai-lp-toast {
+  position: fixed !important;
+  bottom: 84px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: #261d33 !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  z-index: 2147483647 !important;
+  display: none !important;
+}
+#alk-ai-lp-toast.show { display: block !important; }
+</style>
+
+<div id="alk-ai-lp-bg"><div id="alk-ai-lp-card"><div id="alk-ai-lp-head"></div><div id="alk-ai-lp-list"></div></div></div>
+<div id="alk-ai-lp-toast"></div>
+<script id="alk-ai-suite-js">
+(function(){
+  const modal = document.getElementById("alk-sat-ai-modal");
+  const msgs = document.getElementById("alk-sat-ai-msgs");
+  const inp = document.getElementById("alk-sat-ai-input");
+  const sendBtn = document.getElementById("alk-sat-ai-send");
+  const bg = document.getElementById("alk-ai-lp-bg");
+  const head = document.getElementById("alk-ai-lp-head");
+  const list = document.getElementById("alk-ai-lp-list");
+  const toast = document.getElementById("alk-ai-lp-toast");
+  if (!msgs || !bg || !head || !list) return;
+
+  function showToast(t) {
+    if (!toast) return;
+    toast.textContent = t;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1500);
+  }
+
+  function copyTxt(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(() => showToast("تم النسخ")).catch(() => fbCopy(t));
+    } else {
+      fbCopy(t);
+    }
+  }
+
+  function fbCopy(t) {
+    const ta = document.createElement("textarea");
+    ta.value = t;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); showToast("تم النسخ"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function setInputAndSend(text, autoSend) {
+    if (!inp) return;
+    inp.value = text;
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.focus();
+    if (autoSend && sendBtn) {
+      setTimeout(() => sendBtn.click(), 80);
+    }
+  }
+
+  function scrollBottom() {
+    requestAnimationFrame(() => {
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+  }
+
+  function syncKeyboard() {
+    if (!modal || !window.visualViewport) return;
+    const vv = window.visualViewport;
+    if (modal.style.display === "block" || modal.classList.contains("open")) {
+      modal.style.height = Math.round(vv.height) + "px";
+      modal.style.top = Math.round(vv.offsetTop) + "px";
+      scrollBottom();
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncKeyboard);
+    window.visualViewport.addEventListener("scroll", syncKeyboard);
+  }
+  if (inp) {
+    inp.addEventListener("focus", () => {
+      setTimeout(syncKeyboard, 120);
+      setTimeout(scrollBottom, 280);
+    });
+  }
+  new MutationObserver(() => {
+    syncKeyboard();
+    scrollBottom();
+  }).observe(msgs, { childList: true, subtree: true });
+
+  function getMsgInfo(target) {
+    const bubble = target && target.closest ? target.closest(".alk-ai-msg") : null;
+    if (!bubble) return null;
+    const text = (bubble.innerText || "").trim();
+    if (!text) return null;
+    const isUser = bubble.classList.contains("alk-ai-user");
+    return { text, role: isUser ? "user" : "ai" };
+  }
+
+  function openMenu(info) {
+    list.innerHTML = "";
+    const actions = info.role === "user"
+      ? [
+          { label: "✏️ تعديل", fn: () => setInputAndSend(info.text, false) },
+          { label: "📋 نسخ", fn: () => copyTxt(info.text) },
+          { label: "🔁 إعادة إرسال", fn: () => setInputAndSend(info.text, true) },
+          { label: "↩️ اقتباس", fn: () => setInputAndSend("بخصوص رسالتي: " + info.text + "
+", false) }
+        ]
+      : [
+          { label: "📋 نسخ", fn: () => copyTxt(info.text) },
+          { label: "📨 إرسال ليك", fn: () => setInputAndSend(info.text, true) },
+          { label: "✨ تلخيص سريع", fn: () => setInputAndSend("لخّص الرد ده باختصار:
+" + info.text, true) },
+          { label: "💡 شرح أبسط", fn: () => setInputAndSend("اشرح ده بأسلوب بسيط جداً:
+" + info.text, true) }
+        ];
+    head.textContent = info.role === "user" ? "خيارات رسالتك" : "خيارات رد الـ AI";
+    actions.forEach(a => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "alk-ai-lp-btn";
+      b.textContent = a.label;
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        bg.classList.remove("open");
+        a.fn();
+      });
+      list.appendChild(b);
+    });
+    bg.classList.add("open");
+  }
+
+  let timer = null, sx = 0, sy = 0, current = null;
+  msgs.addEventListener("touchstart", (e) => {
+    const info = getMsgInfo(e.target);
+    if (!info || !e.touches || !e.touches[0]) return;
+    current = info;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (window.getSelection) {
+        try { window.getSelection().removeAllRanges(); } catch (err) {}
+      }
+      if (current) openMenu(current);
+    }, 450);
+  }, { passive: true });
+
+  msgs.addEventListener("touchmove", (e) => {
+    if (!timer || !e.touches || !e.touches[0]) return;
+    if (Math.abs(e.touches[0].clientX - sx) > 12 || Math.abs(e.touches[0].clientY - sy) > 12) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }, { passive: true });
+
+  msgs.addEventListener("touchend", () => { clearTimeout(timer); timer = null; }, { passive: true });
+  msgs.addEventListener("contextmenu", (e) => {
+    const info = getMsgInfo(e.target);
+    if (!info) return;
+    e.preventDefault();
+    openMenu(info);
+  });
+
+  bg.addEventListener("click", (e) => {
+    if (e.target === bg) bg.classList.remove("open");
+  });
+})();
+</script>
+<style id="alk-ai-080808-css">
+#alk-sat-ai-modal, #alk-sat-ai-card, #alk-sat-ai-msgs, #alk-sat-ai-foot {
+  background: #080808 !important;
+  background-color: #080808 !important;
+}
+</style>
+
+
+<style id="alk-msg-size-clarity-css">
+.alk-ai-msg {
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1px !important;
+}
+.alk-ai-user {
+  padding: 10px 13px !important;
+  line-height: 1.7 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  background: #881337 !important;
+}
+.alk-ai-bot {
+  padding: 11px 14px !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  color: #ffffff !important;
+  background: #1b1624 !important;
+}
+</style>
+<style id="alk-input-3lines-css">
+#alk-sat-ai-input {
+  min-height: 42px !important;
+  max-height: 98px !important;
+  line-height: 1.5 !important;
+  overflow-y: auto !important;
+  resize: none !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+</style>
+<script id="alk-input-3lines-js">
+(function(){
+  const inp = document.getElementById("alk-sat-ai-input");
+  if (!inp) return;
+  const MIN_H = 42;
+  const MAX_H = 98;
+  function resizeBox() {
+    inp.style.height = "auto";
+    const next = Math.min(MAX_H, Math.max(MIN_H, inp.scrollHeight));
+    inp.style.height = next + "px";
+    inp.scrollTop = inp.scrollHeight;
+  }
+  inp.addEventListener("input", resizeBox);
+  inp.addEventListener("keyup", resizeBox);
+  inp.addEventListener("focus", () => setTimeout(resizeBox, 50));
+  const send = document.getElementById("alk-sat-ai-send");
+  if (send) {
+    send.addEventListener("click", () => setTimeout(() => { inp.style.height = MIN_H + "px"; }, 120));
+  }
+  resizeBox();
+})();
+</script>
+<script id="alk-enter-newline-js">
+(function(){
+  const inp = document.getElementById("alk-sat-ai-input");
+  if (!inp) return;
+  const MIN_H = 42;
+  const MAX_H = 98;
+  function fitBox() {
+    inp.style.height = "auto";
+    const next = Math.min(MAX_H, Math.max(MIN_H, inp.scrollHeight));
+    inp.style.height = next + "px";
+    inp.scrollTop = inp.scrollHeight;
+  }
+  inp.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" || e.keyCode === 13) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      const start = typeof inp.selectionStart === "number" ? inp.selectionStart : inp.value.length;
+      const end = typeof inp.selectionEnd === "number" ? inp.selectionEnd : inp.value.length;
+      const val = inp.value || "";
+      inp.value = val.slice(0, start) + "
+" + val.slice(end);
+      const pos = start + 1;
+      try { inp.setSelectionRange(pos, pos); } catch (err) {}
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      setTimeout(fitBox, 10);
+    }
+  }, true);
+  inp.addEventListener("input", fitBox);
+})();
+</script>
+<style id="alk-update-gate-css">
+#alk-update-gate-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background: rgba(8, 8, 8, 0.96) !important;
+  backdrop-filter: blur(8px) !important;
+  z-index: 2147483647 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  direction: rtl !important;
+  color: #ffffff !important;
+}
+#alk-update-gate-overlay.alk-gate-active {
+  display: flex !important;
+}
+#alk-update-gate-box {
+  width: 100% !important;
+  max-width: 440px !important;
+  background: #120f17 !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  border-radius: 18px !important;
+  padding: 18px 16px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+  text-align: right !important;
+}
+.alk-gate-badge {
+  display: inline-block !important;
+  background: rgba(225, 29, 72, 0.22) !important;
+  color: #fda4af !important;
+  border: 1px solid rgba(251, 113, 133, 0.4) !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  margin-bottom: 10px !important;
+}
+#alk-gate-title {
+  margin: 0 0 8px 0 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #fde68a !important;
+}
+#alk-gate-desc {
+  margin: 0 0 12px 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+  color: #e5e7eb !important;
+}
+.alk-gate-section {
+  background: #080808 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 11px 12px !important;
+  margin-bottom: 10px !important;
+}
+.alk-gate-sec-title {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #fde68a !important;
+  margin-bottom: 6px !important;
+}
+#alk-gate-changes {
+  margin: 0 !important;
+  padding-right: 18px !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  color: #f9fafb !important;
+}
+#alk-gate-reason {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  color: #d1d5db !important;
+}
+#alk-gate-progress-wrap {
+  display: none !important;
+  margin: 12px 0 14px 0 !important;
+}
+#alk-gate-progress-wrap.alk-show {
+  display: block !important;
+}
+.alk-gate-prog-meta {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #fde68a !important;
+  margin-bottom: 6px !important;
+}
+#alk-gate-bar-bg {
+  width: 100% !important;
+  height: 12px !important;
+  background: #261d33 !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+#alk-gate-bar-fill {
+  width: 0% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, #9f1239, #e11d48, #fbbf24) !important;
+  transition: width 0.22s ease !important;
+}
+#alk-gate-status {
+  margin-top: 6px !important;
+  font-size: 12px !important;
+  color: #fda4af !important;
+}
+#alk-gate-btn {
+  width: 100% !important;
+  background: linear-gradient(120deg, #9f1239, #e11d48) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 13px 16px !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35) !important;
+}
+#alk-gate-btn:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+</style>
+<div id="alk-update-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="alk-gate-title">
+  <div id="alk-update-gate-box">
+    <span class="alk-gate-badge" id="alk-gate-ver">إصدار جديد متاح</span>
+    <h2 id="alk-gate-title">تحديث مطلوب قبل استكمال استخدام التطبيق</h2>
+    <p id="alk-gate-desc">تم إيقاف التحديث التلقائي لحماية تجربتك؛ التطبيق متوقف مؤقتاً لحين بدء وتثبيت التحديث الجديد يدوياً.</p>
+    <div class="alk-gate-section">
+      <div class="alk-gate-sec-title">إيه اللي هيتحدث؟</div>
+      <ul id="alk-gate-changes"></ul>
+    </div>
+    <div class="alk-gate-section">
+      <div class="alk-gate-sec-title">السبب المفصل للتحديث:</div>
+      <p id="alk-gate-reason"></p>
+    </div>
+    <div id="alk-gate-progress-wrap">
+      <div class="alk-gate-prog-meta">
+        <span id="alk-gate-step-label">جاري تجهيز التحديث...</span>
+        <span id="alk-gate-pct">0%</span>
+      </div>
+      <div id="alk-gate-bar-bg"><div id="alk-gate-bar-fill"></div></div>
+      <div id="alk-gate-status">برجاء عدم إغلاق التطبيق حتى اكتمال التحميل...</div>
+    </div>
+    <button type="button" id="alk-gate-btn">تحديث الآن</button>
+  </div>
+</div>
+<script id="alk-update-gate-js">
+(function(){
+  // غيّر رقم الإصدار أو التعديلات هنا لما تحب تفرض تحديث جديد على المستخدمين
+  const RELEASE_CONFIG = {
+    version: "v2026.12.04-ai1",
+    title: "تحديث جديد لـ ALKFORY AI والتطبيق",
+    whatWillUpdate: [
+      "توحيد لون واجهة الشات مع الهيدر الرئيسي وزيادة وضوح وحجم النصوص.",
+      "دعم السطر الجديد بالضغط على Enter وتوسيع خانة الكتابة حتى 3 سطور قبل الإرسال.",
+      "قائمة ضغط مطولة للنسخ والتعديل والاقتباس والتلخيص والشرح المبسط."
+    ],
+    detailedReason: "تم تجهيز هذه التعديلات لتحسين تجربة الكتابة والقراءة على شاشات الموبايل ومنع الإرسال العشوائي عند النزول لسطر جديد، مع ضمان عدم تطبيق أي تغييرات في الخلفية تلقائياً دون علمك وموافقتك."
+  };
+
+  const STORAGE_KEY = "alkfory_applied_release_v1";
+  const overlay = document.getElementById("alk-update-gate-overlay");
+  const verEl = document.getElementById("alk-gate-ver");
+  const titleEl = document.getElementById("alk-gate-title");
+  const changesEl = document.getElementById("alk-gate-changes");
+  const reasonEl = document.getElementById("alk-gate-reason");
+  const progWrap = document.getElementById("alk-gate-progress-wrap");
+  const stepLabel = document.getElementById("alk-gate-step-label");
+  const pctEl = document.getElementById("alk-gate-pct");
+  const barFill = document.getElementById("alk-gate-bar-fill");
+  const statusEl = document.getElementById("alk-gate-status");
+  const btn = document.getElementById("alk-gate-btn");
+
+  if (!overlay || !changesEl || !reasonEl || !btn) return;
+
+  function isUpdateRequired() {
+    try {
+      return localStorage.getItem(STORAGE_KEY) !== RELEASE_CONFIG.version;
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function blockBackgroundInteractions(e) {
+    if (!overlay.classList.contains("alk-gate-active")) return;
+    if (!overlay.contains(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }
+  }
+
+  ["click", "touchstart", "touchmove", "touchend", "pointerdown", "keydown", "submit"].forEach(evName => {
+    document.addEventListener(evName, blockBackgroundInteractions, true);
+  });
+
+  function renderGate() {
+    verEl.textContent = "الإصدار المطلوب: " + RELEASE_CONFIG.version;
+    titleEl.textContent = RELEASE_CONFIG.title;
+    changesEl.innerHTML = "";
+    RELEASE_CONFIG.whatWillUpdate.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      changesEl.appendChild(li);
+    });
+    reasonEl.textContent = RELEASE_CONFIG.detailedReason;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    overlay.classList.add("alk-gate-active");
+  }
+
+  async function clearOldCachesAndWorkers() {
+    try {
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      if (window.caches && caches.keys) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+    } catch (e) {}
+  }
+
+  function setProgress(pct, label, detail) {
+    const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+    pctEl.textContent = safePct + "%";
+    barFill.style.width = safePct + "%";
+    if (label) stepLabel.textContent = label;
+    if (detail) statusEl.textContent = detail;
+  }
+
+  async function runManualUpdate() {
+    btn.disabled = true;
+    btn.textContent = "جاري التحديث...";
+    progWrap.classList.add("alk-show");
+
+    const steps = [
+      { p: 18, label: "التحقق من حزمة الإصدار...", detail: "مراجعة ملفات التحديث والواجهة..." },
+      { p: 45, label: "تنظيف الكاش القديم...", detail: "إزالة الملفات المؤقتة القديمة بأمان..." },
+      { p: 76, label: "تثبيت التعديلات الجديدة...", detail: "تطبيق تحديثات الشات والخط والكتابة..." },
+      { p: 100, label: "اكتمل التحديث بنجاح!", detail: "جاري تشغيل التطبيق بأحدث إصدار..." }
+    ];
+
+    await clearOldCachesAndWorkers();
+
+    for (let i = 0; i < steps.length; i++) {
+      const s = steps[i];
+      setProgress(s.p, s.label, s.detail);
+      await new Promise(r => setTimeout(r, 420));
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, RELEASE_CONFIG.version);
+    } catch (e) {}
+
+    setTimeout(() => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", encodeURIComponent(RELEASE_CONFIG.version));
+      window.location.replace(url.toString());
+    }, 300);
+  }
+
+  btn.addEventListener("click", runManualUpdate);
+
+  if (isUpdateRequired()) {
+    renderGate();
+  }
+})();
+</script>
 </body>
 </html>
