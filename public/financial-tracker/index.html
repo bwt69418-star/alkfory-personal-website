@@ -8014,5 +8014,285 @@ document.addEventListener("contextmenu",function(ev){var m=pickMessage(ev.target
     .catch(() => {});
 })();
 </script>
+<style id="alk-field-clean-css">
+#alk-open-field-btn {
+  position: fixed;
+  left: 10px;
+  bottom: 92px;
+  z-index: 2147483644;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #160409, #6b0b22);
+  color: #ffffff;
+  border: 1px solid rgba(251, 113, 133, 0.65);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.85);
+}
+#alk-open-field-btn.alk-hide-field {
+  display: none !important;
+}
+#alk-field-sec-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: #050507;
+  color: #ffffff;
+  overflow-y: auto;
+  padding: 16px 14px 32px;
+}
+#alk-field-sec-modal.alk-field-open {
+  display: block;
+}
+#alk-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+#alk-field-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fda4af;
+}
+#alk-field-close-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #1b050b;
+  color: #ffffff;
+  border: 1px solid rgba(251, 113, 133, 0.65);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#alk-field-banner {
+  width: 100%;
+  height: 210px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #080808;
+  border: 1.5px solid rgba(225, 29, 72, 0.72);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.92);
+  margin-bottom: 16px;
+}
+#alk-field-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#alk-field-buttons-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.alk-circled-item-hide {
+  display: none !important;
+}
+</style>
+
+<button type="button" id="alk-open-field-btn">قسم المجال</button>
+<div id="alk-field-sec-modal" aria-hidden="true">
+  <div id="alk-field-header">
+    <div id="alk-field-title">قسم المجال</div>
+    <button type="button" id="alk-field-close-btn">رجوع</button>
+  </div>
+  <div id="alk-field-banner">
+    <img id="alk-field-banner-img" src="./images/ZiadAlkforyFleLD.jpg" alt="Ziad Alkfory" onerror="this.onerror=null;this.src='/images/ZiadAlkforyFleLD.jpg';" />
+  </div>
+  <div id="alk-field-buttons-slot"></div>
+</div>
+
+<script id="alk-field-clean-js">
+(function(){
+  const exactPhrases = [
+    "منصاتك التعليمية",
+    "منصة الثقافة المالية - تانية بكالوريا",
+    "منصة كيريو اليابانية",
+    "كل منصاتك التعليمية في مكان واحد"
+  ];
+
+  document.querySelectorAll("div, h1, h2, h3, h4, p, a, button").forEach((el) => {
+    if (!el || el.closest("#alk-field-sec-modal") || el.id === "alk-open-field-btn") return;
+    if (el.id === "root" || el.id === "app" || el.tagName === "BODY" || el.tagName === "HTML") return;
+    const raw = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!raw || raw.length > 140) return;
+    if (raw.includes("50 منصة لجميع المواد") || raw.includes("اختراق المنصة") || raw.includes("إصدار جديد متاح")) return;
+    if (exactPhrases.some((p) => raw.includes(p))) {
+      const card = el.closest("a, button, [class*='card'], [class*='box']") || el;
+      if (card && card.tagName !== "BODY" && card.tagName !== "HTML" && (card.textContent || "").length < 180) {
+        card.classList.add("alk-circled-item-hide");
+      }
+    }
+  });
+
+  const openBtn = document.getElementById("alk-open-field-btn");
+  const modal = document.getElementById("alk-field-sec-modal");
+  const closeBtn = document.getElementById("alk-field-close-btn");
+
+  if (openBtn && modal) {
+    openBtn.addEventListener("click", () => modal.classList.add("alk-field-open"));
+  }
+  if (closeBtn && modal) {
+    closeBtn.addEventListener("click", () => modal.classList.remove("alk-field-open"));
+  }
+
+  function syncFieldBtn() {
+    if (!openBtn) return;
+    const aiWin = document.getElementById("alk-sat-ai-window");
+    const aiOpen = aiWin && window.getComputedStyle(aiWin).display !== "none" && aiWin.getBoundingClientRect().height > 120;
+    openBtn.classList.toggle("alk-hide-field", Boolean(aiOpen));
+  }
+  setInterval(syncFieldBtn, 400);
+  syncFieldBtn();
+})();
+</script>
+<style id="alk-right-back-lift-css">
+#alk-open-field-btn {
+  position: fixed !important;
+  left: 10px !important;
+  bottom: 112px !important;
+  z-index: 2147483644 !important;
+}
+#alk-open-field-btn.alk-home-only-hide {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#alk-ai-fixed-back-btn {
+  position: fixed !important;
+  right: 8px !important;
+  left: auto !important;
+  top: 46% !important;
+  transform: translateY(-50%) !important;
+  z-index: 2147483647 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, #2b0610 0%, #881337 55%, #be123c 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(251, 113, 133, 0.75) !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85), 0 0 12px rgba(225, 29, 72, 0.35) !important;
+  user-select: none !important;
+}
+#alk-ai-fixed-back-btn:active {
+  transform: translateY(-50%) scale(0.92) !important;
+}
+</style>
+<button type="button" id="alk-ai-fixed-back-btn" title="رجوع" aria-label="رجوع">➤</button>
+<script id="alk-right-back-lift-js">
+(function(){
+  const fieldBtn = document.getElementById("alk-open-field-btn");
+  const fieldModal = document.getElementById("alk-field-sec-modal");
+  const backBtn = document.getElementById("alk-ai-fixed-back-btn");
+
+  function findVisibleAiContainer() {
+    const candidates = [
+      document.getElementById("alk-sat-ai-window"),
+      ...Array.from(document.querySelectorAll("[id*='ai-window'], [class*='ai-window'], [id*='sat-ai'], [id*='ai-modal'], [class*='ai-modal'], [id*='ai-chat'], [class*='ai-chat']"))
+    ].filter(Boolean);
+
+    for (const el of candidates) {
+      if (el === fieldBtn || el === backBtn || el.id === "alk-field-sec-modal") continue;
+      const st = window.getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      if (st.display !== "none" && st.visibility !== "hidden" && parseFloat(st.opacity || "1") > 0 && r.height > 120 && r.width > 120) {
+        return el;
+      }
+    }
+
+    const chatInput = document.querySelector("input[placeholder*='اسأل'], textarea[placeholder*='اسأل'], input[placeholder*='حاجه'], textarea[placeholder*='حاجه'], input[placeholder*='AI' i], textarea[placeholder*='AI' i]");
+    if (chatInput) {
+      const st = window.getComputedStyle(chatInput);
+      const r = chatInput.getBoundingClientRect();
+      if (st.display !== "none" && r.width > 0 && r.height > 0) {
+        let cur = chatInput.parentElement;
+        while (cur && cur !== document.body) {
+          const cr = cur.getBoundingClientRect();
+          const cs = window.getComputedStyle(cur);
+          if (cr.height > 180 && (cs.position === "fixed" || cs.position === "absolute" || cs.zIndex !== "auto")) {
+            return cur;
+          }
+          cur = cur.parentElement;
+        }
+        return chatInput.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function isOverlayOpen() {
+    if (fieldModal && fieldModal.classList.contains("alk-field-open")) return true;
+    return Boolean(findVisibleAiContainer());
+  }
+
+  function syncHomeFieldBtn() {
+    if (!fieldBtn) return;
+    fieldBtn.classList.toggle("alk-home-only-hide", isOverlayOpen());
+  }
+
+  function closeAiToHome() {
+    const aiWin = findVisibleAiContainer();
+    if (!aiWin) return false;
+
+    const closeBtn = aiWin.querySelector("[id*='close'], [class*='close'], button[aria-label*='close' i], button[title*='إغلاق'], button[title*='رجوع']");
+    if (closeBtn && closeBtn !== backBtn && !closeBtn.contains(backBtn)) {
+      closeBtn.click();
+    }
+
+    aiWin.style.setProperty("display", "none", "important");
+    aiWin.classList.remove("open", "active", "show", "visible");
+
+    const allAi = document.querySelectorAll("#alk-sat-ai-window, [id*='ai-window'], [class*='ai-window'], [id*='sat-ai']");
+    allAi.forEach((node) => {
+      if (node !== fieldBtn && node !== backBtn) {
+        node.style.setProperty("display", "none", "important");
+        node.classList.remove("open", "active", "show", "visible");
+      }
+    });
+
+    setTimeout(syncHomeFieldBtn, 100);
+    return true;
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (fieldModal && fieldModal.classList.contains("alk-field-open")) {
+        fieldModal.classList.remove("alk-field-open");
+        syncHomeFieldBtn();
+        return;
+      }
+
+      if (closeAiToHome()) {
+        return;
+      }
+
+      if (window.history.length > 1) {
+        window.history.back();
+      }
+    });
+  }
+
+  const obs = new MutationObserver(syncHomeFieldBtn);
+  obs.observe(document.body, { attributes: true, childList: true, subtree: true });
+  setInterval(syncHomeFieldBtn, 250);
+  syncHomeFieldBtn();
+})();
+</script>
 </body>
 </html>
