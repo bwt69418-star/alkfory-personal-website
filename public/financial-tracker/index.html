@@ -7975,5 +7975,44 @@ document.addEventListener("contextmenu",function(ev){var m=pickMessage(ev.target
   }
 })();
 </script>
+
+<script id="alk-release-live-sync-js">
+(function(){
+  const STORAGE_KEY = "alkfory_applied_release_v1";
+  const overlay = document.getElementById("alk-update-gate-overlay");
+  const verEl = document.getElementById("alk-gate-ver");
+  const titleEl = document.getElementById("alk-gate-title");
+  const changesEl = document.getElementById("alk-gate-changes");
+  const reasonEl = document.getElementById("alk-gate-reason");
+  const btn = document.getElementById("alk-gate-btn");
+  if (!overlay || !changesEl || !reasonEl || !btn) return;
+
+  function applyRemoteRelease(rel) {
+    if (!rel || !rel.version) return;
+    window.__ALK_ACTIVE_RELEASE_VERSION__ = rel.version;
+    let applied = "";
+    try { applied = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) {}
+    if (applied === rel.version) return;
+
+    if (verEl) verEl.textContent = "الإصدار المطلوب: " + rel.version;
+    if (titleEl && rel.title) titleEl.textContent = rel.title;
+    changesEl.innerHTML = "";
+    (Array.isArray(rel.whatWillUpdate) ? rel.whatWillUpdate : []).forEach(line => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      changesEl.appendChild(li);
+    });
+    if (reasonEl && rel.detailedReason) reasonEl.textContent = rel.detailedReason;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    overlay.classList.add("alk-gate-active");
+  }
+
+  fetch("/api/release-config", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.release) applyRemoteRelease(d.release); })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>

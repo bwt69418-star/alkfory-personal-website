@@ -660,6 +660,118 @@ if (typeof app !== "undefined" && app && typeof app.get === "function") {
   });
 }
 
+
+// === ALKFORY RELEASE CONFIG API & ADMIN PANEL START ===
+(function attachAlkReleaseAdmin() {
+  const REL_FILE = path.join(__dirname, "data", "release-config.json");
+  const REL_DEFAULT = {
+  "version": "v2026.12.04-ai1",
+  "title": "تحديث جديد لـ ALKFORY AI والتطبيق",
+  "whatWillUpdate": [
+    "توحيد لون واجهة الشات مع الهيدر الرئيسي وزيادة وضوح وحجم النصوص.",
+    "دعم السطر الجديد بالضغط على Enter وتوسيع خانة الكتابة حتى 3 سطور قبل الإرسال.",
+    "قائمة ضغط مطولة للنسخ والتعديل والاقتباس والتلخيص والشرح المبسط."
+  ],
+  "detailedReason": "تم تجهيز هذه التعديلات لتحسين تجربة الكتابة والقراءة على شاشات الموبايل ومنع الإرسال العشوائي عند النزول لسطر جديد، مع ضمان عدم تطبيق أي تغييرات في الخلفية تلقائياً دون علمك وموافقتك."
+};
+
+  function loadRelSafe() {
+    try {
+      if (!fs.existsSync(REL_FILE)) {
+        fs.writeFileSync(REL_FILE, JSON.stringify(REL_DEFAULT, null, 2), "utf8");
+        return Object.assign({}, REL_DEFAULT);
+      }
+      const raw = JSON.parse(fs.readFileSync(REL_FILE, "utf8"));
+      const items = Array.isArray(raw.whatWillUpdate)
+        ? raw.whatWillUpdate.map(x => String(x || "").trim()).filter(Boolean)
+        : REL_DEFAULT.whatWillUpdate;
+      return {
+        version: String(raw.version || REL_DEFAULT.version).trim(),
+        title: String(raw.title || REL_DEFAULT.title).trim(),
+        whatWillUpdate: items.length ? items : REL_DEFAULT.whatWillUpdate,
+        detailedReason: String(raw.detailedReason || REL_DEFAULT.detailedReason).trim()
+      };
+    } catch (e) {
+      return Object.assign({}, REL_DEFAULT);
+    }
+  }
+
+  app.get("/api/release-config", (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ release: loadRelSafe() });
+  });
+
+  app.post("/api/admin/release-config", requireDeveloper, (req, res) => {
+    const b = req.body || {};
+    const ver = String(b.version || "").trim();
+    if (!ver) return res.status(400).json({ ok: false, error: "رقم الإصدار مطلوب" });
+    const lines = Array.isArray(b.whatWillUpdate)
+      ? b.whatWillUpdate
+      : String(b.whatWillUpdate || "").split(/\r?\n/);
+    const clean = lines.map(x => String(x || "").trim()).filter(Boolean);
+    const next = {
+      version: ver,
+      title: String(b.title || REL_DEFAULT.title).trim(),
+      whatWillUpdate: clean.length ? clean : REL_DEFAULT.whatWillUpdate,
+      detailedReason: String(b.detailedReason || REL_DEFAULT.detailedReason).trim()
+    };
+    try {
+      fs.writeFileSync(REL_FILE, JSON.stringify(next, null, 2), "utf8");
+      return res.json({ ok: true, release: next });
+    } catch (e) {
+      return res.status(500).json({ ok: false, error: "تعذر حفظ إعدادات التحديث" });
+    }
+  });
+
+  const panelHtml = [
+    '<style id="alk-admin-release-css">',
+    '#alk-admin-release-card{margin:18px 0;padding:16px;background:#120f17;border:1px solid rgba(251,191,36,0.45);border-radius:14px;color:#fff;direction:rtl;text-align:right;}',
+    '#alk-admin-release-card h3{margin:0 0 6px 0;color:#fde68a;font-size:16px;}',
+    '#alk-admin-release-card p.alk-rel-hint{margin:0 0 12px 0;font-size:12.5px;color:#cbd5e1;}',
+    '.alk-rel-field{margin-bottom:10px;}',
+    '.alk-rel-field label{display:block;font-size:12.5px;font-weight:700;color:#fde68a;margin-bottom:4px;}',
+    '.alk-rel-field input,.alk-rel-field textarea{width:100%;box-sizing:border-box;background:#080808;color:#fff;border:1px solid rgba(255,255,255,0.18);border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;}',
+    '#alk-rel-save-btn{background:linear-gradient(120deg,#9f1239,#e11d48);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:800;cursor:pointer;}',
+    '#alk-rel-msg{margin-top:8px;font-size:12.5px;color:#86efac;min-height:18px;}',
+    '</style>',
+    '<script id="alk-admin-release-js">',
+    '(function(){',
+    'if(!/\/admin/i.test(window.location.pathname))return;',
+    'function mount(){',
+    'if(document.getElementById("alk-admin-release-card"))return;',
+    'var host=document.querySelector("main,.admin-container,.container,#app")||document.body;',
+    'var sec=document.createElement("section");sec.id="alk-admin-release-card";',
+    'sec.innerHTML="<h3>إدارة إشعار التحديث (RELEASE_CONFIG)</h3>"+',
+    '"<p class=\"alk-rel-hint\">عدّل رقم الإصدار ونقاط التحديث والسبب المفصل ليظهر للمستخدمين كإشعار تحديث إجباري مع شريط تقدم.</p>"+',
+    '"<div class=\"alk-rel-field\"><label for=\"alk-rel-ver\">رقم الإصدار</label><input id=\"alk-rel-ver\" type=\"text\"/></div>"+',
+    '"<div class=\"alk-rel-field\"><label for=\"alk-rel-title\">عنوان الإشعار</label><input id=\"alk-rel-title\" type=\"text\"/></div>"+',
+    '"<div class=\"alk-rel-field\"><label for=\"alk-rel-changes\">إيه اللي هيتحدث؟ (كل سطر نقطة)</label><textarea id=\"alk-rel-changes\" rows=\"4\"></textarea></div>"+',
+    '"<div class=\"alk-rel-field\"><label for=\"alk-rel-reason\">السبب المفصل للتحديث</label><textarea id=\"alk-rel-reason\" rows=\"3\"></textarea></div>"+',
+    '"<button type=\"button\" id=\"alk-rel-save-btn\">حفظ ونشر إشعار التحديث</button><div id=\"alk-rel-msg\"></div>";',
+    'host.appendChild(sec);',
+    'var vEl=document.getElementById("alk-rel-ver"),tEl=document.getElementById("alk-rel-title"),cEl=document.getElementById("alk-rel-changes"),rEl=document.getElementById("alk-rel-reason"),bEl=document.getElementById("alk-rel-save-btn"),mEl=document.getElementById("alk-rel-msg");',
+    'fetch("/api/release-config",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(!d||!d.release)return;vEl.value=d.release.version||"";tEl.value=d.release.title||"";cEl.value=Array.isArray(d.release.whatWillUpdate)?d.release.whatWillUpdate.join("\n"):"";rEl.value=d.release.detailedReason||"";}).catch(function(){});',
+    'bEl.addEventListener("click",function(){mEl.style.color="#fde68a";mEl.textContent="جاري الحفظ...";fetch("/api/admin/release-config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({version:vEl.value,title:tEl.value,whatWillUpdate:cEl.value,detailedReason:rEl.value})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});}).then(function(res){if(res.ok&&res.j&&res.j.ok){mEl.style.color="#86efac";mEl.textContent="تم حفظ إشعار التحديث بنجاح ("+res.j.release.version+").";}else{mEl.style.color="#fda4af";mEl.textContent=(res.j&&res.j.error)||"فشل الحفظ؛ تأكد من تسجيل الدخول كأدمن.";}}).catch(function(){mEl.style.color="#fda4af";mEl.textContent="حدث خطأ في الاتصال بالسيرفر.";});});',
+    '}',
+    'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}',
+    '})();',
+    '</script>'
+  ].join("");
+
+  app.use((req, res, next) => {
+    if (req.method !== "GET" || (req.path.toLowerCase() !== "/admin" && req.path.toLowerCase() !== "/admin/")) return next();
+    const origSend = res.send.bind(res);
+    res.send = function(body) {
+      if (typeof body === "string" && /<\/body>/i.test(body) && !body.includes('id="alk-admin-release-card"')) {
+        body = body.replace(/<\/body>/i, panelHtml + "</body>");
+      }
+      return origSend(body);
+    };
+    next();
+  });
+})();
+// === ALKFORY RELEASE CONFIG API & ADMIN PANEL END ===
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log('⚜️ Ziad Alkfory ⚜️');
   console.log('✅ Server started on port ' + PORT);
