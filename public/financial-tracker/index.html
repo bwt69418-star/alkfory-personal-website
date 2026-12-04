@@ -7251,54 +7251,59 @@ document.addEventListener("paste", function(e) {
 
 
 
-<style id="alk-split-cmd-bubble-style">
-.alk-cmd-solo-bubble{margin-top:8px!important;padding:10px 12px!important;border-radius:12px!important;background:#090d16!important;border:1px solid #22c55e!important;color:#e2e8f0!important;font-family:monospace!important;font-size:12px!important;line-height:1.55!important;white-space:pre-wrap!important;word-break:break-word!important;direction:ltr!important;text-align:left!important;user-select:all!important;}
-.alk-copy-cmd-mini-btn{margin-top:6px;padding:5px 12px;border-radius:8px;border:1px solid #16a34a;background:#14532d;color:#fff;font-size:12px;cursor:pointer;direction:rtl;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="alk-ai-dock-fix">
+#alk-sat-ai-modal, #alk-sat-ai-card, #alk-sat-ai-msgs, #alk-sat-ai-foot { background: #0b0d14 !important; background-color: #0b0d14 !important; }
+#alk-sat-ai-msgs { padding-top: 10px !important; }
+#alk-sat-ai-foot { display: flex !important; align-items: center !important; gap: 8px !important; flex-direction: row !important; }
+.alk-ai-menu-left-dock { order: -1 !important; margin-right: auto !important; flex: 0 0 auto !important; }
+.alk-ai-subbar-hidden { display: none !important; height: 0 !important; overflow: hidden !important; }
 </style>
-<script id="alk-split-cmd-bubble-js">
+<script id="alk-ai-dock-fix-js">
 (function(){
-function isCodeOrCmdLine(t){
-if(!t)return false;
-if(/^(node|Node|python3?|bash|sh|cd|pkill|setsid|git|curl|cp|mv|rm|mkdir|chmod|npm|pm2|systemctl)\b/.test(t))return true;
-if(/^(with\s+open|import\s+|from\s+|def\s+|class\s+|const\s+|let\s+|var\s+|function\s+|if\s*\(|else\b|for\s*\(|while\s*\(|try\b|except\b|catch\b|return\b)/.test(t))return true;
-if(/(\$HOME|\.read\(|\.write\(|writeFileSync|readFileSync|console\.log|print\(|&&|\|\||=>|==)/.test(t))return true;
-if(/^[\{\}\[\]()]+$/.test(t))return true;
-if(/[;{}]$/.test(t)&&!/^[\u0600-\u06FF]/.test(t))return true;
-return false;
+function applyAiDock(){
+var card=document.getElementById("alk-sat-ai-card")||document.getElementById("alk-sat-ai-modal");
+var msgs=document.getElementById("alk-sat-ai-msgs");
+var foot=document.getElementById("alk-sat-ai-foot");
+if(!card)return;
+var btn=document.getElementById("alk-sat-ai-menu-btn")||document.getElementById("alk-sat-ai-more-btn");
+if(!btn){
+var bs=card.querySelectorAll("button,[role=button]");
+for(var i=0;i<bs.length;i++){
+var t=(bs[i].textContent||"").trim();
+if(t==="⋮"||t==="..."||t==="•••"){btn=bs[i];break;}
 }
-function parseMsg(raw){
-var text=String(raw||"").replace(/```[a-zA-Z]*\n?|```/g,"");
-var m=text.match(/===\s*COMMAND_ONLY\s*===([\s\S]*?)===\s*END_COMMAND\s*===/i);
-if(m){return{explain:text.replace(m[0],"").trim(),cmd:m[1].trim()};}
-var lines=text.split("\n");
-var cmdLines=[];var expLines=[];
-var codeZone=false;
-for(var i=0;i<lines.length;i++){
-var ln=lines[i];var t=ln.trim();
-if(!t){if(codeZone&&cmdLines.length)cmdLines.push(ln);else expLines.push(ln);continue;}
-var isAr=/^[\u0600-\u06FF]/.test(t)&&!isCodeOrCmdLine(t);
-if(isCodeOrCmdLine(t)){codeZone=true;cmdLines.push(ln);}
-else if(codeZone&&!isAr&&cmdLines.length>0){cmdLines.push(ln);}
-else{codeZone=false;expLines.push(ln);}
 }
-if(cmdLines.length>=1&&cmdLines.join("\n").trim().length>=8){return{explain:expLines.join("\n").trim(),cmd:cmdLines.join("\n").trim()};}
-return{explain:text.trim(),cmd:""};
+if(btn&&foot){
+btn.classList.add("alk-ai-menu-left-dock");
+if(btn.parentElement!==foot)foot.insertBefore(btn,foot.firstChild);
 }
-function renderBubble(el){
-if(!el||el.dataset.alkSplitV3==="1")return;
-var raw=(el.textContent||"").trim();if(!raw)return;
-var res=parseMsg(raw);if(!res.cmd)return;
-el.dataset.alkSplitV3="1";el.innerHTML="";
-if(res.explain){var eDiv=document.createElement("div");eDiv.textContent=res.explain;eDiv.style.whiteSpace="pre-wrap";el.appendChild(eDiv);}
-var cDiv=document.createElement("div");cDiv.className="alk-cmd-solo-bubble";cDiv.textContent=res.cmd;el.appendChild(cDiv);
-var b=document.createElement("button");b.type="button";b.className="alk-copy-cmd-mini-btn";b.textContent="نسخ الأمر لوحده";
-b.addEventListener("click",function(){
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(res.cmd).catch(function(){});}
-var ta=document.createElement("textarea");ta.value=res.cmd;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
-b.textContent="تم نسخ الأمر ✓";setTimeout(function(){b.textContent="نسخ الأمر لوحده";},1500);});
-el.appendChild(b);}
-function run(){var msgs=document.getElementById("alk-sat-ai-msgs");if(!msgs)return;msgs.querySelectorAll(".alk-ai-bot").forEach(renderBubble);}
-run();setInterval(run,350);
+if(msgs){
+Array.prototype.forEach.call(card.children,function(el){
+if(el===msgs||el===foot||el.id==="alk-sat-ai-msgs"||el.id==="alk-sat-ai-foot")return;
+var txt=(el.textContent||"").toUpperCase();
+if(txt.indexOf("ALKFORY AI")!==-1||el.tagName==="HEADER"){
+el.classList.add("alk-ai-subbar-hidden");
+}
+});
+}
+}
+applyAiDock();
+document.addEventListener("click",function(){setTimeout(applyAiDock,50);});
 })();
 </script>
 </body>
