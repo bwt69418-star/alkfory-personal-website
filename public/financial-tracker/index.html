@@ -8294,5 +8294,42 @@ document.addEventListener("contextmenu",function(ev){var m=pickMessage(ev.target
   syncHomeFieldBtn();
 })();
 </script>
+<style id="alk-no-blocking-update-css">
+.alk-blocked-update-notice { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+</style>
+<script id="alk-no-blocking-update-js">
+(function(){
+  const KEY = 'alkfory_update_gate_dismissed';
+  const MARKERS = ['تحديث جديد لـ ALKFORY AI', 'تحديث مطلوب قبل استكمال استخدام', 'تحديث الآن', 'جاري تجهيز التحديث'];
+  function clearUpdateBlockingUi() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    const nodes = document.querySelectorAll('div, section, dialog, [role="dialog"], button, a');
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (!el || el === document.body || el === document.documentElement) continue;
+      if (el.id === 'alk-field-sec-modal' || el.id === 'alk-field-subpage-modal' || el.id === 'alk-open-field-btn' || el.id === 'alk-ai-fixed-back-btn') continue;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 900) continue;
+      if (MARKERS.some((m) => txt.indexOf(m) !== -1)) {
+        const box = el.closest('[class*="modal" i], [id*="modal" i], [class*="update" i], [id*="update" i], [class*="overlay" i], [class*="backdrop" i], [class*="fixed" i]') || el;
+        if (box && box !== document.body && box !== document.documentElement && !box.contains(document.getElementById('alk-field-sec-modal'))) {
+          box.classList.add('alk-blocked-update-notice');
+          box.style.setProperty('display', 'none', 'important');
+        }
+      }
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('button, a, div') : null;
+    if (btn && (btn.textContent || '').indexOf('تحديث الآن') !== -1) {
+      e.preventDefault();
+      clearUpdateBlockingUi();
+    }
+  }, true);
+  clearUpdateBlockingUi();
+  setTimeout(clearUpdateBlockingUi, 200);
+  setTimeout(clearUpdateBlockingUi, 750);
+})();
+</script>
 </body>
 </html>
