@@ -811,5 +811,46 @@ async function askAI() {
 </script>
 
 <script src="/alkfory-global-theme.js" defer></script>
+<style id="alk-kill-all-update-gates-css">
+.alk-app-update-gate-killed { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+</style>
+<script id="alk-kill-all-update-gates-js">
+(function(){
+  const PHRASES = ["يلزم تحديث التطبيق للاستمرار","تحديث التطبيق الآن","تحديث متوفر","بعد انتهاء التحميل سيفتح التطبيق مباشرة","تحديث جديد لـ ALKFORY AI","تحديث مطلوب قبل استكمال استخدام","جاري تجهيز التحديث"];
+  try { localStorage.setItem('alkfory_update_gate_dismissed', '1'); } catch (e) {}
+  function hideGateNow() {
+    const all = document.querySelectorAll('div, section, dialog, [role="dialog"], aside, button, a, p, h1, h2, h3, span');
+    for (let i = 0; i < all.length; i++) {
+      const el = all[i];
+      if (!el || el === document.body || el === document.documentElement) continue;
+      if (el.id === 'alk-field-sec-modal' || el.id === 'alk-field-subpage-modal' || el.id === 'alk-open-field-btn' || el.id === 'alk-ai-fixed-back-btn') continue;
+      if (el.closest && (el.closest('#alk-field-sec-modal') || el.closest('#alk-field-subpage-modal'))) continue;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 700) continue;
+      if (PHRASES.some((p) => txt.indexOf(p) !== -1)) {
+        const target = el.closest('[role="dialog"], dialog, [class*="modal" i], [id*="modal" i], [class*="gate" i], [id*="gate" i], [class*="update" i], [id*="update" i], [class*="overlay" i], [class*="backdrop" i], [style*="position: fixed" i], [style*="position:fixed" i]') || el.parentElement || el;
+        if (target && target !== document.body && target !== document.documentElement && !target.contains(document.getElementById('alk-field-sec-modal'))) {
+          target.classList.add('alk-app-update-gate-killed');
+          target.style.setProperty('display', 'none', 'important');
+        }
+      }
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('button, a, div') : null;
+    if (btn && (btn.textContent || '').indexOf('تحديث التطبيق الآن') !== -1) {
+      e.preventDefault();
+      hideGateNow();
+    }
+  }, true);
+  hideGateNow();
+  setTimeout(hideGateNow, 150);
+  setTimeout(hideGateNow, 600);
+  if (window.MutationObserver && document.body) {
+    const obs = new MutationObserver(hideGateNow);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>
