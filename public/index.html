@@ -844,5 +844,31 @@ async function askAI() {
   setTimeout(purgeGateElements, 500);
 })();
 </script>
+<style id="alk-safe-clean-bottom-css">
+[id^="alkfory-upd-"], .alk-safe-hidden-update-item { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+</style>
+<script id="alk-safe-clean-bottom-js">
+(function(){
+  const EXACT_PHRASES = ['تحديث التطبيق الآن', 'برجاء عدم إغلاق التطبيق حتى اكتمال التحميل'];
+  function hideExactUpdateControls() {
+    const els = document.querySelectorAll('button, p, span, div');
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      if (!el || el === document.body || el === document.documentElement) continue;
+      if (el.id === 'alk-open-field-btn' || el.id === 'alk-ai-fixed-back-btn' || el.id === 'alk-field-sec-modal' || el.id === 'alk-field-subpage-modal') continue;
+      if (el.closest && (el.closest('#alk-field-sec-modal') || el.closest('#alk-field-subpage-modal'))) continue;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 140) continue;
+      if (EXACT_PHRASES.some((p) => txt === p || (el.tagName === 'BUTTON' && txt.indexOf('تحديث التطبيق الآن') !== -1))) {
+        el.classList.add('alk-safe-hidden-update-item');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+  hideExactUpdateControls();
+  setTimeout(hideExactUpdateControls, 150);
+  setTimeout(hideExactUpdateControls, 600);
+})();
+</script>
 </body>
 </html>

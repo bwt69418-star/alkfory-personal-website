@@ -4317,7 +4317,7 @@ function ensureM(){
 if(!document.body)return null;
 let m=document.getElementById('alkfory-app-update-modal');
 if(!m){m=document.createElement('div');m.id='alkfory-app-update-modal';m.dir='rtl';
-m.innerHTML="<div id='alkfory-app-update-card'><div id='alkfory-upd-badge'>🔔 إشعار تحديث التطبيق</div><div id='alkfory-upd-title'>التطبيق عاوز يتحدث</div><div id='alkfory-upd-desc'>تم رفع تحديث جديد للتطبيق، حدّث الآن للحصول على أحدث المزايا.</div><div id='alkfory-upd-size'>📦 حجم التحديث: "+SZ+"</div><div id='alkfory-upd-actions'><button type='button' id='alkfory-upd-reload'>تحديث الآن ↻</button><button type='button' id='alkfory-upd-later'>لاحقاً</button></div></div>";
+m.innerHTML="<div id='alkfory-app-update-card'></div>";
 document.body.appendChild(m);}
 const r=document.getElementById('alkfory-upd-reload');
 if(r&&!r.dataset.b){r.dataset.b='1';r.onclick=(e)=>{e.preventDefault();e.stopPropagation();dismissedThisLoad=false;try{localStorage.setItem(K_LAST,'0');}catch(_){}location.reload(true);};}
@@ -4822,7 +4822,7 @@ body.alkfory-app-locked{overflow:hidden !important;height:100vh !important;touch
 body.alkfory-app-locked > :not(#alkfory-update-overlay):not(#alkfory-dev-contact-modal){pointer-events:none !important;filter:blur(2px);}
 </style>
 
-    <button id="alkfory-ub-refresh" type="button">تحديث التطبيق الآن</button>
+    
     <div id="alkfory-update-status"></div>
   </div>
 </div>
@@ -7730,7 +7730,7 @@ document.addEventListener("contextmenu",function(ev){var m=pickMessage(ev.target
 }
 </style>
 
-      <div id="alk-gate-status">برجاء عدم إغلاق التطبيق حتى اكتمال التحميل...</div>
+      
     </div>
     <button type="button" id="alk-gate-btn">تحديث الآن</button>
   </div>
@@ -8246,6 +8246,32 @@ document.addEventListener("contextmenu",function(ev){var m=pickMessage(ev.target
   purgeGateElements();
   setTimeout(purgeGateElements, 120);
   setTimeout(purgeGateElements, 500);
+})();
+</script>
+<style id="alk-safe-clean-bottom-css">
+[id^="alkfory-upd-"], .alk-safe-hidden-update-item { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+</style>
+<script id="alk-safe-clean-bottom-js">
+(function(){
+  const EXACT_PHRASES = ['تحديث التطبيق الآن', 'برجاء عدم إغلاق التطبيق حتى اكتمال التحميل'];
+  function hideExactUpdateControls() {
+    const els = document.querySelectorAll('button, p, span, div');
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      if (!el || el === document.body || el === document.documentElement) continue;
+      if (el.id === 'alk-open-field-btn' || el.id === 'alk-ai-fixed-back-btn' || el.id === 'alk-field-sec-modal' || el.id === 'alk-field-subpage-modal') continue;
+      if (el.closest && (el.closest('#alk-field-sec-modal') || el.closest('#alk-field-subpage-modal'))) continue;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 140) continue;
+      if (EXACT_PHRASES.some((p) => txt === p || (el.tagName === 'BUTTON' && txt.indexOf('تحديث التطبيق الآن') !== -1))) {
+        el.classList.add('alk-safe-hidden-update-item');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+  hideExactUpdateControls();
+  setTimeout(hideExactUpdateControls, 150);
+  setTimeout(hideExactUpdateControls, 600);
 })();
 </script>
 </body>
