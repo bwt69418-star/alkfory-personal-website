@@ -4764,110 +4764,45 @@ document.addEventListener('click', (e) => {
 body.alkfory-app-locked{overflow:hidden !important;height:100vh !important;touch-action:none !important;}
 body.alkfory-app-locked > :not(#alkfory-update-overlay):not(#alkfory-dev-contact-modal){pointer-events:none !important;filter:blur(2px);}
 </style>
-<div id="alkfory-update-overlay" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="alkfory-update-title">
-  <div id="alkfory-update-card">
-    <div id="alkfory-update-badge">تحديث متوفر</div>
-    <div id="alkfory-update-title">يلزم تحديث التطبيق للاستمرار</div>
-    <div id="alkfory-update-desc">يوجد تحديث جديد للتطبيق. اضغط على تحديث التطبيق الآن، وبعد انتهاء التحميل سيفتح التطبيق مباشرة.</div>
-    <div id="alkfory-update-bar-wrap"><div id="alkfory-update-bar"></div></div>
+
     <button id="alkfory-ub-refresh" type="button">تحديث التطبيق الآن</button>
     <div id="alkfory-update-status"></div>
   </div>
 </div>
-<script id="ALKFORY-UPDATE-NOTICE-SCRIPT">
-(()=>{
-const APP_VER = '2.0.3-20261129142124';
-const UPDATED_VER_KEY = 'alkfory_accepted_update_ver';
-let isUnlocked = false;
-let isUpdating = false;
-function removeOverlayCompletely(){
-  isUnlocked = true;
-  isUpdating = false;
-  document.body.classList.remove('alkfory-app-locked');
-  document.documentElement.style.overflow = '';
-  document.body.style.overflow = '';
-  document.querySelectorAll('#alkfory-update-overlay').forEach(el => {
-    el.classList.remove('is-locked');
-    el.style.setProperty('display', 'none', 'important');
-    el.remove();
-  });
-}
-function showNotice(){
-  if(isUnlocked || isUpdating) return;
-  document.body.classList.add('alkfory-app-locked');
-  const ov = document.getElementById('alkfory-update-overlay');
-  if(!ov) return;
-  if(ov.parentNode !== document.body){ document.body.appendChild(ov); }
-  ov.classList.add('is-locked');
-  ov.style.setProperty('display', 'flex', 'important');
-}
-function setBar(pct, txt){
-  const wrap = document.getElementById('alkfory-update-bar-wrap');
-  const bar = document.getElementById('alkfory-update-bar');
-  const st = document.getElementById('alkfory-update-status');
-  if(wrap) wrap.style.display = 'block';
-  if(bar) bar.style.width = pct + '%';
-  if(st && txt) st.textContent = txt;
-}
-async function runUpdateNow(){
-  if(isUpdating) return;
-  isUpdating = true;
-  const btn = document.getElementById('alkfory-ub-refresh');
-  if(btn){ btn.disabled = true; btn.textContent = 'جاري تحميل التحديث...'; }
-  setBar(40, 'جاري مسح الكاش القديم وتحديث النسخة...');
-  try{ localStorage.setItem(UPDATED_VER_KEY, APP_VER); }catch(_){}
-  try{
-    if('caches' in window){
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
-    }
-  }catch(_){}
-  setBar(75, 'جاري تفعيل آخر نسخة للتطبيق...');
-  try{
-    if('serviceWorker' in navigator){
-      const regs = await navigator.serviceWorker.getRegistrations();
-      for(const reg of regs){
-        try{ await reg.update(); }catch(_){}
-        if(reg.waiting){ try{ reg.waiting.postMessage({ type: 'SKIP_WAITING' }); }catch(_){} }
+
+<!-- ALKFORY_UPDATE_NOTICE_1_TO_9_END -->
+<style id="alk-kill-all-update-gates-css">
+#alkfory-update-overlay, #alk-update-gate-overlay, .alk-app-update-gate-killed { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+</style>
+<script id="alk-kill-all-update-gates-js">
+(function(){
+  const BLOCK_WORDS = ['يلزم تحديث التطبيق للاستمرار', 'تحديث التطبيق الآن', 'تحديث مطلوب قبل استكمال استخدام', 'تحديث جديد لـ ALKFORY AI'];
+  try { localStorage.setItem('alkfory_update_gate_dismissed', '1'); } catch (e) {}
+  function purgeGateElements() {
+    ['alkfory-update-overlay', 'alk-update-gate-overlay', 'ALKFORY-UPDATE-NOTICE-SCRIPT'].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node && node.parentNode) node.parentNode.removeChild(node);
+    });
+    const list = document.querySelectorAll('div, section, dialog, [role="dialog"]');
+    for (let i = 0; i < list.length; i++) {
+      const el = list[i];
+      if (!el || el === document.body || el === document.documentElement) continue;
+      if (el.id === 'alk-field-sec-modal' || el.id === 'alk-field-subpage-modal') continue;
+      if (el.closest && (el.closest('#alk-field-sec-modal') || el.closest('#alk-field-subpage-modal'))) continue;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt && txt.length < 600 && BLOCK_WORDS.some((w) => txt.indexOf(w) !== -1)) {
+        const modalRoot = el.closest('[role="dialog"], dialog, [class*="overlay" i], [id*="overlay" i], [class*="gate" i], [id*="gate" i], [class*="modal" i], [id*="modal" i]') || el;
+        if (modalRoot && modalRoot !== document.body && modalRoot !== document.documentElement && !modalRoot.contains(document.getElementById('alk-field-sec-modal'))) {
+          modalRoot.classList.add('alk-app-update-gate-killed');
+          modalRoot.style.setProperty('display', 'none', 'important');
+        }
       }
     }
-  }catch(_){}
-  setBar(100, 'تم التحديث بنجاح! جاري فتح التطبيق...');
-  await new Promise(r => setTimeout(r, 350));
-  removeOverlayCompletely();
-}
-let savedVer = '';
-try{ savedVer = localStorage.getItem(UPDATED_VER_KEY) || ''; }catch(_){}
-if(savedVer === APP_VER){
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', removeOverlayCompletely);
-  } else {
-    removeOverlayCompletely();
   }
-} else {
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', showNotice);
-  } else {
-    showNotice();
-  }
-}
-window.addEventListener('click', (e) => {
-  const btn = e.target && e.target.closest ? e.target.closest('#alkfory-ub-refresh') : null;
-  if(btn){
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    runUpdateNow();
-  }
-}, true);
-setInterval(() => {
-  if(isUnlocked){
-    removeOverlayCompletely();
-  } else if(!isUpdating){
-    showNotice();
-  }
-}, 700);
+  purgeGateElements();
+  setTimeout(purgeGateElements, 120);
+  setTimeout(purgeGateElements, 500);
 })();
 </script>
-<!-- ALKFORY_UPDATE_NOTICE_1_TO_9_END -->
 </body>
 </html>
