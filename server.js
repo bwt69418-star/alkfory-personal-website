@@ -24,6 +24,7 @@ function saveStore() {
   fs.writeFileSync(dataFile, JSON.stringify(store, null, 2));
 }
 const app = express();
+app.use(express.json());
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
@@ -771,6 +772,55 @@ if (typeof app !== "undefined" && app && typeof app.get === "function") {
   });
 })();
 // === ALKFORY RELEASE CONFIG API & ADMIN PANEL END ===
+
+
+app.post("/api/send-otp", async (req, res) => {
+  try {
+    const secret = String(req.headers["x-otp-secret"] || "");
+    const expectedSecret = String(process.env.OTP_RELAY_SECRET || "alkfory_secret_2026");
+    if (secret !== expectedSecret) {
+      return res.status(401).json({ ok: false, error: "unauthorized" });
+    }
+
+    const email = String((req.body && req.body.email) || "").trim().toLowerCase();
+    const code = String((req.body && req.body.code) || "").trim();
+    const phone = String((req.body && req.body.phone) || "").trim();
+
+    if (!email || !code) {
+      return res.status(400).json({ ok: false, error: "missing email or code" });
+    }
+
+    const apiKey = String(process.env.RESEND_API_KEY || "").trim();
+    const fromAddr = String(process.env.MAIL_FROM || "Alkfory <onboarding@resend.dev>").trim();
+
+    if (!apiKey) {
+      return res.status(500).json({ ok: false, error: "missing_resend_api_key" });
+    }
+
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + apiKey
+      },
+      body: JSON.stringify({
+        from: fromAddr,
+        to: [email],
+        subject: "كود التحقق - Alkfory",
+        text: "مرحباً بك في تطبيق Alkfory\n\nرمز التحقق الخاص بك هو: " + code + (phone ? "\nرقم الهاتف: " + phone : "") + "\nصالح لمدة 5 دقائق."
+      })
+    });
+
+    const data = await r.json().catch(function(){ return {}; });
+    if (!r.ok) {
+      return res.status(502).json({ ok: false, error: "resend_failed", details: data });
+    }
+
+    return res.json({ ok: true, sent: true, id: data.id || null });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: String(err) });
+  }
+});
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log('⚜️ Ziad Alkfory ⚜️');
