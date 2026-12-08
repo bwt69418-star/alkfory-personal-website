@@ -870,5 +870,90 @@ async function askAI() {
   setTimeout(hideExactUpdateControls, 600);
 })();
 </script>
+<style id="alk-field-custom-cards-style">
+#alk-field-cards-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.alk-field-item-card { width: 100%; text-align: right; background: linear-gradient(135deg, rgba(185,28,28,0.22), rgba(20,14,20,0.92)); border: 1px solid rgba(248,113,113,0.45); border-radius: 14px; padding: 13px 15px; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
+.alk-field-item-card:hover { transform: translateY(-1px); border-color: rgba(251,113,133,0.85); }
+.alk-field-item-title { font-weight: 800; font-size: 15px; color: #ffe4e6; }
+.alk-field-item-sub { font-size: 12px; color: #fda4af; margin-top: 3px; opacity: 0.9; }
+#alk-field-card-viewer { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 16px; }
+#alk-field-card-viewer.open { display: flex; }
+#alk-field-card-viewer-box { width: 100%; max-width: 480px; max-height: 82vh; overflow-y: auto; background: #140f16; border: 1px solid rgba(248,113,113,0.5); border-radius: 16px; padding: 16px; color: #fff; direction: rtl; text-align: right; }
+#alk-field-card-viewer-pre { white-space: pre-wrap; word-break: break-word; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.7; color: #f8fafc; margin: 12px 0; font-family: inherit; }
+.alk-field-viewer-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.alk-field-btn { border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.alk-field-btn-copy { background: #e11d48; color: #fff; }
+.alk-field-btn-close { background: rgba(255,255,255,0.14); color: #fff; }
+</style>
+<script id="alk-field-custom-cards-script">
+(function(){
+  const CARDS = [
+    {
+      id: 'ban-numbers-code',
+      title: "كود حظر ارقام",
+      subtitle: "شرح وآلية البلاغات وحماية الحسابات والأرقام",
+      content: "بطاقة: كود حظر ارقام\n-----------------------\n1. فكرة البلاغ وحماية الأرقام: تعتمد منصات المراسلة والاتصال على أنظمة آلية ومراجعة للشكاوى عند ورود بلاغات متكررة عن إساءة الاستخدام أو السبام أو انتهاك السياسات.\n2. خطوات الفحص والرفع المنظم:\n   - توثيق الأدلة بوضوح (لقطات شاشة، سجل المحادثة، وتاريخ الواقعة).\n   - استخدام قناة البلاغ الرسمية داخل التطبيق أو مركز الدعم الفني.\n   - تجنب البلاغات العشوائية أو المتكررة بدون سبب حتى لا يُعتبر البلاغ إساءة استخدام لنظام الدعم.\n3. تحصين رقمك وحسابك ضد الاستهداف:\n   - تفعيل التحقق بخطوتين (Two-Step Verification).\n   - ضبط الخصوصية (الصورة الشخصية، الحالة، ومن يمكنه إضافتك لمجموعات).\n   - عدم مشاركة الرموز أو الروابط المشبوهة."
+    }
+  ];
+  function ensureViewer() {
+    if (document.getElementById('alk-field-card-viewer')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'alk-field-card-viewer';
+    wrap.innerHTML = '<div id="alk-field-card-viewer-box">' +
+      '<div id="alk-field-card-viewer-title" style="font-size:17px;font-weight:800;color:#fda4af;"></div>' +
+      '<pre id="alk-field-card-viewer-pre"></pre>' +
+      '<div class="alk-field-viewer-actions">' +
+        '<button type="button" class="alk-field-btn alk-field-btn-copy" id="alk-field-copy-btn">نسخ النص</button>' +
+        '<button type="button" class="alk-field-btn alk-field-btn-close" id="alk-field-close-btn">إغلاق</button>' +
+      '</div>' +
+    '</div>';
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', function(e) { if (e.target === wrap) wrap.classList.remove('open'); });
+    document.getElementById('alk-field-close-btn').addEventListener('click', function() { wrap.classList.remove('open'); });
+    document.getElementById('alk-field-copy-btn').addEventListener('click', function() {
+      const txt = document.getElementById('alk-field-card-viewer-pre').textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function(){});
+      }
+      this.textContent = 'تم النسخ ✓';
+      const btn = this;
+      setTimeout(function(){ btn.textContent = 'نسخ النص'; }, 1400);
+    });
+  }
+  function openCard(card) {
+    ensureViewer();
+    document.getElementById('alk-field-card-viewer-title').textContent = card.title;
+    document.getElementById('alk-field-card-viewer-pre').textContent = card.content;
+    document.getElementById('alk-field-card-viewer').classList.add('open');
+  }
+  function mountFieldCards() {
+    const modal = document.getElementById('alk-field-sec-modal') || document.getElementById('alk-field-subpage-modal');
+    if (!modal) return;
+    let list = document.getElementById('alk-field-cards-list');
+    if (!list) {
+      list = document.createElement('div');
+      list.id = 'alk-field-cards-list';
+      const inner = modal.querySelector('.modal-content, .field-body, div > div') || modal;
+      inner.appendChild(list);
+    }
+    if (list.getAttribute('data-mounted') === '1') return;
+    list.setAttribute('data-mounted', '1');
+    list.innerHTML = '';
+    CARDS.forEach(function(c) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'alk-field-item-card';
+      btn.innerHTML = '<div><div class="alk-field-item-title">' + c.title + '</div><div class="alk-field-item-sub">' + c.subtitle + '</div></div><span>◀</span>';
+      btn.addEventListener('click', function(e){ e.stopPropagation(); openCard(c); });
+      list.appendChild(btn);
+    });
+  }
+  mountFieldCards();
+  setTimeout(mountFieldCards, 250);
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(mountFieldCards).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>
