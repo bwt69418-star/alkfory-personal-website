@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Ziad Alkfory | قسم المجال</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;padding:18px 14px 35px;
+}
+.wrap{max-width:650px;margin:auto}
+.hero{
+ min-height:190px;border:1px solid #9c1010;border-radius:18px;
+ background:radial-gradient(ellipse at center,#401010 0%,#160909 48%,#080808 100%);
+ box-shadow:0 0 22px #9c101044;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:25px 12px;
+}
+.hero .symbol{font-size:38px;margin-bottom:12px}
+.hero h1{
+ margin:0;color:#ff3434;font-size:clamp(25px,7vw,38px);
+ text-shadow:0 0 15px #f00;
+ letter-spacing:1px;
+}
+.hero p{color:#ccc;margin:12px 0 0;font-size:13px}
+.line{height:2px;background:linear-gradient(90deg,transparent,#e21b1b,transparent);margin:22px 5px}
+.section-title{text-align:center;color:#ff4545;font-size:17px;margin:20px 0}
+.items{display:grid;gap:13px}
+.item{
+ width:100%;min-height:66px;padding:15px 12px;
+ background:linear-gradient(110deg,#100909,#190909,#0b0b0b);
+ border:1px solid #a71919;border-radius:12px;
+ color:#ff4444;font-size:17px;font-weight:bold;
+ box-shadow:0 0 11px #c0000030;
+ cursor:pointer;transition:.2s;
+}
+.item:active{transform:scale(.98);background:#2b0909}
+.item span{margin-left:8px}
+.info{
+ display:none;margin-top:10px;padding:14px;
+ border-right:3px solid #e32626;background:#151010;
+ border-radius:8px;color:#ddd;line-height:1.8;font-size:14px;
+}
+.back{
+ display:block;margin:25px auto 0;padding:11px 25px;
+ background:#160909;border:1px solid #c21b1b;
+ color:#fff;border-radius:10px;font-size:15px;
+}
+footer{text-align:center;color:#777;font-size:12px;margin-top:25px}
+</style>
+
+<style id="alk-field-right-back-style">
+#alk-field-right-back {
+ position:fixed;top:18px;right:16px;z-index:9999;
+ width:35px;height:35px;border-radius:9px;
+ border:1px solid #c21b1b;background:#160909;
+ color:#fff;font-size:19px;cursor:pointer;
+ box-shadow:0 0 10px #c0000040;
+}
+</style>
+
+</head>
+<body>
+<button id="alk-field-right-back" onclick="history.back()" aria-label="رجوع">❯</button>
+<div class="wrap">
+ <header class="hero">
+  <div class="symbol">🎀</div>
+  <h1>Ziad Alkfory</h1>
+  <p>قسم المجال | ALKFORY</p>
+ </header>
+
+ <div class="line"></div>
+ <h2 class="section-title">✦ الباقات والأقسام ✦</h2>
+
+ <main class="items">
+  <a class="item" href="/block-numbers.html" style="display:block;text-align:center;text-decoration:none">
+    <span>🎀</span> كود حظر أرقام
+  </a>
+  <a class="item" href="/whatsapp-unblock.html" style="display:block;text-align:center;text-decoration:none">
+    <span>🎀</span> كود فك حظر واتساب
+  </a>
+  <a class="item" href="/guessing-unblock.html" style="display:block;text-align:center;text-decoration:none">
+    <span>🎀</span> كود فك تخمين
+  </a>
+  <a class="item" href="/termux-basics.html" style="display:block;text-align:center;text-decoration:none">
+    <span>🎀</span> أساسيات التيرمكس
+  </a>
+  <a class="item" href="/termux-tools.html" style="display:block;text-align:center;text-decoration:none">
+    <span>🎀</span> أدوات Termux
+  </a>
+</main>
+
+ 
+ <footer>⚜️ Ziad Alkfory | المطور ⚜️</footer>
+</div>
+<script>
+function showInfo(n){
+ const box=document.getElementById('info'+n);
+ const open=box.style.display==='block';
+ document.querySelectorAll('.info').forEach(x=>x.style.display='none');
+ box.style.display=open?'none':'block';
+}
+</script>
+</body>
+</html>
