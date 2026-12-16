@@ -294,14 +294,6 @@ footer strong { color: #eee; }
 </script>
 <!-- ALKFORY_SEO_END -->
 
-<style id="alk-wa-channel-gate-style">
-#alk-wa-gate-backdrop{position:fixed;inset:0;z-index:2147483647;background:rgba(8,4,8,0.95);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit;direction:rtl;}
-#alk-wa-gate-card{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:#14090e;border:1.5px solid rgba(255,45,85,0.7);border-radius:18px;padding:22px 18px;box-shadow:0 0 34px rgba(255,20,65,0.3);text-align:right;color:#fff;}
-#alk-wa-gate-title{font-size:19px;font-weight:800;margin:0 0 10px;color:#ff4d6d;text-align:center;}
-#alk-wa-gate-desc{font-size:13px;line-height:1.75;margin:0 0 18px;color:#f4dce2;white-space:pre-line;}
-#alk-wa-gate-link{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;font-weight:800;font-size:15px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,120,145,0.55);box-shadow:0 6px 20px rgba(225,29,72,0.38);}
-#alk-wa-gate-sub{margin-top:11px;font-size:12px;color:#cfa9b2;text-align:center;}
-</style>
 </head>
 
 <body>
@@ -878,175 +870,88 @@ async function askAI() {
   setTimeout(hideExactUpdateControls, 600);
 })();
 </script>
-<style id="alk-field-cards-style">
-#alk-field-cards-panel { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(92vw, 460px); max-height: 58vh; overflow-y: auto; z-index: 999990; display: none; flex-direction: column; gap: 10px; padding: 4px 2px 8px; direction: rtl; }
-#alk-field-cards-panel.show { display: flex; }
-.alk-field-card-btn { width: 100%; background: linear-gradient(180deg, rgba(130, 8, 24, 0.96), rgba(32, 4, 10, 0.98)); border: 2px solid #ff2a4b; border-radius: 14px; box-shadow: 0 0 14px rgba(255, 42, 75, 0.58), inset 0 0 10px rgba(255, 90, 120, 0.25); padding: 12px 15px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-family: inherit; box-sizing: border-box; text-align: right; flex-shrink: 0; }
-.alk-field-card-title { font-size: 15px; font-weight: 800; color: #ffe5ea; }
-.alk-field-card-sub { font-size: 11.5px; color: #ffb3c1; margin-top: 2px; }
-#alk-field-detail-modal { position: fixed; inset: 0; z-index: 999998; background: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center; padding: 16px; direction: rtl; }
-#alk-field-detail-modal.open { display: flex; }
-#alk-field-detail-box { width: 100%; max-width: 480px; max-height: 82vh; overflow-y: auto; background: #14080c; border: 2px solid #ff2a4b; border-radius: 16px; box-shadow: 0 0 22px rgba(255, 42, 75, 0.45); padding: 16px; color: #fff; box-sizing: border-box; text-align: right; }
-#alk-field-detail-pre { white-space: pre-wrap; word-break: break-word; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 13px; line-height: 1.75; color: #f8fafc; font-family: inherit; }
-.alk-field-detail-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.alk-field-act-btn { border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.alk-field-copy-btn { background: #e11d48; color: #fff; }
-.alk-field-close-btn { background: rgba(255, 255, 255, 0.16); color: #fff; }
+<style id="alk-field-custom-cards-style">
+#alk-field-cards-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.alk-field-item-card { width: 100%; text-align: right; background: linear-gradient(135deg, rgba(185,28,28,0.22), rgba(20,14,20,0.92)); border: 1px solid rgba(248,113,113,0.45); border-radius: 14px; padding: 13px 15px; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
+.alk-field-item-card:hover { transform: translateY(-1px); border-color: rgba(251,113,133,0.85); }
+.alk-field-item-title { font-weight: 800; font-size: 15px; color: #ffe4e6; }
+.alk-field-item-sub { font-size: 12px; color: #fda4af; margin-top: 3px; opacity: 0.9; }
+#alk-field-card-viewer { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 16px; }
+#alk-field-card-viewer.open { display: flex; }
+#alk-field-card-viewer-box { width: 100%; max-width: 480px; max-height: 82vh; overflow-y: auto; background: #140f16; border: 1px solid rgba(248,113,113,0.5); border-radius: 16px; padding: 16px; color: #fff; direction: rtl; text-align: right; }
+#alk-field-card-viewer-pre { white-space: pre-wrap; word-break: break-word; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.7; color: #f8fafc; margin: 12px 0; font-family: inherit; }
+.alk-field-viewer-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.alk-field-btn { border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.alk-field-btn-copy { background: #e11d48; color: #fff; }
+.alk-field-btn-close { background: rgba(255,255,255,0.14); color: #fff; }
 </style>
-<script id="alk-field-cards-script">
+<script id="alk-field-custom-cards-script">
 (function(){
-  const ITEMS = [{"title":"كود حظر ارقام","sub":"آلية البلاغات المنظمة وحماية الأرقام والحسابات","body":"بطاقة: كود حظر ارقام\n========================================\n1. أساس البلاغ وحماية الأرقام:\nتعتمد منصات التواصل والمراسلة على أنظمة فحص ومراجعة للشكاوى عند ورود بلاغات واضحة وموثقة حول السبام أو انتهاك السياسات أو إساءة الاستخدام.\n\n2. خطوات الفحص والرفع السليم:\n- تجهيز أدلة واضحة (لقطات شاشة، سجل المحادثة، وتاريخ الواقعة).\n- تقديم البلاغ عبر القنوات الرسمية داخل التطبيق أو مركز الدعم.\n- تجنب البلاغات العشوائية أو المتكررة بدون مبرر حتى لا يُعدّ ذلك إساءة استخدام.\n\n3. تحصين رقمك وحسابك:\n- تفعيل التحقق بخطوتين (Two-Step Verification).\n- مراجعة إعدادات الخصوصية والروابط المشبوهة."},{"title":"كود فك حظر واتساب نار","sub":"خطوات مراجعة الحساب والتواصل مع الدعم الرسمي","body":"بطاقة: كود فك حظر واتساب نار\n========================================\n1. فهم حالة الحساب:\nقد يتم تقييد أو إيقاف حساب مؤقتاً أو بشكل أشد عند رصد نشاط غير معتاد أو بلاغات متكررة أو استخدام نسخ معدلة غير رسمية.\n\n2. خطوات المراجعة واستعادة الحساب المؤهل:\n- استخدام التطبيق الرسمي الموثق والتأكد من تحديثه.\n- إرسال طلب مراجعة واضح ومهذب عبر الدعم الرسمي مع ذكر رقم الهاتف بالرمز الدولي وتوضيح عدم مخالفة الشروط.\n- الانتظار لرد فريق المراجعة دون إرسال طلبات متكررة في دقائق متقاربة."},{"title":"كود فك تخمين","sub":"تأمين الحساب ومعالجة قيود التحقق المتكرر","body":"بطاقة: كود فك تخمين\n========================================\n1. سبب قيود المحاولات المتكررة:\nعند تكرار إدخال رموز أو محاولات دخول متتالية تفعل الأنظمة حماية مؤقتة لمنع التخمين والاختراق.\n\n2. خطوات المعالجة والوقاية:\n- التوقف فوراً عن المحاولات المتكررة والالتزام بفترة الانتظار المحددة.\n- تفعيل التحقق بخطوتين وربط بريد إلكتروني موثوق لاستعادة الوصول بأمان.\n- عدم مشاركة كود التحقق أو رمز التحقق بخطوتين مع أي شخص."},{"title":"اساسيات التريمكس","sub":"الأوامر الأساسية وإدارة الملفات والبيئات في Termux","body":"بطاقة: اساسيات التريمكس\n========================================\n1. تحديث الحزم وتجهيز البيئة:\npkg update && pkg upgrade -y\ntermux-setup-storage\n\n2. التنقل وإدارة الملفات:\npwd        # عرض المسار الحالي\nls -la     # عرض الملفات والمجلدات\ncd مجلد    # الدخول إلى مجلد\nmkdir اسم  # إنشاء مجلد جديد\n\n3. تشغيل الأدوات والسكريبتات:\nnode -v    # التحقق من إصدار Node.js\npython --version"},{"title":"اداة تريمكس اسقاط المواقع","sub":"اختبار استقرار الخوادم وفحص الاستجابة بشكل مصرح به","body":"بطاقة: اداة تريمكس اسقاط المواقع\n========================================\n1. ضوابط الاختبار والفحص:\nيُستخدم فحص الاستجابة واختبار الأداء على المواقع والأنظمة التي تملكها أو لديك إذن صريح باختبارها فقط، وبشكل مسؤول دون الإضرار بالخدمات.\n\n2. فحص حالة الموقع وزمن الاستجابة سريعاً:\ncurl -I -s --max-time 10 https://example.com | head -n 10\nping -c 4 example.com"}];
-  function buildUI() {
-    if (!document.getElementById('alk-field-cards-panel')) {
-      const panel = document.createElement('div');
-      panel.id = 'alk-field-cards-panel';
-      ITEMS.forEach(function(item){
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'alk-field-card-btn';
-        btn.innerHTML = '<div><div class="alk-field-card-title">' + item.title + '</div><div class="alk-field-card-sub">' + item.sub + '</div></div><span>◀</span>';
-        btn.addEventListener('click', function(ev){ ev.stopPropagation(); showItem(item); });
-        panel.appendChild(btn);
-      });
-      document.body.appendChild(panel);
+  const CARDS = [
+    {
+      id: 'ban-numbers-code',
+      title: "كود حظر ارقام",
+      subtitle: "شرح وآلية البلاغات وحماية الحسابات والأرقام",
+      content: "بطاقة: كود حظر ارقام\n-----------------------\n1. فكرة البلاغ وحماية الأرقام: تعتمد منصات المراسلة والاتصال على أنظمة آلية ومراجعة للشكاوى عند ورود بلاغات متكررة عن إساءة الاستخدام أو السبام أو انتهاك السياسات.\n2. خطوات الفحص والرفع المنظم:\n   - توثيق الأدلة بوضوح (لقطات شاشة، سجل المحادثة، وتاريخ الواقعة).\n   - استخدام قناة البلاغ الرسمية داخل التطبيق أو مركز الدعم الفني.\n   - تجنب البلاغات العشوائية أو المتكررة بدون سبب حتى لا يُعتبر البلاغ إساءة استخدام لنظام الدعم.\n3. تحصين رقمك وحسابك ضد الاستهداف:\n   - تفعيل التحقق بخطوتين (Two-Step Verification).\n   - ضبط الخصوصية (الصورة الشخصية، الحالة، ومن يمكنه إضافتك لمجموعات).\n   - عدم مشاركة الرموز أو الروابط المشبوهة."
     }
-    if (!document.getElementById('alk-field-detail-modal')) {
-      const modal = document.createElement('div');
-      modal.id = 'alk-field-detail-modal';
-      modal.innerHTML = '<div id="alk-field-detail-box">' +
-        '<div id="alk-field-detail-title" style="font-size:17px;font-weight:800;color:#ff8fa3;"></div>' +
-        '<pre id="alk-field-detail-pre"></pre>' +
-        '<div class="alk-field-detail-actions">' +
-          '<button type="button" class="alk-field-act-btn alk-field-copy-btn" id="alk-field-copy">نسخ النص</button>' +
-          '<button type="button" class="alk-field-act-btn alk-field-close-btn" id="alk-field-close">إغلاق</button>' +
-        '</div>' +
-      '</div>';
-      document.body.appendChild(modal);
-      modal.addEventListener('click', function(ev){ if (ev.target === modal) modal.classList.remove('open'); });
-      document.getElementById('alk-field-close').addEventListener('click', function(){ modal.classList.remove('open'); });
-      document.getElementById('alk-field-copy').addEventListener('click', function(){
-        const txt = document.getElementById('alk-field-detail-pre').textContent || '';
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function(){});
-        const b = this; b.textContent = 'تم النسخ ✓'; setTimeout(function(){ b.textContent = 'نسخ النص'; }, 1400);
-      });
-    }
-  }
-  function showItem(item) {
-    buildUI();
-    document.getElementById('alk-field-detail-title').textContent = item.title;
-    document.getElementById('alk-field-detail-pre').textContent = item.body;
-    document.getElementById('alk-field-detail-modal').classList.add('open');
-  }
-  function isFieldVisible() {
-    const els = Array.from(document.querySelectorAll('div, section, main, aside'));
-    for (let i = 0; i < els.length; i++) {
-      const el = els[i];
-      if (!el || el.id === 'alk-field-cards-panel' || el.id === 'alk-field-detail-modal') continue;
-      if (el.closest && (el.closest('#alk-field-cards-panel') || el.closest('#alk-field-detail-modal'))) continue;
-      const st = window.getComputedStyle(el);
-      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity || '1') <= 0.05) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 180 || r.height < 180) continue;
-      const txt = (el.innerText || el.textContent || '');
-      if (/FIELD\s*SECTION/i.test(txt) || (txt.indexOf('قسم المجال') !== -1 && txt.indexOf('رجوع') !== -1)) {
-        return true;
+  ];
+  function ensureViewer() {
+    if (document.getElementById('alk-field-card-viewer')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'alk-field-card-viewer';
+    wrap.innerHTML = '<div id="alk-field-card-viewer-box">' +
+      '<div id="alk-field-card-viewer-title" style="font-size:17px;font-weight:800;color:#fda4af;"></div>' +
+      '<pre id="alk-field-card-viewer-pre"></pre>' +
+      '<div class="alk-field-viewer-actions">' +
+        '<button type="button" class="alk-field-btn alk-field-btn-copy" id="alk-field-copy-btn">نسخ النص</button>' +
+        '<button type="button" class="alk-field-btn alk-field-btn-close" id="alk-field-close-btn">إغلاق</button>' +
+      '</div>' +
+    '</div>';
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', function(e) { if (e.target === wrap) wrap.classList.remove('open'); });
+    document.getElementById('alk-field-close-btn').addEventListener('click', function() { wrap.classList.remove('open'); });
+    document.getElementById('alk-field-copy-btn').addEventListener('click', function() {
+      const txt = document.getElementById('alk-field-card-viewer-pre').textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function(){});
       }
+      this.textContent = 'تم النسخ ✓';
+      const btn = this;
+      setTimeout(function(){ btn.textContent = 'نسخ النص'; }, 1400);
+    });
+  }
+  function openCard(card) {
+    ensureViewer();
+    document.getElementById('alk-field-card-viewer-title').textContent = card.title;
+    document.getElementById('alk-field-card-viewer-pre').textContent = card.content;
+    document.getElementById('alk-field-card-viewer').classList.add('open');
+  }
+  function mountFieldCards() {
+    const modal = document.getElementById('alk-field-sec-modal') || document.getElementById('alk-field-subpage-modal');
+    if (!modal) return;
+    let list = document.getElementById('alk-field-cards-list');
+    if (!list) {
+      list = document.createElement('div');
+      list.id = 'alk-field-cards-list';
+      const inner = modal.querySelector('.modal-content, .field-body, div > div') || modal;
+      inner.appendChild(list);
     }
-    return false;
+    if (list.getAttribute('data-mounted') === '1') return;
+    list.setAttribute('data-mounted', '1');
+    list.innerHTML = '';
+    CARDS.forEach(function(c) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'alk-field-item-card';
+      btn.innerHTML = '<div><div class="alk-field-item-title">' + c.title + '</div><div class="alk-field-item-sub">' + c.subtitle + '</div></div><span>◀</span>';
+      btn.addEventListener('click', function(e){ e.stopPropagation(); openCard(c); });
+      list.appendChild(btn);
+    });
   }
-  function updateVisibility() {
-    buildUI();
-    const panel = document.getElementById('alk-field-cards-panel');
-    if (!panel) return;
-    if (isFieldVisible()) panel.classList.add('show');
-    else panel.classList.remove('show');
-  }
-  updateVisibility();
-  setInterval(updateVisibility, 350);
+  mountFieldCards();
+  setTimeout(mountFieldCards, 250);
   if (window.MutationObserver && document.body) {
-    new MutationObserver(updateVisibility).observe(document.body, { childList: true, subtree: true, attributes: true });
-  }
-})();
-</script>
-<script id="alk-wa-channel-gate-script">
-(function(){
-  const CHANNEL_URL = "https://whatsapp.com/channel/0029VbEEkG6IXnllfQKRCf1k";
-  const CHANNEL_TEXT = "⚜️ قناة تطبيق الڪفوري الرسمية ⚜️\nمتخصصون في نشر أحدث تحديثات تطبيق الڪفوري، مع توفير الشروحات والأوامر والأدوات عبر تطبيق Termux لمختلف المجالات، ومنها:\n🔹 WhatsApp | واتساب\n🔹 المحافظ الإلكترونية\n🔹 أرقام الهواتف وجهات الاتصال\n🔹 Telegram | تليجرام\n🔹 الألعاب والتطبيقات\n🔹 أدوات الحماية واختبار الأمان\n🔹 أوامر Termux والشروحات التقنية\n🔥 تابعونا ليصلكم كل جديد من تحديثات وإضافات ومميزات تطبيق الڪفوري.\n⚜️ ALKFORY | Ziad Alkfory ⚜️";
-  const STORAGE_KEY = "alk_wa_channel_followed_v1";
-  function removeOldChannelNotices() {
-    const nodes = Array.from(document.querySelectorAll("div, section, aside, p, span, banner, [role=alert]"));
-    for (let i = 0; i < nodes.length; i++) {
-      const el = nodes[i];
-      if (!el || !el.parentNode) continue;
-      if (el.id === "alk-wa-gate-backdrop" || el.id === "alk-wa-gate-card" || (el.closest && el.closest("#alk-wa-gate-backdrop"))) continue;
-      const txt = ((el.innerText || el.textContent || "") + "").replace(/\s+/g, " ").trim();
-      if (!txt || txt.length > 260) continue;
-      if (txt.indexOf("القناة الإخباري") !== -1 || txt.indexOf("اشعار القناة") !== -1 || txt.indexOf("إشعار القناة") !== -1 || (txt.indexOf("whatsapp.com/channel") !== -1 && txt.indexOf("إشعار") !== -1)) {
-        const target = (el.closest && el.closest("[data-channel-notice], .channel-notice, .news-banner, .notice-bar")) || el;
-        if (target && target.parentNode && target.id !== "alk-wa-gate-backdrop") {
-          target.parentNode.removeChild(target);
-        }
-      }
-    }
-  }
-  function hasFollowedChannel() {
-    try { return localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) { return false; }
-  }
-  function markFollowedChannel() {
-    try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
-  }
-  function removeGateIfAllowed() {
-    const gate = document.getElementById("alk-wa-gate-backdrop");
-    if (hasFollowedChannel() && gate && gate.parentNode) {
-      gate.parentNode.removeChild(gate);
-    }
-  }
-  function ensureGate() {
-    removeOldChannelNotices();
-    if (hasFollowedChannel()) {
-      removeGateIfAllowed();
-      return;
-    }
-    if (document.getElementById("alk-wa-gate-backdrop")) return;
-    if (!document.body) return;
-    const backdrop = document.createElement("div");
-    backdrop.id = "alk-wa-gate-backdrop";
-    const card = document.createElement("div");
-    card.id = "alk-wa-gate-card";
-    const title = document.createElement("h2");
-    title.id = "alk-wa-gate-title";
-    title.textContent = "الدخول إلى قناة الڪفوري";
-    const desc = document.createElement("div");
-    desc.id = "alk-wa-gate-desc";
-    desc.textContent = CHANNEL_TEXT;
-    const btn = document.createElement("a");
-    btn.id = "alk-wa-gate-link";
-    btn.href = CHANNEL_URL;
-    btn.target = "_blank";
-    btn.rel = "noopener noreferrer";
-    btn.textContent = "متابعة القناة";
-    const onFollow = function() {
-      markFollowedChannel();
-      setTimeout(removeGateIfAllowed, 150);
-    };
-    btn.addEventListener("click", onFollow, true);
-    btn.addEventListener("pointerdown", onFollow, true);
-    const sub = document.createElement("div");
-    sub.id = "alk-wa-gate-sub";
-    sub.textContent = "اضغط متابعة القناة للانتقال إلى واتساب، وبعد العودة سيعمل التطبيق بشكل طبيعي";
-    card.appendChild(title);
-    card.appendChild(desc);
-    card.appendChild(btn);
-    card.appendChild(sub);
-    backdrop.appendChild(card);
-    document.body.appendChild(backdrop);
-  }
-  ensureGate();
-  window.addEventListener("pageshow", function(){ removeOldChannelNotices(); ensureGate(); });
-  window.addEventListener("focus", function(){ removeOldChannelNotices(); ensureGate(); });
-  setInterval(function(){ removeOldChannelNotices(); ensureGate(); }, 400);
-  if (window.MutationObserver && document.body) {
-    new MutationObserver(function(){ removeOldChannelNotices(); ensureGate(); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(mountFieldCards).observe(document.body, { childList: true, subtree: true });
   }
 })();
 </script>
