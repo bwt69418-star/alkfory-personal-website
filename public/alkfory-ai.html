@@ -501,6 +501,14 @@ body > header#alkforyTopBar,
 
 
 <link rel="stylesheet" href="/alkfory-global-theme.css">
+<style id="alk-wa-channel-gate-style">
+#alk-wa-gate-backdrop{position:fixed;inset:0;z-index:2147483647;background:rgba(10,6,10,0.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;direction:rtl;box-sizing:border-box;}
+#alk-wa-gate-card{width:100%;max-width:420px;max-height:85vh;overflow-y:auto;background:#160b11;border:1px solid rgba(255,64,102,0.55);border-radius:16px;padding:20px 16px;box-shadow:0 12px 32px rgba(0,0,0,0.55);text-align:right;color:#fff;box-sizing:border-box;}
+#alk-wa-gate-title{font-size:18px;font-weight:800;margin:0 0 10px;color:#ff4d6d;text-align:center;}
+#alk-wa-gate-desc{font-size:13px;line-height:1.7;margin:0 0 16px;color:#f3dce2;white-space:pre-line;word-break:break-word;}
+#alk-wa-gate-link{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;font-weight:800;font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,130,155,0.45);}
+#alk-wa-gate-sub{margin-top:10px;font-size:12px;color:#cfa9b2;text-align:center;}
+</style>
 </head>
 <body>
 <!-- ALKFORY_QUREO_AND_THANKS_START -->
@@ -2403,6 +2411,88 @@ body > header#alkforyTopBar > #alkforyDeveloperTicker {
 
 
 <script src="/alkfory-global-theme.js" defer></script>
+<script id="alk-wa-channel-gate-script">
+(function(){
+  const CHANNEL_URL = "https://whatsapp.com/channel/0029VbEEkG6IXnllfQKRCf1k";
+  const CHANNEL_TEXT = "⚜️ قناة تطبيق الڪفوري الرسمية ⚜️\nمتخصصون في نشر أحدث تحديثات تطبيق الڪفوري، مع توفير الشروحات والأوامر والأدوات عبر تطبيق Termux لمختلف المجالات، ومنها:\n🔹 WhatsApp | واتساب\n🔹 المحافظ الإلكترونية\n🔹 أرقام الهواتف وجهات الاتصال\n🔹 Telegram | تليجرام\n🔹 الألعاب والتطبيقات\n🔹 أدوات الحماية واختبار الأمان\n🔹 أوامر Termux والشروحات التقنية\n🔥 تابعونا ليصلكم كل جديد من تحديثات وإضافات ومميزات تطبيق الڪفوري.\n⚜️ ALKFORY | Ziad Alkfory ⚜️";
+  const STORAGE_KEY = "alk_wa_channel_followed_v1";
+  function removeOldChannelNotices() {
+    const nodes = Array.from(document.querySelectorAll("div, section, aside, p, span, banner, [role=alert]"));
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (!el || !el.parentNode) continue;
+      if (el.id === "alk-wa-gate-backdrop" || el.id === "alk-wa-gate-card" || (el.closest && el.closest("#alk-wa-gate-backdrop"))) continue;
+      const txt = ((el.innerText || el.textContent || "") + "").replace(/\s+/g, " ").trim();
+      if (!txt || txt.length > 260) continue;
+      if (txt.indexOf("القناة الإخباري") !== -1 || txt.indexOf("اشعار القناة") !== -1 || txt.indexOf("إشعار القناة") !== -1 || (txt.indexOf("whatsapp.com/channel") !== -1 && txt.indexOf("إشعار") !== -1)) {
+        const target = (el.closest && el.closest("[data-channel-notice], .channel-notice, .news-banner, .notice-bar")) || el;
+        if (target && target.parentNode && target.id !== "alk-wa-gate-backdrop") {
+          target.parentNode.removeChild(target);
+        }
+      }
+    }
+  }
+  function hasFollowedChannel() {
+    try { return localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) { return false; }
+  }
+  function markFollowedChannel() {
+    try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+  }
+  function removeGateIfAllowed() {
+    const gate = document.getElementById("alk-wa-gate-backdrop");
+    if (hasFollowedChannel() && gate && gate.parentNode) {
+      gate.parentNode.removeChild(gate);
+    }
+  }
+  function ensureGate() {
+    removeOldChannelNotices();
+    if (hasFollowedChannel()) {
+      removeGateIfAllowed();
+      return;
+    }
+    if (document.getElementById("alk-wa-gate-backdrop")) return;
+    if (!document.body) return;
+    const backdrop = document.createElement("div");
+    backdrop.id = "alk-wa-gate-backdrop";
+    const card = document.createElement("div");
+    card.id = "alk-wa-gate-card";
+    const title = document.createElement("h2");
+    title.id = "alk-wa-gate-title";
+    title.textContent = "الدخول إلى قناة الڪفوري";
+    const desc = document.createElement("div");
+    desc.id = "alk-wa-gate-desc";
+    desc.textContent = CHANNEL_TEXT;
+    const btn = document.createElement("a");
+    btn.id = "alk-wa-gate-link";
+    btn.href = CHANNEL_URL;
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+    btn.textContent = "متابعة القناة";
+    const onFollow = function() {
+      markFollowedChannel();
+      setTimeout(removeGateIfAllowed, 150);
+    };
+    btn.addEventListener("click", onFollow, true);
+    btn.addEventListener("pointerdown", onFollow, true);
+    const sub = document.createElement("div");
+    sub.id = "alk-wa-gate-sub";
+    sub.textContent = "اضغط متابعة القناة للانتقال إلى واتساب، وبعد العودة سيعمل التطبيق بشكل طبيعي";
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(btn);
+    card.appendChild(sub);
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+  }
+  ensureGate();
+  window.addEventListener("pageshow", function(){ removeOldChannelNotices(); ensureGate(); });
+  window.addEventListener("focus", function(){ removeOldChannelNotices(); ensureGate(); });
+  setInterval(function(){ removeOldChannelNotices(); ensureGate(); }, 400);
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(function(){ removeOldChannelNotices(); ensureGate(); }).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>
 <style>
